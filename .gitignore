@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.env*
+.DS_Store
+*.log
+*.tsbuildinfo
+*.csv
+*.xlsx
+!examples/*.csv
+coverage/
+playwright-report/
+test-results/
+!examples/sample-invoices.xlsx
