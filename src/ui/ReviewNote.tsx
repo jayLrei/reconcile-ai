@@ -19,46 +19,57 @@ export function ReviewNote({ data, row, number, count, desc, orderLabel }: Props
   const lag = (Date.parse(b.date) - Date.parse(a.date)) / 86400000
   const sample = data.demo && data.files[0] === adviceFile && b.id === 'P7'
   // Show verifiable source facts separately from model ordering, without invented attributions.
-  const fact = hint.repeat
+  const fact = hint.shifted
     ? t(
-        'This customer has another invoice for the same amount. Check the billing period.',
-        '이 거래처에 같은 금액의 다른 청구서가 ' + hint.repeat + '건 있어요. 청구 월을 확인하세요.',
+        'The invoice and payment occupy different positions by date among records with the same name and amount. Check the billing period.',
+        '같은 거래처·같은 금액을 날짜순으로 놓았을 때 청구와 입금의 순서가 달라요. 청구 기간을 확인하세요.',
       )
-    : hint.duplicate
+    : hint.repeat
       ? t(
-          'More than one payment has this payer and amount. Check for duplicates.',
-          '입금자와 금액이 같은 내역이 더 있어요. 중복 입금인지 확인하세요.',
+          'This customer has another invoice for the same amount. Check the billing period.',
+          '이 거래처에 같은 금액의 다른 청구서가 ' +
+            hint.repeat +
+            '건 있어요. 청구 월을 확인하세요.',
         )
-      : hint.usedRef
+      : hint.duplicate
         ? t(
-            'A reference occurs more than once. Verify the original payment slip.',
-            '재사용된 참조번호가 있어요. 원본 입금증을 확인하세요.',
+            'More than one payment has this payer and amount. Check for duplicates.',
+            '입금자와 금액이 같은 내역이 더 있어요. 중복 입금인지 확인하세요.',
           )
-        : !Number.isFinite(lag)
+        : hint.usedRef
           ? t(
-              'A date is missing. Check the original settlement date.',
-              '날짜가 누락됐어요. 실제 입금일을 확인하세요.',
+              'A reference occurs more than once. Verify the original payment slip.',
+              '재사용된 참조번호가 있어요. 원본 입금증을 확인하세요.',
             )
-          : hint.median != null && Math.abs(hint.median - lag) >= 7
+          : !Number.isFinite(lag)
             ? t(
-                'Payment arrived after ' +
-                  lag +
-                  ' days. The median for unique shared references in this file is ' +
-                  hint.median +
-                  ' days.',
-                '입금까지 ' +
-                  lag +
-                  '일이 걸렸어요. 파일에서 고유 참조번호가 일치하는 거래의 중앙값은 ' +
-                  hint.median +
-                  '일이에요.',
+                'A date is missing. Check the original settlement date.',
+                '날짜가 누락됐어요. 실제 입금일을 확인하세요.',
               )
-            : ''
+            : hint.median != null && Math.abs(hint.median - lag) >= 7
+              ? t(
+                  'Payment arrived after ' +
+                    lag +
+                    ' days. The median for unique shared references in this file is ' +
+                    hint.median +
+                    ' days.',
+                  '입금까지 ' +
+                    lag +
+                    '일이 걸렸어요. 파일에서 고유 참조번호가 일치하는 거래의 중앙값은 ' +
+                    hint.median +
+                    '일이에요.',
+                )
+              : ''
   return (
     <section className="insight aiReview">
       <div>
         <ListOrdered size={17} />
         <b>
-          {orderLabel || t('AI review', 'AI 검토')} · {number}/{count}
+          {orderLabel ||
+            (hint.previous != null
+              ? t('AI · sequence', 'AI · 시간 순서')
+              : t('AI review', 'AI 검토'))}{' '}
+          · {number}/{count}
         </b>
         <span>
           {t('Rule score', '규칙 점수')} {Math.round(score(a, b) * 100)}/100

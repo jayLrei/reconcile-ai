@@ -30,6 +30,9 @@
     "review:transfer": "node --import tsx scripts/review-transfer.ts",
     "review:check": "node --import tsx scripts/review-test.ts",
     "orders:breakdown": "node --import tsx scripts/disagreements.ts",
+    "registers:fetch": "node --import tsx scripts/register-fetch.ts",
+    "registers:fit-check": "node --import tsx scripts/fit-sequence.ts",
+    "registers:check": "node --import tsx scripts/replay-public.ts",
     "orders:check": "node --import tsx scripts/check-orders.ts",
     "cases:check": "node --import tsx scripts/walkthrough-cases.ts",
     "compare": "node --import tsx scripts/compare.ts"

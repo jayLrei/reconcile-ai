@@ -31,11 +31,21 @@ export function risk(s: Evidence) {
   }
 }
 
-export type Order = Method | 'hybrid' | 'value' | 'amount'
-export type EntryRank = { i: number; amount: number; scores: Record<Method, number> }
+type Direct = Method | 'previous' | 'chronology'
+export type Order = Direct | 'hybrid' | 'value' | 'amount'
+export type EntryRank = { i: number; amount: number; scores: Record<Direct, number> }
 
 export function ordered<T extends EntryRank>(items: T[], mode: Order): T[] {
-  const sort = (m: Method) => items.slice().sort((a, b) => b.scores[m] - a.scores[m] || a.i - b.i)
+  const sort = (m: Direct) => items.slice().sort((a, b) => b.scores[m] - a.scores[m] || a.i - b.i)
+  if (mode === 'chronology')
+    return items
+      .slice()
+      .sort(
+        (a, b) =>
+          b.scores.chronology - a.scores.chronology ||
+          b.scores.manual - a.scores.manual ||
+          a.i - b.i,
+      )
   if (mode === 'amount') return items.slice().sort((a, b) => b.amount - a.amount || a.i - b.i)
   if (mode === 'value') {
     const exposure = (r: T) => r.amount / (1 + Math.exp(-r.scores.ai))

@@ -1,4 +1,6 @@
 import model from './review-trees.json'
+import { linear, sequenceFeatures, supportsSequence } from './sequence'
+import sequence from './sequence-weights.json'
 import type { Data } from './features'
 import type { Pair } from './match'
 import { reviewSignals, type Evidence } from './reviewSignals'
@@ -16,20 +18,28 @@ export function margin(values: number[]) {
   }
   return value
 }
-export function inspect(s: Evidence) {
-  return {
-    priority: margin(s.values),
-    repeat: s.repeat,
-    duplicate: s.duplicate,
-    usedRef: s.usedRef,
-    median: s.median,
+export function priorityReader(data: Data) {
+  const temporal = supportsSequence(data) ? sequenceFeatures(data) : undefined
+  return (s: Evidence, i: number, p: number) => {
+    const previous = margin(s.values)
+    const seq = temporal?.(i, p, s, previous)
+    return {
+      priority: seq ? linear(seq.x, sequence.weights) : previous,
+      previous: seq ? previous : undefined,
+      shifted: seq?.shifted,
+      repeat: s.repeat,
+      duplicate: s.duplicate,
+      usedRef: s.usedRef,
+      median: s.median,
+    }
   }
 }
-export type ReviewHint = ReturnType<typeof inspect>
+export type ReviewHint = ReturnType<ReturnType<typeof priorityReader>>
 export function withPriority(data: Data, rows: Pair[]): Pair[] {
   if (!rows.some((r) => r.status === 'Review')) return rows
-  const read = reviewSignals(data)
-  return rows.map((r) => (r.status === 'Review' ? { ...r, hint: inspect(read(r)) } : r))
+  const read = reviewSignals(data),
+    rank = priorityReader(data)
+  return rows.map((r) => (r.status === 'Review' ? { ...r, hint: rank(read(r), r.i!, r.p!) } : r))
 }
 export function priorityOrder(a: Pair, b: Pair) {
   const x = a.hint?.priority,

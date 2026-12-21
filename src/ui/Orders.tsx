@@ -26,6 +26,8 @@ export type SortPlan = { indices: number[]; mode: Order; focus?: number }
 export function labels(t: Copy): Record<Order, string> {
   return {
     ai: t('AI review', 'AI 검토'),
+    previous: t('v6 AI', 'v6 AI'),
+    chronology: t('Sequence rule', '시간 순서 규칙'),
     context: t('Context rule', '거래 맥락 규칙'),
     manual: t('Risk checklist', '위험 신호 합산'),
     difference: t('Largest gap', '차액 큰 순'),
@@ -345,6 +347,7 @@ function Workbench({ batch, q, example, open, apply }: Board) {
           <select value={mode} onChange={(e) => setMode(e.target.value as Order)}>
             {(
               [
+                ...(q[0]?.shifted != null ? (['previous', 'chronology'] as const) : []),
                 'context',
                 'input',
                 'manual',
@@ -373,6 +376,14 @@ function Workbench({ batch, q, example, open, apply }: Board) {
           </div>
         </div>
       </div>
+      {q[0]?.shifted != null && (
+        <p className="orderHelp">
+          {t(
+            'Sequence review is active. Compare the new AI with v6 or a rule that prioritizes date-order conflicts and amount gaps. Check each link against your records.',
+            '시간 순서를 반영한 검토가 켜져 있어요. v6 AI 또는 날짜 순서가 어긋나거나 금액이 다른 거래를 먼저 보는 규칙과 비교할 수 있어요.',
+          )}
+        </p>
+      )}
       {mode === 'value' || mode === 'hybrid' || mode === 'amount' ? (
         <p className="orderHelp">
           {mode === 'hybrid'
