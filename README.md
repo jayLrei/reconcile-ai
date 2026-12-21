@@ -6,6 +6,21 @@ Match invoices to incoming payments in your browser. Spot missing transfers, che
 
 [![Two receipts from Orbit Studio show a $4,850 invoice and a $4,700 payment. The note shows $150 short.](docs/images/home.png)](https://jaylrei.github.io/reconcile-ai/)
 
+## Watch a review
+
+[![Recorded walkthrough showing candidate comparison, two payments against one invoice and CSV export](docs/images/walkthrough.gif)](https://jaylrei.github.io/reconcile-ai/?case=rank)
+
+[Download the recording](https://raw.githubusercontent.com/jayLrei/reconcile-ai/main/docs/images/walkthrough.webm) · [Run the three-task study](https://jaylrei.github.io/reconcile-ai/?study=1)
+
+| Try a case | What to check |
+| --- | --- |
+| [Three equal payments](https://jaylrei.github.io/reconcile-ai/?case=rank) | Compare three $4,300 transfers with no reference. Check name similarity and timing against a receipt from Capsule Digitl dated November 28. |
+| [Split payment](https://jaylrei.github.io/reconcile-ai/?case=split) | Review the $3,000 and $3,120 deposits for a single $6,120 invoice. |
+| [Consolidated transfer](https://jaylrei.github.io/reconcile-ai/?case=batch) | The sample remittance covers invoices I17 and I44 with P50. Add P50 and I44, then verify the payer. |
+| [Documented fee](https://jaylrei.github.io/reconcile-ai/?case=fee) | In this example a fee receipt explains the $125 difference. Enter 125 and confirm the evidence. Keep unexplained differences open. |
+
+[Candidate comparison](docs/images/rank.png) · [Split review](docs/images/split.png)
+
 ## Follow one payment
 
 Orbit Studio owes **$4,850**. Two transfers carry the same reference. One is **$4,700**, the other is **$1**. Which belongs to the invoice? How much is still outstanding?
@@ -33,15 +48,17 @@ A shared reference and date improve matching. See the [import guide](docs/IMPORT
 
 **Privacy.** Parsing, scoring and CSV creation run on the device. This app has no analytics or upload API. The hosted page requires a connection to load. Use the ZIP to work offline. Sessions live in memory unless you explicitly save a copy to browser storage. That copy includes transaction details, filenames and history. Anyone with access to the browser profile may be able to read it. Avoid saving on shared devices and delete the copy when finished. External links open GitHub.
 
-**Scope.** Review aid for one invoice and one incoming payment at a time. Check the underlying documents before acting. Split payments, refunds, currency conversion, scanned PDFs and ledger posting are outside its scope. A confirmed link can still have a balance.
+**Scope.** One-to-one suggestions, human-confirmed splits and consolidated transfers, plus explicit fees. Check the underlying documents before acting. A confirmed single link can still have a balance. Groups must balance exactly. Many-to-many allocations, refunds, currency conversion, scanned PDFs and ledger posting are outside the scope of this tool. Version 3 adds Group ID and Fee to CSV exports. See the [column guide](docs/IMPORTS.md#export) before reusing a v2 spreadsheet formula.
 
 ## How the matching works
 
-- A unique reference on both sides, equal amounts and equal normalized names allow an automatic link.
+- A unique reference on both sides, equal amounts and equal normalized names allow an automatic link. When both dates exist, eligible payments must arrive within 0–120 days of the invoice.
 - A local logistic regression model ranks plausible alternatives. Amount and reference checks limit the choices. Close ties stay unlinked.
 - Reviewers can reject a suggestion, choose another available record or leave an entry open. Each source row appears exactly once in the export.
 
-The synthetic demo has 48 invoices and 45 payments. A unique-reference lookup finds 39 of 44 known pairs. The full pipeline finds all 44, including eight suggestions that require review. These numbers describe the bundled example. See the [model evaluation](docs/MODEL.md) for the separate 1,200-pair benchmark, errors and limitations.
+The synthetic demo has 48 invoices and 50 payments. A unique-reference lookup finds 39 of 44 known pairs. The full pipeline finds all 44, including eight suggestions that require review. These numbers describe the bundled example.
+
+On a [separately authored set of 30 synthetic cases](evaluation/holdout.json), the rules-only pipeline scored **0.625 F1** and the model-assisted pipeline scored **0.821 F1**. Correct links rose from 10 to 16, and incorrect links rose from 3 to 4. The [model evaluation](docs/MODEL.md) lists errors, limitations and the separate 1,200-pair experiment. Independent accounting-user validation is pending.
 
 ## Run from source
 
@@ -58,6 +75,8 @@ npm run dev
 | --- | --- |
 | `npm test` | Check matching, file parsing, row integrity and reversible decisions |
 | `npm run evaluate` | Compare rules and the classifier, then check complete assignments |
+| `npm run holdout` | Compare exact lookup, rules and model-assisted assignment on 30 separate cases |
+| `npm run walkthrough` | Record the bundled sample as a GIF and WebM after packaging and installing Chromium |
 | `npm run benchmark` | Time the matching engine on generated records |
 | `npm run package` | Type-check and build the self-contained HTML and portable ZIP |
 | `npx playwright install chromium --only-shell` | Install the headless browser for local tests |

@@ -18,10 +18,10 @@ The browser suite opens the built HTML file with networking disabled. Rebuild be
 
 ## Making changes
 
-- Keep the matching logic independent of the interface. One payment must never be allocated twice.
+- Keep the matching logic independent of the interface. A source row must appear once in exports. Group fees must count once and undo must restore the prior row order.
 - Use integer minor units for money. Add a regression test when you fix a parsing or accounting edge case.
 - Preserve local processing. Avoid analytics, remote font requests and server dependencies.
 - Explain any changes to the model in [the model notes](docs/MODEL.md). Rerun training and evaluation whenever features or training examples change.
 - Include steps to reproduce a UI change and test both a desktop viewport and a small phone.
 
-Run `npm run format` before opening a pull request. Describe the change and which checks passed. For a release, `npm run package` generates the static files and offline ZIP in `dist/`. The published site serves the contents of that folder from the `gh-pages` branch.
+Run `npm run format` before opening a pull request. Describe the change and which checks passed. For a release, `npm run package` generates the static files and offline ZIP in `dist/`. The [verification workflow](.github/workflows/verify.yml) checks pull requests and main. The deployment job can publish only a verified artifact from main to GitHub Pages. The repository's Pages source must be GitHub Actions. No personal access token is needed in the workflow. Run `npm run holdout` before shipping model changes. Preserve the original evaluation labels and document errors.

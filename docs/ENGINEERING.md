@@ -52,13 +52,13 @@ Synthetic local measurements on macOS arm64, Node.js 26.5.0. These timings are o
 | Check | Rows on each side | Median of 3 |
 | --- | ---: | ---: |
 | Matching engine | 1,000 | 2.4 ms |
-| Matching engine | 10,000 | 35.5 ms |
-| Matching engine | 100,000 | 750.3 ms |
-| Offline Chromium, file selection through review display | 100,000 | 1,255 ms |
+| Matching engine | 10,000 | 29.8 ms |
+| Matching engine | 100,000 | 802.8 ms |
+| Offline Chromium, file selection through review display | 100,000 | 1,238 ms |
 
-The [engine benchmark](../scripts/benchmark.ts) warms up with 1,000 rows. It generates unique names and amounts, reverses the payments and removes every fifth payment reference. Each 100,000-row run checks 80,000 automatic links and 20,000 proposed links against the original positions. The three matching times were 776.2, 741.8 and 750.3 ms. In a separate single run with identical names and amounts and no references, all 100,000 links were withheld in 326.7 ms.
+The [engine benchmark](../scripts/benchmark.ts) warms up with 1,000 rows. It generates unique names and amounts, reverses the payments and removes every fifth payment reference. Each 100,000-row run checks 80,000 automatic links and 20,000 proposed links against the original positions. The three matching times were 804.0, 802.8 and 793.2 ms. In a separate single run with identical names and amounts and no references, all 100,000 links were withheld in 326.6 ms.
 
-The [browser test](../tests/browser/workspace.spec.ts) uses separate generated CSVs with no dates and the same missing-reference pattern. It starts timing after the buffers are generated and before the first file selection. Timing ends when the progress label appears and two animation frames have elapsed. It includes Playwright interaction, CSV import, validation, matching, worker messaging and the first view. Runs took 1,286, 1,255 and 1,237 ms. Export and human review are excluded. The two benchmarks use different inputs, so subtracting the medians would give an unreliable estimate of rendering time.
+The [browser test](../tests/browser/workspace.spec.ts) uses separate generated CSVs with no dates and the same missing-reference pattern. It starts timing after the buffers are generated and before the first file selection. Timing ends when the progress label appears and two animation frames have elapsed. It includes Playwright interaction, CSV import, validation, matching, worker messaging and the first view. Runs took 1,228, 1,239 and 1,238 ms. Export and human review are excluded. The two benchmarks use different inputs, so subtracting the medians would give an unreliable estimate of rendering time.
 
 ```sh
 npm ci
@@ -70,7 +70,9 @@ npx playwright test -g '100k per side' --repeat-each=3
 
 ## Preserving a review
 
-The [session reducer](../src/core/session.ts) keeps invoice positions stable and appends free payments. Decisions store the previous pair and the position of any consumed free payment. Undo restores both rows and their order. Redo replays the change. A new decision clears the redo branch. History retains changes instead of duplicating every dataset. Updating the visible array still takes linear work.
+The [session reducer](../src/core/session.ts) replaces the selected rows with one approved allocation. Each side contains the original source indexes. One side must contain a single record. Each group has to satisfy invoice total = receipts + confirmed fee, using integer minor units. The CSV expands a group across rows and writes its fee and net difference once.
+
+An edit retains removed and inserted rows and their positions. Undo exchanges those patches, and redo applies them in the forward direction. Starting a new edit discards the redo branch. The original dataset is shared. The current row array and temporary sets still cost linear work per edit. Loading a historical snapshot preserves its decisions. Reimport the original files to apply current matching rules to an old session.
 
 A user may save one [IndexedDB snapshot](../src/core/snapshot.ts), including mapped records, filenames and history. The timestamp can be checked without loading transaction data. A later save replaces the snapshot. The app only persists a language preference automatically. Browser policy, storage limits or clearing site data can make a snapshot unavailable. Use the CSV export to keep a portable record.
 

@@ -13,11 +13,19 @@ body:
         - Understanding the first screen
         - Importing example files
         - Checking a suggested link
+        - Comparing payment candidates
+        - Allocating a split, batch or fee
         - Fixing or undoing a decision
         - Saving or exporting
+        - Completed the study
         - Something else
     validations:
       required: true
+  - type: input
+    id: study
+    attributes:
+      label: Optional study summary
+      description: Only paste the local, sample-only summary if you want to make it public.
   - type: textarea
     id: experience
     attributes:

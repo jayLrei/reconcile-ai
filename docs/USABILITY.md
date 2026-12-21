@@ -1,18 +1,19 @@
-# Try a short review
+# Usability study
 
-Open the [demo](https://jaylrei.github.io/reconcile-ai/) on a phone or desktop. Use the built-in sample only. Please keep financial records and personal details out of public reports.
+**Status** · The project owner reported an unclear first screen and scattered information in v1. This prompted the receipt view and the single-transaction workspace. The following study is ready for participants. No independent accounting feedback has been collected for v3 yet.
 
-## Tasks
+## For participants
 
-1. Before clicking anything, describe what you think the app will do and which action you would take first.
-2. Find the Orbit Studio transfer. How much is missing? Link the records and check what happened to that amount.
-3. Locate the smallest payment. Can you tell why it has no invoice?
-4. Undo a decision, then export the results. Which transactions did you expect to see in the CSV?
+Open the [English study](https://jaylrei.github.io/reconcile-ai/?study=1&lang=en) or [Korean study](https://jaylrei.github.io/reconcile-ai/?study=1&lang=ko). Use the fictional data provided. Start before making changes. You can stop at any point.
 
-## Report one observation
+1. Connect the $4,700 payment from Orbit Studio. Explain what will happen to the missing amount.
+2. Settle Focalpoint using the two payments in this batch.
+3. A receipt confirms a transfer from Capsule Digitl on November 28. Choose the payment that matches the receipt.
 
-[Open the feedback form](https://github.com/jayLrei/reconcile-ai/issues/new?template=usability.yml). Include the step, what you expected and what happened. Indicate the language and a rough screen size. The issue is public. Never attach bank statements, real screenshots or contact information.
+Choose **Review results** even if you cannot finish. The app calculates elapsed time and checks the current decisions locally. Select a rating and experience category to see a short summary. No results are transmitted automatically. If comfortable, paste the summary and a description of one confusing step into the [public issue form](https://github.com/jayLrei/reconcile-ai/issues/new?template=usability.yml). Your GitHub identity and report will be visible. Omit names, real transactions, customer information and screenshots of actual records.
 
-## What changed so far
+## For the facilitator
 
-The project owner found the previous dashboard hard to interpret at first glance. The new entry screen shows one difference, and review keeps the source pair next to its actions. Independent feedback on this redesign is still pending. Browser test results cover interaction behavior and cannot establish comprehension.
+Recruit 3–5 consenting participants with bookkeeping or accounting experience. Use a fresh sample for each person. Before starting, ask what they expect to happen. Observe the first attempt, including wrong clicks, requests for guidance and incorrect links. Record whether the participant understands the $150 residual separately from the automatic completion check. Ask which evidence they trusted and where they hesitated. Do not coach them through a failed step.
+
+Use anonymous codes in private notes. Record the attempted task count, independently completed tasks, time, assistance, rating and most important obstacle. Report the denominator, unsuccessful attempts and observed errors. Separate incomplete runs and assisted runs. For a small cohort, report counts and individual observations. Re-test the hardest step after each change. Automated browser tests exercise the study flow and do not count as participants.
