@@ -1,5 +1,5 @@
-import { type Data, prepare, features, keyName, keyRef } from './features'
-import { candidate, outsideWindow, rank } from './ranking'
+import { type Data, prepare, features } from './features'
+import { candidate, activeStrategy, similarity } from './ranking'
 import type { Pair } from './match'
 import { buildIndex } from './indexes'
 
@@ -9,7 +9,8 @@ export function optionsIndex(data: Data, rows: Pair[]) {
   for (const r of rows) if (r.i == null && r.p != null) skip[r.p] = 0
   const find = buildIndex(data.payments, skip)
   return (row: Pair) => {
-    if (row.i == null || row.group) return []
+    if (row.i == null || row.group || row.reason === 'split' || row.reason === 'splitConflict')
+      return []
     const a = data.invoices[row.i],
       left = prepare(a)
     const candidates = find(a)
@@ -23,7 +24,7 @@ export function optionsIndex(data: Data, rows: Pair[]) {
       return {
         p,
         priority,
-        weight: rank(x),
+        weight: similarity(x, !Number.isFinite(lag), activeStrategy),
         name: x[2],
         ref: !!x[3],
         lag: Number.isFinite(lag) ? lag : undefined,
@@ -34,30 +35,8 @@ export function optionsIndex(data: Data, rows: Pair[]) {
       .slice(0, 3)
   }
 }
-export function findBundle(data: Data, rows: Pair[], row: Pair) {
-  if (row.i == null || row.p != null) return
-  const invoice = data.invoices[row.i]
-  const pool: number[] = []
-  for (const other of rows) {
-    if (other.i != null || other.p == null) continue
-    const payment = data.payments[other.p]
-    if (
-      payment.amount >= invoice.amount ||
-      outsideWindow(invoice, payment) ||
-      keyName(invoice) !== keyName(payment)
-    )
-      continue
-    if (keyRef(invoice) && keyRef(payment) && keyRef(invoice) !== keyRef(payment)) continue
-    pool.push(other.p)
-    if (pool.length > 64) return
-  }
-  let solution: number[] | undefined
-  for (let i = 0; i < pool.length; i++)
-    for (let j = i + 1; j < pool.length; j++) {
-      if (data.payments[pool[i]].amount + data.payments[pool[j]].amount === invoice.amount) {
-        if (solution) return
-        solution = [pool[i], pool[j]]
-      }
-    }
-  return solution
+export function findBundle(_data: Data, rows: Pair[], row: Pair) {
+  if (row.i == null || row.p != null || !row.split) return
+  const free = new Set(rows.filter((r) => r.i == null).map((r) => r.p))
+  if (row.split.every((p) => free.has(p))) return row.split
 }

@@ -1,0 +1,24 @@
+{
+  "featureNames": [
+    "intercept",
+    "sameName",
+    "nameDice",
+    "sameRef",
+    "conflictingRef",
+    "sameAmount",
+    "amountProximity",
+    "dateProximity",
+    "missingDate"
+  ],
+  "weights": [
+    -4.36430358,
+    0.48516785,
+    2.63327753,
+    2.74483703,
+    -2.16211504,
+    2.00849847,
+    0,
+    2.23092894,
+    1.09940082
+  ]
+}

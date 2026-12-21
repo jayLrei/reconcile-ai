@@ -1,3 +1,4 @@
+import { form } from './identity'
 export type Entry = {
   party: string
   id: string
@@ -36,7 +37,7 @@ export function prepare(item: Entry) {
   const grams = new Set(Array.from({ length: padded.length - 1 }, (_, i) => padded.slice(i, i + 2)))
   const code = keyRef(item)
   const day = item.date ? Date.parse(item.date) / 86400000 : NaN
-  return { name, grams, code, day, amount: item.amount }
+  return { name, grams, code, day, amount: item.amount, form: form(item.party) }
 }
 
 export const featureNames = [
@@ -67,6 +68,9 @@ export function features(a: Prepared, b: Prepared) {
     ratio,
     Number.isFinite(days) ? Math.exp(-Math.abs(days - 3) / 15) : 0.35,
   ]
+}
+export function withAvailability(x: number[], missing: boolean) {
+  return [...x.slice(0, 7), missing ? 0 : x[7], Number(missing)]
 }
 export function logistic(w: number[], x: number[]) {
   let logit = 0
