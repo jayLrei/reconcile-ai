@@ -69,25 +69,28 @@ export function sample(): Data {
   const missing = [3, 16, 34, 43]
   const changes: Record<number, [string, number]> = {
     0: ['Orbit Studio LLC', -150],
-    5: ['Capsule Digital', 0],
+    5: ['Capsule Digitl', 0],
     9: ['Hourglass', -125],
-    13: ['Feather Creative', 0],
+    13: ['Feather Co HQ', 0],
     22: ['Stellar Co', 50],
     28: ['Pine and Oak', 0],
     37: ['Vertex', -100],
-    41: ['Crescent Print', 0],
+    41: ['Crescent Pnt', 0],
   }
   invoices.forEach((inv, i) => {
     if (missing.includes(i)) return
     const change = changes[i]
     payments.push({
       ...inv,
+      ref: [5, 13, 28, 41].includes(i) ? '' : inv.ref,
       id: 'P' + (payments.length + 1),
       party: change?.[0] || inv.party,
       amount: inv.amount + (change?.[1] || 0) * 100,
       date: date(26 - Math.floor(i / 2) + ((i * 11) % 4) + 1),
     })
   })
+  // Reused reference and a small test deposit competing for the same invoice.
+  payments.push({ ...payments[0], id: 'P45', amount: 100 })
   return {
     demo: true,
     files: ['sample-invoices.csv', 'sample-payments.csv'],

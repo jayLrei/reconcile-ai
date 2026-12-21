@@ -21,14 +21,20 @@ export function normalize(raw: string) {
     .replace(/\b(incorporated|inc|co|ltd|llc|limited|corp|corporation|plc|company)\b\.?/gu, '')
     .replace(/[^\p{L}\p{Number}]/gu, '')
 }
-export function prepare(item: Entry) {
-  const name = normalize(item.party) || item.party.trim().toLowerCase()
-  const padded = ' ' + name + ' '
-  const grams = new Set(Array.from({ length: padded.length - 1 }, (_, i) => padded.slice(i, i + 2)))
-  const code = item.ref
+export function keyName(item: Entry) {
+  return normalize(item.party) || item.party.trim().toLowerCase()
+}
+export function keyRef(item: Entry) {
+  return item.ref
     .normalize('NFKC')
     .toUpperCase()
     .replace(/[\s_-]/g, '')
+}
+export function prepare(item: Entry) {
+  const name = keyName(item)
+  const padded = ' ' + name + ' '
+  const grams = new Set(Array.from({ length: padded.length - 1 }, (_, i) => padded.slice(i, i + 2)))
+  const code = keyRef(item)
   const day = item.date ? Date.parse(item.date) / 86400000 : NaN
   return { name, grams, code, day, amount: item.amount }
 }
@@ -58,7 +64,7 @@ export function features(a: Prepared, b: Prepared) {
     Number(refs && a.code === b.code),
     Number(refs && a.code !== b.code),
     Number(a.amount === b.amount),
-    Math.max(0, (ratio - 0.8) * 5),
+    ratio,
     Number.isFinite(days) ? Math.exp(-Math.abs(days - 3) / 15) : 0.35,
   ]
 }

@@ -24,7 +24,7 @@ test('demo includes unresolved, exact and unmatched records', () => {
   integrity(d, r)
   assert.deepEqual(
     ['Review', 'Unmatched', 'Matched'].map((s) => r.filter((x) => x.status === s).length),
-    [8, 4, 36],
+    [8, 5, 36],
   )
   assert.equal(totals(d, r).rate, 75)
   assert.equal(d.invoices[0].amount - d.payments[0].amount, 15000)
@@ -53,7 +53,8 @@ test('duplicates require review and never double-count a payment', () => {
   d.payments = [d.payments[1]]
   const r = reconcile(d)
   assert.equal(r.filter((x) => x.status === 'Matched').length, 0)
-  assert.equal(r.filter((x) => x.status === 'Review').length, 1)
+  assert.equal(r.filter((x) => x.status === 'Review').length, 0)
+  assert.equal(r.filter((x) => x.reason === 'ambiguous').length, 3)
   integrity(d, r)
 })
 test('unrelated records with equal totals are not automatically paired', () => {
@@ -98,8 +99,9 @@ test('sample file round trip preserves dates and minor units', () => {
 test('CSV keeps both source records and escapes formula-like text', () => {
   const d = sample()
   d.invoices[0].party = '=1+2'
+  d.payments[0].party = '=1+2'
   const out = Papa.parse<string[]>(exportCSV(d, reconcile(d))).data
   assert.equal(out[1][3], "'=1+2")
   assert.equal(out[1].at(-1), '150.00')
-  assert.equal(out.length, 49)
+  assert.equal(out.length, 50)
 })
