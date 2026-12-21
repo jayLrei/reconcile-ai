@@ -2,7 +2,7 @@ import { logistic } from '../src/core/features'
 import { reconcile } from '../src/core/match'
 import { examples } from './fixtures'
 import { sample } from '../src/core/demo'
-import { scenarios } from '../tests/scenarios'
+import { scenarios, demoExpected as truth } from '../tests/scenarios'
 import model from '../src/core/weights.json'
 const pairs = examples(1200, 74191, true)
 for (const method of ['Name + amount', 'Ref or name + amount', 'Raw classifier']) {
@@ -41,56 +41,6 @@ for (const s of scenarios) {
   )
 }
 const d = sample()
-const truth = [
-  'P1',
-  'P2',
-  'P3',
-  null,
-  'P4',
-  'P5',
-  'P6',
-  'P7',
-  'P8',
-  'P9',
-  'P10',
-  'P11',
-  'P12',
-  'P13',
-  'P14',
-  'P15',
-  null,
-  'P16',
-  'P17',
-  'P18',
-  'P19',
-  'P20',
-  'P21',
-  'P22',
-  'P23',
-  'P24',
-  'P25',
-  'P26',
-  'P27',
-  'P28',
-  'P29',
-  'P30',
-  'P31',
-  'P32',
-  null,
-  'P33',
-  'P34',
-  'P35',
-  'P36',
-  'P37',
-  'P38',
-  'P39',
-  'P40',
-  null,
-  'P41',
-  'P42',
-  'P43',
-  'P44',
-]
 for (const payments of [d.payments, [...d.payments].reverse()]) {
   const data = { ...d, payments }
   const uniqueRef = data.invoices.map((a) => {

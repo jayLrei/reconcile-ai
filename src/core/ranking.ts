@@ -9,7 +9,7 @@ export const rank = (x: number[]) => rawScore(x) * x[6]
 export const score = (a: Entry, b: Entry) => rank(signals(a, b))
 export function candidate(a: Prepared, b: Prepared) {
   const x = features(a, b)
-  const [, sameName, dice, sameRef, conflict, , ratio] = x
+  const [, , dice, sameRef, conflict, , ratio] = x
   if (conflict || ratio < 0.5 || dice < (sameRef ? 0.3 : 0.48)) return
   const value = rank(x)
   if (!sameRef && value < 0.5) return

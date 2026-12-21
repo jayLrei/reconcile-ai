@@ -25,7 +25,7 @@ const licenses = [
 const notices = licenses.join('\n\n')
 const html = text('dist/index.html')
 const preface =
-  'Reconcile AI\n\nExtract this ZIP, then open index.html in a recent desktop browser. No server, account or API key is required. Try the preloaded sample or import the files in examples. Export decisions before closing the tab.\n\nSource and documentation: https://github.com/jayLrei/reconcile-ai\n'
+  'Reconcile AI\n\nExtract this ZIP, then open index.html in a recent desktop browser. No server, account or API key is required. Select Try sample data or import the two files in examples. Export before closing the tab. Save stores a separate snapshot in this browser if available. Use only synthetic data on shared devices.\n\nSource and documentation: https://github.com/jayLrei/reconcile-ai\n'
 writeFileSync('dist/THIRD_PARTY_NOTICES.txt', notices)
 writeFileSync('dist/LICENSE.txt', text('LICENSE'))
 writeFileSync('dist/.nojekyll', '')

@@ -16,3 +16,27 @@ for (const { name, data, expected } of scenarios)
       )
     }
   })
+
+import { sample } from '../src/core/demo'
+import { demoExpected } from './scenarios'
+test('full demo matches its independent payment IDs in either order', () => {
+  const d = sample()
+  for (const payments of [d.payments, [...d.payments].reverse()]) {
+    const rows = reconcile({ ...d, payments })
+    assert.deepEqual(
+      rows.filter((r) => r.i != null).map((r) => (r.p == null ? null : payments[r.p].id)),
+      demoExpected,
+    )
+    assert.deepEqual(
+      rows.filter((r) => r.i == null).map((r) => payments[r.p!].id),
+      ['P45'],
+    )
+  }
+})
+test('a broad duplicate group never picks its first 48 payments', () => {
+  const d = sample()
+  const payments = Array.from({ length: 49 }, (_, n) => ({ ...d.payments[0], id: 'P' + (n + 1) }))
+  const rows = reconcile({ ...d, invoices: [d.invoices[0]], payments })
+  assert.equal(rows.length, 50)
+  assert.ok(rows.every((r) => r.status === 'Unmatched'))
+})

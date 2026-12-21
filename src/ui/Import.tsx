@@ -1,99 +1,109 @@
-import { useRef, useState } from 'react'
+import { useEffect, useState, useRef } from 'react'
 import {
-  ReceiptText,
-  Landmark,
-  UploadCloud,
-  FileSpreadsheet,
-  CheckCircle2,
   ArrowRight,
   Download,
+  FileSpreadsheet,
+  Landmark,
+  ReceiptText,
+  UploadCloud,
   X,
-  ShieldCheck,
 } from 'lucide-react'
-import {
-  columns,
-  currencies,
-  download,
-  entries,
-  guess,
-  readFile,
-  sampleCSV,
-  type Grid,
-  type Mapping,
-} from '../core/files'
+import { columns, currencies, guess, sampleCSV, download, type Mapping } from '../core/files'
 import { sample } from '../core/demo'
-import type { Data } from '../core/features'
-type Source = { grid: Grid; map: Mapping }
-function Slot({
-  invoice,
-  source,
-  change,
-}: {
-  invoice: boolean
+import { useCopy, describeError } from '../lang'
+import { FileSession } from '../worker/client'
+import { readDocument } from '../core/read'
+import type { Preview, Batch } from '../worker/jobs'
+
+type Source = { preview: Preview; map: Mapping }
+type SlotProps = {
+  session: () => FileSession
+  slot: 0 | 1
   source?: Source
   change: (s?: Source) => void
-}) {
+  disabled: boolean
+}
+function Slot({ slot, source, change, session, disabled }: SlotProps) {
   const input = useRef<HTMLInputElement>(null)
-  const [error, setError] = useState(''),
-    [busy, setBusy] = useState(false),
-    [hover, setHover] = useState(false)
-  const label = invoice ? 'Invoices' : 'Payments'
+  const [busy, setBusy] = useState(false),
+    [hover, setHover] = useState(false),
+    [error, setError] = useState('')
+  const t = useCopy(),
+    label = slot ? t('Payments', '입금 내역') : t('Invoices', '청구 내역')
   async function load(file?: File) {
-    if (!file || busy) return
+    if (!file || busy || disabled) return
     setBusy(true)
     setError('')
     try {
-      const g = await readFile(file)
-      change({ grid: g, map: guess(g.headers) })
+      const preview = /\.(tsv|csv)$/i.test(file.name)
+        ? await session().run({ kind: 'csv', slot, file })
+        : await session().run({ kind: 'document', slot, grid: await readDocument(file) })
+      change({ preview, map: guess(preview.headers) })
     } catch (e) {
-      setError((e as Error).message || 'Cannot read this spreadsheet.')
+      setError((e as Error).message)
     } finally {
       setBusy(false)
       if (input.current) input.current.value = ''
     }
   }
+  const labels = [
+    slot ? t('Payer', '입금자') : t('Customer', '거래처'),
+    t('Amount', '금액'),
+    t('Invoice reference', '청구 참조번호'),
+    t('Date', '날짜'),
+  ]
   return (
-    <section className="source">
+    <div className="source">
       <h3>
-        {invoice ? <ReceiptText size={17} /> : <Landmark size={17} />} {label}
+        {slot ? <Landmark /> : <ReceiptText />}
+        {label}
       </h3>
       <input
-        hidden
         ref={input}
-        type="file"
+        hidden
         aria-label={label}
+        type="file"
         accept=".csv,.tsv,.xlsx,.pdf"
         onChange={(e) => load(e.target.files?.[0])}
       />
       {source ? (
         <>
           <div className="file">
-            <FileSpreadsheet size={20} />
+            <FileSpreadsheet />
             <div>
-              <strong title={source.grid.name}>{source.grid.name}</strong>
+              <b>{source.preview.name}</b>
               <small>
-                {source.grid.rows.length} {source.grid.rows.length === 1 ? 'row' : 'rows'}
+                {source.preview.count.toLocaleString()}{' '}
+                {t(source.preview.count === 1 ? 'row' : 'rows', '행')}
               </small>
             </div>
-            <button aria-label={'Remove ' + label} className="icon" onClick={() => change()}>
-              <X size={15} />
+            <button
+              className="icon"
+              disabled={disabled}
+              aria-label={t('Remove ', '삭제 ') + label}
+              onClick={() => change()}
+            >
+              <X />
             </button>
           </div>
-          {columns.map((key, index) => (
+          {columns.map((key, i) => (
             <label className="field" key={key}>
-              {[invoice ? 'Customer' : 'Payer', 'Amount', 'Invoice reference', 'Date'][index]}
-              {index <= 1 ? ' *' : ' (optional)'}
+              {labels[i]}
+              {i <= 1 ? ' *' : t(' (optional)', ' (선택)')}
               <select
-                aria-label={label + ' ' + key}
+                disabled={disabled}
+                aria-label={label + ' ' + t(key, labels[i])}
                 value={source.map[key]}
                 onChange={(e) =>
                   change({ ...source, map: { ...source.map, [key]: Number(e.target.value) } })
                 }
               >
-                <option value={-1}>{index <= 1 ? 'Select column' : 'Skip'}</option>
-                {source.grid.headers.map((h, n) => (
-                  <option key={n} value={n}>
-                    {h} · {String(source.grid.rows[0]?.[n] ?? '').slice(0, 26)}
+                <option value="-1">
+                  {i <= 1 ? t('Select column', '열 선택') : t('Skip', '건너뛰기')}
+                </option>
+                {source.preview.headers.map((h, n) => (
+                  <option value={n} key={n}>
+                    {h} · {String(source.preview.first[n] ?? '').slice(0, 28)}
                   </option>
                 ))}
               </select>
@@ -102,8 +112,8 @@ function Slot({
         </>
       ) : (
         <button
-          className={'drop' + (hover ? ' hover' : '')}
-          disabled={busy}
+          className={'drop' + (hover ? ' over' : '')}
+          disabled={busy || disabled}
           onClick={() => input.current?.click()}
           onDragOver={(e) => {
             e.preventDefault()
@@ -116,92 +126,90 @@ function Slot({
             load(e.dataTransfer.files[0])
           }}
         >
-          <UploadCloud size={25} />
-          <strong>{busy ? 'Reading…' : 'Upload ' + label.toLowerCase()}</strong>
-          <small>Drop a file here or browse</small>
+          <UploadCloud />
+          <b>{busy ? t('Reading…', '읽는 중…') : t('Choose a file', '파일 선택')}</b>
+          <small>{t('or drop it here', '또는 여기에 끌어 놓기')}</small>
         </button>
       )}
       {error && (
-        <div className="error" role="alert">
-          {error}
+        <div role="alert" className="error">
+          {describeError(error, t)}
         </div>
       )}
       <button
-        className="text-btn example"
+        className="text"
         onClick={() => {
           const d = sample()
-          download(d.files[invoice ? 0 : 1], sampleCSV(invoice ? d.invoices : d.payments, invoice))
+          download(d.files[slot], sampleCSV(slot ? d.payments : d.invoices, !slot))
         }}
       >
-        <Download size={13} />
-        Example CSV
+        <Download />
+        {t('Example CSV', '예시 CSV')}
       </button>
-    </section>
+    </div>
   )
 }
-export function ImportForm({
+export default function ImportForm({
   start,
   previous,
 }: {
-  start: (data: Data) => void
+  start: (d: Batch) => void
   previous: boolean
 }) {
-  const [left, setLeft] = useState<Source>(),
-    [right, setRight] = useState<Source>(),
-    [currency, setCurrency] = useState('USD'),
-    [error, setError] = useState(''),
-    [busy, setBusy] = useState(false)
-  const [replace, setReplace] = useState(false)
-  const ready = !!left && !!right && (!previous || replace)
-  function submit() {
-    if (!left || !right || !ready) return
+  const t = useCopy()
+  const ref = useRef<FileSession | null>(null)
+  const session = () => (ref.current ??= new FileSession())
+  useEffect(() => () => ref.current?.close(), [])
+  const [sources, setSources] = useState<(Source | undefined)[]>([])
+  const [currency, setCurrency] = useState('USD'),
+    [replace, setReplace] = useState(false),
+    [busy, setBusy] = useState(false),
+    [error, setError] = useState('')
+  async function submit() {
+    const [a, b] = sources
+    if (!a || !b || busy || (previous && !replace)) return
     setBusy(true)
     setError('')
-    setTimeout(() => {
-      try {
-        const invoices = entries(left.grid, left.map, currency, 'I'),
-          payments = entries(right.grid, right.map, currency, 'P')
-        start({
-          invoices,
-          payments,
-          currency,
-          demo: false,
-          files: [left.grid.name, right.grid.name],
-        })
-      } catch (e) {
-        setError((e as Error).message)
-        setBusy(false)
-      }
-    }, 40)
+    try {
+      start(await session().run({ kind: 'match', maps: [a.map, b.map], currency }))
+    } catch (e) {
+      setError((e as Error).message)
+      setBusy(false)
+    }
   }
   return (
-    <>
+    <div className="importForm">
       <p>
-        Use two files in the same currency. Check the column mapping and first row before matching.
+        {t(
+          'Choose two files in the same currency. Check the columns against the first row.',
+          '같은 통화로 작성한 두 파일을 올린 뒤 첫 행의 예시와 열 이름을 확인하세요.',
+        )}
       </p>
       <div className="imports">
-        <Slot
-          source={left}
-          invoice
-          change={(s) => {
-            setLeft(s)
-            setError('')
-          }}
-        />
-        <Slot
-          source={right}
-          invoice={false}
-          change={(s) => {
-            setRight(s)
-            setError('')
-          }}
-        />
+        {([0, 1] as const).map((i) => (
+          <Slot
+            key={i}
+            slot={i}
+            session={session}
+            source={sources[i]}
+            disabled={busy}
+            change={(source) => {
+              setSources((old) => {
+                const next = old.slice()
+                next[i] = source
+                return next
+              })
+              setError('')
+            }}
+          />
+        ))}
       </div>
-      <div className="importOptions">
+      <div className="options">
         <label>
-          Currency{' '}
+          {t('Currency', '통화')}
           <select
-            aria-label="Currency"
+            aria-label={t('Currency', '통화')}
+            disabled={busy}
             value={currency}
             onChange={(e) => setCurrency(e.target.value)}
           >
@@ -210,47 +218,40 @@ export function ImportForm({
             ))}
           </select>
         </label>
-        <small>CSV, TSV, XLSX (first sheet) or text PDF · 1,000 rows · 5 MB each</small>
+        <small>
+          {t('CSV / TSV · 100,000 rows · 25 MB', 'CSV / TSV · 10만 행 · 25MB')}
+          <br />
+          {t('XLSX / text PDF · 1,000 rows · 5 MB', 'XLSX / 텍스트 PDF · 1천 행 · 5MB')}
+        </small>
       </div>
-      <details className="raw">
-        <summary>Supported formats and PDF limits</summary>
+      <details>
+        <summary>{t('File requirements', '파일 작성 방법')}</summary>
         <p>
-          Use positive amounts with a decimal point and optional thousands commas. Dates use
-          YYYY-MM-DD. For PDFs, use a simple left-aligned table with the same headers on every page,
-          or one record per page with Customer, Reference, Date and Amount on separate lines
-          followed by a colon and the value. Check extracted rows carefully. Scanned PDFs are
-          unsupported.
+          {t(
+            'Use one header row, positive amounts and optional YYYY-MM-DD dates. Excel reads the first sheet. Use text PDFs with the same simple table on each page, or one record per page with separate Customer, Reference, Date and Amount lines, each followed by a colon and a value. Check every extracted row. No scans or split payments.',
+            '첫 행은 열 제목, 금액은 양수, 날짜는 YYYY-MM-DD 형식으로 입력하세요. 엑셀은 첫 시트만 읽어요. PDF는 페이지마다 같은 형식의 표를 쓰거나 한 페이지에 거래 한 건씩 거래처, 참조번호, 날짜, 금액 뒤에 콜론과 값을 한 줄씩 적어주세요. 추출한 행을 확인하세요. 스캔본과 분할 입금은 지원하지 않아요.',
+          )}
         </p>
       </details>
-      <p className="localNote">
-        <ShieldCheck size={16} />
-        Files stay in this tab. Export before closing or starting over.
-      </p>
       {previous && (
         <label className="check">
           <input type="checkbox" checked={replace} onChange={(e) => setReplace(e.target.checked)} />
-          Replace this workspace and its activity history
+          {t('Replace the current workspace and its history', '현재 작업과 검토 기록 교체')}
         </label>
       )}
       {error && (
-        <p className="error" role="alert">
-          {error}
-        </p>
+        <div className="error" role="alert">
+          {describeError(error, t)}
+        </div>
       )}
-      <div className="modalFoot">
-        <button
-          className="btn"
-          disabled={busy || (previous && !replace)}
-          onClick={() => start(sample())}
-        >
-          <CheckCircle2 size={16} />
-          Load sample
-        </button>
-        <button className="btn primary" disabled={!ready || busy} onClick={submit}>
-          {busy ? 'Matching…' : 'Reconcile'}
-          <ArrowRight size={16} />
-        </button>
-      </div>
-    </>
+      <button
+        className="btn primary full"
+        disabled={!sources[0] || !sources[1] || busy || (previous && !replace)}
+        onClick={submit}
+      >
+        {busy ? t('Comparing…', '대조 중…') : t('Reconcile', '대조 시작')}
+        <ArrowRight />
+      </button>
+    </div>
   )
 }

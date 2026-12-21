@@ -144,12 +144,16 @@ export function guess(headers: string[]): Mapping {
     ]),
   ) as Mapping
 }
-export function grid(name: string, table: unknown[][]): Grid {
+export function grid(name: string, table: unknown[][], max = 1000): Grid {
   const clean = table.filter((r) => r.some((v) => v != null && String(v).trim() !== ''))
   if (clean.length < 2) throw Error('Include a header and at least one transaction.')
   const headers = clean[0].map((v, i) => String(v ?? '').trim() || 'Column ' + (i + 1))
-  if (headers.length < 2 || headers.length > 80 || clean.length > 1001)
-    throw Error('Use 2–80 columns and up to 1,000 rows per file.')
+  if (headers.length < 2 || headers.length > 80 || clean.length > max + 1)
+    throw Error(
+      max === 1000
+        ? 'Use 2–80 columns and up to 1,000 rows per file.'
+        : 'Use 2–80 columns and up to 100,000 rows per file.',
+    )
   const rows = clean.slice(1)
   if (
     rows.some(
@@ -167,25 +171,7 @@ export function parseCSV(name: string, text: string) {
   })
   if (parsed.errors.some((e) => e.type === 'Quotes'))
     throw Error('Check the quotation marks in this CSV.')
-  return grid(name, parsed.data)
-}
-export async function readFile(file: File) {
-  if (file.size > 5 * 1024 * 1024) throw Error('Use a file smaller than 5 MB.')
-  if (/\.pdf$/i.test(file.name)) {
-    const { readPdf } = await import('./pdf')
-    return readPdf(file)
-  }
-  if (/\.xlsx$/i.test(file.name)) {
-    const { default: read } = await import('read-excel-file')
-    return grid(file.name, await read(file))
-  }
-  if (!/\.(csv|tsv)$/i.test(file.name)) throw Error('Choose a CSV, TSV, XLSX or text PDF.')
-  const bytes = await file.arrayBuffer()
-  const text = new TextDecoder().decode(bytes)
-  return parseCSV(
-    file.name,
-    text.includes('\uFFFD') ? new TextDecoder('euc-kr').decode(bytes) : text,
-  )
+  return grid(name, parsed.data, 100000)
 }
 export function entries(g: Grid, m: Mapping, currency: string, prefix: string): Entry[] {
   if (m.party < 0 || m.amount < 0) throw Error(g.name + ' — select a name and an amount.')
@@ -193,6 +179,7 @@ export function entries(g: Grid, m: Mapping, currency: string, prefix: string): 
   if (new Set(selected).size !== selected.length)
     throw Error(g.name + ' — choose a different column for each field.')
   const currencyCol = g.headers.findIndex((h) => /^(currency|통화|통화코드)$/i.test(h))
+  let sum = 0
   return g.rows.map((row, i) => {
     try {
       const party = String(row[m.party] ?? '').trim(),
@@ -203,10 +190,13 @@ export function entries(g: Grid, m: Mapping, currency: string, prefix: string): 
         .trim()
         .toUpperCase()
       if (given && given !== currency) throw Error('Currency differs from ' + currency)
+      const amount = parseAmount(row[m.amount], currency)
+      sum += amount
+      if (!Number.isSafeInteger(sum)) throw Error('Total exceeds the safe integer limit.')
       return {
         party,
         ref,
-        amount: parseAmount(row[m.amount], currency),
+        amount,
         date: isoDate(row[m.date]),
         id: prefix + (i + 1),
       }

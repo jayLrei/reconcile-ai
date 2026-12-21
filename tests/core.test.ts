@@ -89,7 +89,7 @@ test('invalid dates and malformed inputs fail explicitly', () => {
   assert.throws(() => entries(g, guess(g.headers), 'USD', 'P'))
   assert.throws(() => parseCSV('empty', ''))
   assert.throws(() => parseCSV('t', 'Payer,Amount\nA,15,000'))
-  assert.throws(() => parseCSV('t', 'Payer,Amount\n' + 'A,1\n'.repeat(1001)))
+  assert.throws(() => parseCSV('t', 'Payer,Amount\n' + 'A,1\n'.repeat(100001)))
 })
 test('sample file round trip preserves dates and minor units', () => {
   const d = sample(),
@@ -104,4 +104,9 @@ test('CSV keeps both source records and escapes formula-like text', () => {
   assert.equal(out[1][3], "'=1+2")
   assert.equal(out[1].at(-1), '150.00')
   assert.equal(out.length, 50)
+})
+
+test('reject unsafe totals even when individual values are valid', () => {
+  const g = parseCSV('x', 'Payer,Amount\n' + 'A,10000000000\n'.repeat(9100))
+  assert.throws(() => entries(g, guess(g.headers), 'USD', 'I'), /safe integer/)
 })

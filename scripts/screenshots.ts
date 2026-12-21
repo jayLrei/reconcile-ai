@@ -2,42 +2,55 @@ import { chromium } from '@playwright/test'
 import { pathToFileURL } from 'node:url'
 import { resolve } from 'node:path'
 import { mkdirSync } from 'node:fs'
+import assert from 'node:assert/strict'
 
 const browser = await chromium.launch()
 try {
+  const desktop = { width: 1440, height: 940 }
   const page = await browser.newPage({
-    viewport: { width: 1440, height: 1000 },
-    deviceScaleFactor: 1,
+    viewport: desktop,
+    locale: 'en-US',
+    offline: true,
+    reducedMotion: 'reduce',
   })
-  page.on('pageerror', (e) => console.error(e))
-  await page.goto(pathToFileURL(resolve('dist/index.html')).href)
-  await page
-    .getByRole('heading', { name: 'Reconciliation', exact: true })
-    .waitFor({ timeout: 5000 })
-  await page.evaluate(() => document.fonts.ready)
+  const errors: string[] = []
+  page.on('pageerror', (e) => errors.push(e.message))
+  const url = pathToFileURL(resolve('dist/index.html')).href
   mkdirSync('docs/images', { recursive: true })
-  await page.screenshot({ path: 'docs/images/workspace.png', fullPage: true })
-  await page.getByRole('button', { name: 'Dark mode' }).click()
-  await page.screenshot({ path: 'docs/images/dark.png', fullPage: true })
-  await page.getByRole('button', { name: 'Light mode' }).click()
-  for (const width of [1280, 1024, 768, 390, 360]) {
-    await page.setViewportSize({ width, height: 844 })
-    await page.waitForTimeout(150)
-    console.log(
-      width,
-      await page.evaluate(() => ({
-        width: document.body.scrollWidth,
-        over: [
-          ...document.querySelectorAll(
-            'td,.toolbar,.panelBody,.tabs,.metric,.actions,.titleBar,.top',
-          ),
-        ]
-          .filter((e) => e.scrollWidth > e.clientWidth + 1)
-          .map((e) => e.className),
-      })),
-    )
-    if (width === 390) await page.screenshot({ path: 'docs/images/mobile.png' })
+  const shot = async (name: string) => {
+    await page.evaluate(() => document.fonts.ready)
+    await page.screenshot({ path: 'docs/images/' + name + '.png', fullPage: true })
   }
+  async function sizes() {
+    for (const width of [1280, 1024, 912, 768, 390, 360, 320]) {
+      await page.setViewportSize({ width, height: 844 })
+      const extra = await page.evaluate(
+        () =>
+          Math.max(document.body.scrollWidth, document.documentElement.scrollWidth) - innerWidth,
+      )
+      assert.equal(extra, 0, 'Horizontal overflow at ' + width)
+    }
+    await page.setViewportSize(desktop)
+  }
+  await page.goto(url + '?lang=ko')
+  await page.locator('.scene').waitFor()
+  await shot('home-ko')
+  await sizes()
+  await page.getByRole('button', { name: 'English' }).click()
+  await shot('home')
+  await sizes()
+  await page.locator('.scene').click()
+  await page.locator('.paired').waitFor()
+  await shot('workspace')
+  await page.getByRole('button', { name: 'Dark mode' }).click()
+  await shot('dark')
+  await page.getByRole('button', { name: 'Light mode' }).click()
+  await sizes()
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.locator('.items button').first().click()
+  await shot('mobile')
+  await sizes()
+  assert.deepEqual(errors, [])
 } finally {
   await browser.close()
 }

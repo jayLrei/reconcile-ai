@@ -1,0 +1,190 @@
+import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { Download, Redo2, Undo2, X, ArrowUpRight } from 'lucide-react'
+import { useCopy } from '../lang'
+import { FileSession } from '../worker/client'
+import type { Session } from '../core/session'
+import { download, format } from '../core/files'
+import { totals } from '../core/match'
+
+export function Modal({
+  title,
+  close,
+  children,
+  wide = false,
+}: {
+  title: string
+  close: () => void
+  children: ReactNode
+  wide?: boolean
+}) {
+  const dialog = useRef<HTMLDialogElement>(null)
+  const t = useCopy()
+  useEffect(() => {
+    const d = dialog.current!
+    d.showModal()
+    return () => d.close()
+  }, [])
+  return (
+    <dialog
+      className={wide ? 'wide' : ''}
+      aria-label={title}
+      ref={dialog}
+      onCancel={close}
+      onClick={(event) => {
+        if (event.target === dialog.current) close()
+      }}
+    >
+      <div className="popup">
+        <div className="modalHead">
+          <h2>{title}</h2>
+          <button className="icon" onClick={close} aria-label={t('Close', '닫기')}>
+            <X />
+          </button>
+        </div>
+        {children}
+      </div>
+    </dialog>
+  )
+}
+export function History({
+  value,
+  back,
+  forward,
+}: {
+  value: Session
+  back: () => void
+  forward: () => void
+}) {
+  const t = useCopy()
+  return (
+    <>
+      <div className="actions">
+        <button className="btn ghost" disabled={!value.past.length} onClick={back}>
+          <Undo2 />
+          {t('Undo last', '실행 취소')}
+        </button>
+        <button className="btn ghost" disabled={!value.future.length} onClick={forward}>
+          <Redo2 />
+          {t('Redo', '다시 실행')}
+        </button>
+      </div>
+      {value.past
+        .slice(-100)
+        .reverse()
+        .map((a, n) => (
+          <div className="event" key={n}>
+            <div>
+              <b>{value.data.invoices[a.invoice].party}</b>
+              <small>
+                {a.payment == null ? t('Unlinked', '연결 해제') : t('Confirmed', '연결 확정')} · I
+                {a.invoice + 1} ↔ P{(a.payment ?? a.before.p!) + 1}
+              </small>
+            </div>
+            <small>{new Date(a.time).toLocaleTimeString(t('en-US', 'ko-KR'))}</small>
+          </div>
+        ))}
+      <p>
+        {value.past.length
+          ? t('Showing the last 100 decisions at most.', '최근 100개 결정까지 표시해요.')
+          : t('No manual decisions yet.', '아직 직접 검토한 기록이 없어요.')}
+      </p>
+      <small>{value.data.files.join(' · ')}</small>
+    </>
+  )
+}
+export function Export({ value, finish }: { value: Session; finish: () => void }) {
+  const { rows, data } = value
+  const t = useCopy(),
+    [busy, setBusy] = useState(false),
+    [error, setError] = useState(false)
+  const client = useRef<FileSession | null>(null)
+  useEffect(() => () => client.current?.close(), [])
+  async function save() {
+    setBusy(true)
+    try {
+      const worker = (client.current = new FileSession())
+      const csv = await worker.run({ kind: 'export', data, rows })
+      download('reconciliation-' + data.currency + '.csv', csv)
+      finish()
+    } catch {
+      setBusy(false)
+      setError(true)
+    }
+  }
+  const { billed, paid, difference } = totals(data, rows)
+  const open = rows.filter((r) => r.status === 'Review' || r.status === 'Unmatched').length
+  return (
+    <>
+      <p>
+        {t(
+          'Exports every record, including pending items and rows outside the current filter.',
+          '현재 필터와 관계없이 미검토 거래를 포함한 전체 내역을 저장해요.',
+        )}
+      </p>
+      <div className="sum">
+        <div>
+          {t('Invoiced', '청구 합계')}
+          <b>{format(billed, data.currency)}</b>
+        </div>
+        <div>
+          {t('Received', '입금 합계')}
+          <b>{format(paid, data.currency)}</b>
+        </div>
+        <div>
+          {t('Net difference', '전체 차액')}
+          <b>{format(difference, data.currency)}</b>
+        </div>
+        <div>
+          {t('Open records', '남은 검토 건수')}
+          <b>{open.toLocaleString()}</b>
+        </div>
+      </div>
+      {error && (
+        <p role="alert">
+          {t('Export failed. Please try again.', '내보내기에 실패했어요. 다시 시도해 주세요.')}
+        </p>
+      )}
+      <button className="btn primary full" disabled={busy} onClick={save}>
+        <Download />
+        {busy ? t('Preparing file…', '파일 생성 중…') : t('Download CSV', 'CSV 다운로드')}
+      </button>
+    </>
+  )
+}
+export function Guide() {
+  const t = useCopy()
+  return (
+    <section className="guide">
+      <h3>{t('1. Add two files', '1. 파일 두 개를 준비하세요')}</h3>
+      <p>
+        {t(
+          'Use one invoice list and one incoming payment list. Both need a name and amount in a single currency. A date and a shared reference help narrow matches.',
+          '청구 목록과 입금 목록에 같은 통화의 금액과 거래처명이 필요해요. 날짜와 참조번호가 있으면 비교가 쉬워져요.',
+        )}
+      </p>
+      <h3>{t('2. Review differences', '2. 차이를 확인하세요')}</h3>
+      <p>
+        {t(
+          'Only unique references with matching names and amounts link automatically. The local model ranks other pairs. Scores describe how closely two records match. Close ties and large discrepancies stay unlinked.',
+          '참조번호가 고유하고 이름과 금액도 일치할 때만 자동 연결해요. 나머지는 기기 안에서 모델이 비교해요. 점수는 두 거래가 비슷한 정도를 뜻해요. 후보가 비슷하거나 차액이 너무 크면 직접 연결하세요.',
+        )}
+      </p>
+      <h3>{t('3. Confirm and export', '3. 연결하고 내보내세요')}</h3>
+      <p>
+        {t(
+          'Approve to connect one invoice and one payment. The difference remains visible. Reject to make both available again. Export before closing the tab or explicitly save a local copy.',
+          '청구서와 입금을 일대일로 연결해도 차액은 남아요. 거절하면 두 거래를 다시 연결할 수 있어요. 탭을 닫기 전에 내보내거나 이 기기에 저장하세요.',
+        )}
+      </p>
+      <a
+        className="text"
+        target="_blank"
+        rel="noreferrer"
+        href="https://github.com/jayLrei/reconcile-ai/issues/new?template=usability.yml"
+      >
+        {t('Suggest an improvement', '개선 의견 남기기')}
+        <ArrowUpRight />
+      </a>
+    </section>
+  )
+}

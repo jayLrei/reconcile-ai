@@ -1,0 +1,330 @@
+import { useState, useMemo } from 'react'
+import {
+  ArrowRightLeft,
+  Check,
+  ChevronLeft,
+  ChevronRight,
+  Landmark,
+  ReceiptText,
+  Unlink2,
+  X,
+  Link2,
+  Sparkles,
+  Search,
+} from 'lucide-react'
+import { format } from '../core/files'
+import type { Entry } from '../core/features'
+import { dateLabel, useCopy } from '../lang'
+import { signals, score, type Pair } from '../core/match'
+import type { Batch } from '../worker/jobs'
+
+export type Action = (r: Pair, p?: number) => void
+type Props = Batch & {
+  row: Pair
+  change: Action
+  back: () => void
+  move: (step: number) => void
+  position: number
+  count: number
+}
+function Picker({
+  data,
+  rows,
+  row,
+  change,
+  cancel,
+}: Batch & { row: Pair; change: Action; cancel: () => void }) {
+  const t = useCopy()
+  const [query, search] = useState('')
+  const [choice, setChoice] = useState('')
+  const inv = row.i != null
+  const choices = useMemo(() => {
+    const q = query.trim().toLowerCase()
+    const available = []
+    for (const r of rows) {
+      if (inv ? r.i != null : r.p != null) continue
+      const item = inv ? data.payments[r.p!] : data.invoices[r.i!]
+      if (
+        !q ||
+        [item.party, item.id, item.ref, item.date, String(item.amount)]
+          .join(' ')
+          .toLowerCase()
+          .includes(q)
+      ) {
+        available.push({ item, r })
+        if (available.length >= 31) break
+      }
+    }
+    return available
+  }, [rows, query, inv, data])
+  const selected = choices.find((x) => x.item.id === choice)
+  const diff = selected
+    ? inv
+      ? data.invoices[row.i!].amount - selected.item.amount
+      : selected.item.amount - data.payments[row.p!].amount
+    : 0
+  return (
+    <div className="picker">
+      <h3>
+        {inv ? t('Available payments', '미연결 입금') : t('Available invoices', '미연결 청구서')}
+      </h3>
+      <label className="search">
+        <Search />
+        <input
+          aria-label={t('Search available records', '연결할 거래 검색')}
+          value={query}
+          placeholder={t('Name, reference or row ID', '이름, 참조번호, 행 ID')}
+          onChange={(e) => {
+            search(e.target.value)
+            setChoice('')
+          }}
+        />
+      </label>
+      <div className="choices">
+        {choices.slice(0, 30).map(({ item }) => (
+          <button
+            key={item.id}
+            aria-pressed={item.id === choice}
+            onClick={() => setChoice(item.id)}
+          >
+            <span>
+              {item.party}
+              <small>
+                {item.id} · {item.ref || '—'} · {dateLabel(item.date, t)}
+              </small>
+            </span>
+            <b>{format(item.amount, data.currency)}</b>
+          </button>
+        ))}
+      </div>
+      {!choices.length ? (
+        <p>
+          {query
+            ? t('No results.', '검색 결과가 없어요.')
+            : t(
+                'All records on the other side are linked. Unlink one first.',
+                '반대쪽 거래가 모두 연결돼 있어요. 연결을 먼저 해제하세요.',
+              )}
+        </p>
+      ) : choices.length > 30 ? (
+        <small>
+          {t(
+            'Showing 30. Search by reference to narrow the list.',
+            '30건까지 표시해요. 참조번호로 검색해 보세요.',
+          )}
+        </small>
+      ) : null}
+      {selected && (
+        <p>
+          {t('Difference', '차액')} <b>{format(diff, data.currency)}</b>
+        </p>
+      )}
+      <div className="actions">
+        <button className="btn ghost" onClick={cancel}>
+          {t('Cancel', '취소')}
+        </button>
+        <button
+          className="btn primary"
+          disabled={!selected}
+          onClick={() => {
+            if (selected) change(inv ? row : selected.r, inv ? selected.r.p : row.p)
+          }}
+        >
+          <Link2 />
+          {t('Confirm link', '연결 확정')}
+        </button>
+      </div>
+    </div>
+  )
+}
+function Sheet({
+  item,
+  source,
+  currency,
+  invoice,
+}: {
+  item?: Entry
+  source: string
+  currency: string
+  invoice: boolean
+}) {
+  const t = useCopy()
+  return (
+    <div className="sheet">
+      <div className="sheetHead">
+        {invoice ? <ReceiptText /> : <Landmark />}
+        {invoice ? t('Invoice', '청구서') : t('Payment', '입금 내역')}
+      </div>
+      {item ? (
+        <>
+          <strong>{format(item.amount, currency)}</strong>
+          <dl>
+            <dt>{invoice ? t('Customer', '거래처') : t('Payer', '입금자')}</dt>
+            <dd>{item.party}</dd>
+            <dt>{t('Reference', '참조번호')}</dt>
+            <dd>{item.ref || t('No reference', '참조번호 없음')}</dd>
+            <dt>{t('Date', '날짜')}</dt>
+            <dd>{dateLabel(item.date, t)}</dd>
+          </dl>
+          <small title={source}>
+            {item.id} · {source}
+          </small>
+        </>
+      ) : (
+        <p className="blank">
+          {invoice
+            ? t('No invoice linked', '연결된 청구서 없음')
+            : t('No payment linked', '연결된 입금 없음')}
+        </p>
+      )}
+    </div>
+  )
+}
+export function Comparison({ row, data, rows, change, move, back, position, count }: Props) {
+  const [picking, pick] = useState(false)
+  const t = useCopy()
+  const a = row.i == null ? undefined : data.invoices[row.i],
+    b = row.p == null ? undefined : data.payments[row.p]
+  const both = a && b
+  const diff = (a?.amount || 0) - (b?.amount || 0)
+  const sum = format(Math.abs(diff), data.currency)
+  const reason = row.reason
+  const title = !both
+    ? a
+      ? t('No linked payment', '입금 미연결')
+      : t('No linked invoice', '청구서 미연결')
+    : diff > 0
+      ? t('Short by ' + sum, sum + ' 부족')
+      : diff < 0
+        ? t('Overpaid by ' + sum, sum + ' 초과')
+        : t('Amounts agree', '금액 일치')
+  const x = a && b ? signals(a, b) : null
+  const desc = !x
+    ? reason === 'ambiguous'
+      ? t(
+          'Several records compete for this link. Check the originals before assigning it.',
+          '비슷한 후보가 겹쳐요. 원본을 확인하고 직접 연결하세요.',
+        )
+      : reason === 'conflict'
+        ? t(
+            'The same reference appears with a conflicting amount or name. Verify it manually.',
+            '참조번호는 같지만 금액이나 이름 차이가 커요. 직접 확인하세요.',
+          )
+        : t(
+            'No reliable link. Search the unlinked records or leave this item open.',
+            '연결할 근거가 부족해요. 미연결 거래를 검색하거나 보류하세요.',
+          )
+    : row.status === 'Matched'
+      ? t(
+          'Unique reference, normalized customer name and amount all agree.',
+          '고유 참조번호와 정리한 거래처명, 금액이 모두 일치해요.',
+        )
+      : row.status === 'Approved'
+        ? t(
+            'You confirmed this link. Both original amounts remain in the export.',
+            '직접 연결을 확정했어요. 청구액과 입금액을 그대로 내보내요.',
+          )
+        : (x[3]
+            ? t('Same reference. ', '참조번호가 같아요. ')
+            : t('Missing reference. ', '참조번호가 비어 있어요. ')) +
+          (x[1]
+            ? t(
+                'Names agree after removing legal suffixes. ',
+                '법인 표기를 정리하면 이름이 같아요. ',
+              )
+            : t('Check the difference in names. ', '이름 차이를 확인하세요. ')) +
+          (diff
+            ? t('Approving keeps the difference visible.', '승인해도 차액은 남아요.')
+            : t('Both amounts agree.', '금액은 일치해요.'))
+  return (
+    <article className="comparison">
+      <div className="bar">
+        <button className="text mobileOnly" onClick={back}>
+          <ChevronLeft />
+          {t('List', '목록')}
+        </button>
+        <span className="state">
+          {row.status === 'Matched'
+            ? t('Exact match', '자동 연결')
+            : row.status === 'Approved'
+              ? t('Approved', '승인됨')
+              : row.status === 'Review'
+                ? t('Suggested match', '연결 제안')
+                : t('Unmatched', '미연결')}
+        </span>
+        <div className="step">
+          <button
+            className="icon"
+            aria-label={t('Previous record', '이전 거래')}
+            disabled={!position}
+            onClick={() => move(-1)}
+          >
+            <ChevronLeft />
+          </button>
+          <span>
+            {position + 1} / {count}
+          </span>
+          <button
+            className="icon"
+            aria-label={t('Next record', '다음 거래')}
+            disabled={position >= count - 1}
+            onClick={() => move(1)}
+          >
+            <ChevronRight />
+          </button>
+        </div>
+      </div>
+      <div className="reviewTitle">
+        <h2>{(a || b)!.party}</h2>
+        <span className={diff ? 'variance' : 'ok'}>{title}</span>
+      </div>
+      <div className="paired">
+        <Sheet item={a} source={data.files[0]} currency={data.currency} invoice />
+        <span className="bridge">
+          <ArrowRightLeft />
+        </span>
+        <Sheet item={b} source={data.files[1]} currency={data.currency} invoice={false} />
+      </div>
+      <div className="insight">
+        <div>
+          <Sparkles />
+          <b>{t('Why this result?', '이렇게 판단한 이유')}</b>
+          {a && b && row.status === 'Review' && (
+            <span>
+              {t('Match score', '연결 점수')} {Math.round(score(a, b) * 100)}/100
+            </span>
+          )}
+        </div>
+        <p>{desc}</p>
+      </div>
+      {picking ? (
+        <Picker data={data} rows={rows} row={row} change={change} cancel={() => pick(false)} />
+      ) : (
+        <div className="actions">
+          <button className="text" onClick={() => pick(true)}>
+            <Link2 />
+            {both ? t('Change payment', '입금 변경') : t('Link manually', '직접 연결')}
+          </button>
+          {both &&
+            (row.status === 'Review' ? (
+              <>
+                <button className="btn ghost" onClick={() => change(row)}>
+                  <X />
+                  {t('Reject', '거절')}
+                </button>
+                <button className="btn primary" onClick={() => change(row, row.p)}>
+                  <Check />
+                  {t('Approve match', '연결 승인')}
+                </button>
+              </>
+            ) : (
+              <button className="btn ghost" onClick={() => change(row)}>
+                <Unlink2 />
+                {t('Unlink', '연결 해제')}
+              </button>
+            ))}
+        </div>
+      )}
+    </article>
+  )
+}
