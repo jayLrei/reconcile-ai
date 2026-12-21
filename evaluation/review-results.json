@@ -1,0 +1,622 @@
+{
+  "development": {
+    "files": 200,
+    "invoices": 9600,
+    "proposals": 5794,
+    "errors": 790,
+    "slots": 1238,
+    "metrics": {
+      "input": {
+        "found": 170,
+        "recall": 0.21519,
+        "precision": 0.137318
+      },
+      "difference": {
+        "found": 167,
+        "recall": 0.211392,
+        "precision": 0.134895
+      },
+      "weakScore": {
+        "found": 193,
+        "recall": 0.244304,
+        "precision": 0.155897
+      },
+      "reference": {
+        "found": 303,
+        "recall": 0.383544,
+        "precision": 0.24475
+      },
+      "manual": {
+        "found": 410,
+        "recall": 0.518987,
+        "precision": 0.331179
+      },
+      "context": {
+        "found": 413,
+        "recall": 0.522785,
+        "precision": 0.333603
+      },
+      "ai": {
+        "found": 508,
+        "recall": 0.643038,
+        "precision": 0.410339
+      }
+    },
+    "assignment": {
+      "tp": 5004,
+      "fp": 790,
+      "fn": 2743,
+      "f1": 0.739089
+    }
+  },
+  "selected": "context",
+  "full": {
+    "primary": {
+      "files": 400,
+      "invoices": 19200,
+      "proposals": 11534,
+      "errors": 1581,
+      "slots": 2465,
+      "metrics": {
+        "input": {
+          "found": 358,
+          "recall": 0.226439,
+          "precision": 0.145233
+        },
+        "difference": {
+          "found": 352,
+          "recall": 0.222644,
+          "precision": 0.142799
+        },
+        "weakScore": {
+          "found": 368,
+          "recall": 0.232764,
+          "precision": 0.14929
+        },
+        "reference": {
+          "found": 621,
+          "recall": 0.392789,
+          "precision": 0.251927
+        },
+        "manual": {
+          "found": 820,
+          "recall": 0.518659,
+          "precision": 0.332657
+        },
+        "context": {
+          "found": 820,
+          "recall": 0.518659,
+          "precision": 0.332657
+        },
+        "ai": {
+          "found": 1023,
+          "recall": 0.647059,
+          "precision": 0.41501
+        }
+      },
+      "assignment": {
+        "tp": 9953,
+        "fp": 1581,
+        "fn": 5611,
+        "f1": 0.734593
+      }
+    },
+    "at10": {
+      "files": 400,
+      "invoices": 19200,
+      "proposals": 11534,
+      "errors": 1581,
+      "slots": 1329,
+      "metrics": {
+        "input": {
+          "found": 191,
+          "recall": 0.12081,
+          "precision": 0.143717
+        },
+        "difference": {
+          "found": 195,
+          "recall": 0.12334,
+          "precision": 0.146727
+        },
+        "weakScore": {
+          "found": 196,
+          "recall": 0.123972,
+          "precision": 0.147479
+        },
+        "reference": {
+          "found": 390,
+          "recall": 0.246679,
+          "precision": 0.293454
+        },
+        "manual": {
+          "found": 497,
+          "recall": 0.314358,
+          "precision": 0.373965
+        },
+        "context": {
+          "found": 520,
+          "recall": 0.328906,
+          "precision": 0.391272
+        },
+        "ai": {
+          "found": 723,
+          "recall": 0.457306,
+          "precision": 0.544018
+        }
+      },
+      "assignment": {
+        "tp": 9953,
+        "fp": 1581,
+        "fn": 5611,
+        "f1": 0.734593
+      }
+    },
+    "at40": {
+      "files": 400,
+      "invoices": 19200,
+      "proposals": 11534,
+      "errors": 1581,
+      "slots": 4774,
+      "metrics": {
+        "input": {
+          "found": 636,
+          "recall": 0.402277,
+          "precision": 0.133222
+        },
+        "difference": {
+          "found": 594,
+          "recall": 0.375712,
+          "precision": 0.124424
+        },
+        "weakScore": {
+          "found": 735,
+          "recall": 0.464896,
+          "precision": 0.153959
+        },
+        "reference": {
+          "found": 1038,
+          "recall": 0.656546,
+          "precision": 0.217428
+        },
+        "manual": {
+          "found": 1186,
+          "recall": 0.750158,
+          "precision": 0.248429
+        },
+        "context": {
+          "found": 1197,
+          "recall": 0.757116,
+          "precision": 0.250733
+        },
+        "ai": {
+          "found": 1326,
+          "recall": 0.83871,
+          "precision": 0.277755
+        }
+      },
+      "assignment": {
+        "tp": 9953,
+        "fp": 1581,
+        "fn": 5611,
+        "f1": 0.734593
+      }
+    },
+    "delta": 0.1284,
+    "ci": [
+      0.104571,
+      0.152005
+    ],
+    "cohorts": {
+      "standard": {
+        "errors": 343,
+        "slots": 750,
+        "ai": 0.740525,
+        "rule": 0.565598,
+        "delta": 0.174927
+      },
+      "recurring": {
+        "errors": 401,
+        "slots": 530,
+        "ai": 0.533666,
+        "rule": 0.396509,
+        "delta": 0.137157
+      },
+      "slow": {
+        "errors": 360,
+        "slots": 648,
+        "ai": 0.863889,
+        "rule": 0.783333,
+        "delta": 0.080556
+      },
+      "sparse": {
+        "errors": 477,
+        "slots": 537,
+        "ai": 0.51153,
+        "rule": 0.387841,
+        "delta": 0.12369
+      }
+    }
+  },
+  "noDates": {
+    "primary": {
+      "files": 400,
+      "invoices": 19200,
+      "proposals": 10187,
+      "errors": 1293,
+      "slots": 2188,
+      "metrics": {
+        "input": {
+          "found": 313,
+          "recall": 0.242073,
+          "precision": 0.143053
+        },
+        "difference": {
+          "found": 349,
+          "recall": 0.269915,
+          "precision": 0.159506
+        },
+        "weakScore": {
+          "found": 432,
+          "recall": 0.334107,
+          "precision": 0.197441
+        },
+        "reference": {
+          "found": 614,
+          "recall": 0.474865,
+          "precision": 0.280622
+        },
+        "manual": {
+          "found": 553,
+          "recall": 0.427688,
+          "precision": 0.252742
+        },
+        "context": {
+          "found": 630,
+          "recall": 0.487239,
+          "precision": 0.287934
+        },
+        "ai": {
+          "found": 803,
+          "recall": 0.621036,
+          "precision": 0.367002
+        }
+      },
+      "assignment": {
+        "tp": 8894,
+        "fp": 1293,
+        "fn": 6670,
+        "f1": 0.690769
+      }
+    },
+    "at10": {
+      "files": 400,
+      "invoices": 19200,
+      "proposals": 10187,
+      "errors": 1293,
+      "slots": 1208,
+      "metrics": {
+        "input": {
+          "found": 168,
+          "recall": 0.12993,
+          "precision": 0.139073
+        },
+        "difference": {
+          "found": 213,
+          "recall": 0.164733,
+          "precision": 0.176325
+        },
+        "weakScore": {
+          "found": 253,
+          "recall": 0.195669,
+          "precision": 0.209437
+        },
+        "reference": {
+          "found": 427,
+          "recall": 0.33024,
+          "precision": 0.353477
+        },
+        "manual": {
+          "found": 356,
+          "recall": 0.275329,
+          "precision": 0.294702
+        },
+        "context": {
+          "found": 404,
+          "recall": 0.312452,
+          "precision": 0.334437
+        },
+        "ai": {
+          "found": 573,
+          "recall": 0.443155,
+          "precision": 0.474338
+        }
+      },
+      "assignment": {
+        "tp": 8894,
+        "fp": 1293,
+        "fn": 6670,
+        "f1": 0.690769
+      }
+    },
+    "at40": {
+      "files": 400,
+      "invoices": 19200,
+      "proposals": 10187,
+      "errors": 1293,
+      "slots": 4234,
+      "metrics": {
+        "input": {
+          "found": 532,
+          "recall": 0.411446,
+          "precision": 0.12565
+        },
+        "difference": {
+          "found": 528,
+          "recall": 0.408353,
+          "precision": 0.124705
+        },
+        "weakScore": {
+          "found": 730,
+          "recall": 0.564578,
+          "precision": 0.172414
+        },
+        "reference": {
+          "found": 952,
+          "recall": 0.736272,
+          "precision": 0.224846
+        },
+        "manual": {
+          "found": 903,
+          "recall": 0.698376,
+          "precision": 0.213274
+        },
+        "context": {
+          "found": 961,
+          "recall": 0.743233,
+          "precision": 0.226972
+        },
+        "ai": {
+          "found": 1065,
+          "recall": 0.823666,
+          "precision": 0.251535
+        }
+      },
+      "assignment": {
+        "tp": 8894,
+        "fp": 1293,
+        "fn": 6670,
+        "f1": 0.690769
+      }
+    },
+    "delta": 0.133797,
+    "ci": [
+      0.109899,
+      0.157778
+    ],
+    "cohorts": {
+      "standard": {
+        "errors": 358,
+        "slots": 694,
+        "ai": 0.715084,
+        "rule": 0.569832,
+        "delta": 0.145251
+      },
+      "recurring": {
+        "errors": 128,
+        "slots": 288,
+        "ai": 0.609375,
+        "rule": 0.523438,
+        "delta": 0.085938
+      },
+      "slow": {
+        "errors": 367,
+        "slots": 699,
+        "ai": 0.678474,
+        "rule": 0.547684,
+        "delta": 0.13079
+      },
+      "sparse": {
+        "errors": 440,
+        "slots": 507,
+        "ai": 0.5,
+        "rule": 0.359091,
+        "delta": 0.140909
+      }
+    }
+  },
+  "noRefs": {
+    "primary": {
+      "files": 400,
+      "invoices": 19200,
+      "proposals": 9460,
+      "errors": 1843,
+      "slots": 2042,
+      "metrics": {
+        "input": {
+          "found": 415,
+          "recall": 0.225176,
+          "precision": 0.203232
+        },
+        "difference": {
+          "found": 436,
+          "recall": 0.236571,
+          "precision": 0.213516
+        },
+        "weakScore": {
+          "found": 496,
+          "recall": 0.269126,
+          "precision": 0.242899
+        },
+        "reference": {
+          "found": 496,
+          "recall": 0.269126,
+          "precision": 0.242899
+        },
+        "manual": {
+          "found": 641,
+          "recall": 0.347802,
+          "precision": 0.313908
+        },
+        "context": {
+          "found": 640,
+          "recall": 0.34726,
+          "precision": 0.313418
+        },
+        "ai": {
+          "found": 879,
+          "recall": 0.47694,
+          "precision": 0.43046
+        }
+      },
+      "assignment": {
+        "tp": 7617,
+        "fp": 1843,
+        "fn": 7947,
+        "f1": 0.608776
+      }
+    },
+    "at10": {
+      "files": 400,
+      "invoices": 19200,
+      "proposals": 9460,
+      "errors": 1843,
+      "slots": 1115,
+      "metrics": {
+        "input": {
+          "found": 223,
+          "recall": 0.120998,
+          "precision": 0.2
+        },
+        "difference": {
+          "found": 270,
+          "recall": 0.1465,
+          "precision": 0.242152
+        },
+        "weakScore": {
+          "found": 283,
+          "recall": 0.153554,
+          "precision": 0.253812
+        },
+        "reference": {
+          "found": 283,
+          "recall": 0.153554,
+          "precision": 0.253812
+        },
+        "manual": {
+          "found": 411,
+          "recall": 0.223006,
+          "precision": 0.36861
+        },
+        "context": {
+          "found": 403,
+          "recall": 0.218665,
+          "precision": 0.361435
+        },
+        "ai": {
+          "found": 588,
+          "recall": 0.319045,
+          "precision": 0.527354
+        }
+      },
+      "assignment": {
+        "tp": 7617,
+        "fp": 1843,
+        "fn": 7947,
+        "f1": 0.608776
+      }
+    },
+    "at40": {
+      "files": 400,
+      "invoices": 19200,
+      "proposals": 9460,
+      "errors": 1843,
+      "slots": 3938,
+      "metrics": {
+        "input": {
+          "found": 772,
+          "recall": 0.418882,
+          "precision": 0.196039
+        },
+        "difference": {
+          "found": 730,
+          "recall": 0.396093,
+          "precision": 0.185373
+        },
+        "weakScore": {
+          "found": 773,
+          "recall": 0.419425,
+          "precision": 0.196293
+        },
+        "reference": {
+          "found": 773,
+          "recall": 0.419425,
+          "precision": 0.196293
+        },
+        "manual": {
+          "found": 1053,
+          "recall": 0.571351,
+          "precision": 0.267395
+        },
+        "context": {
+          "found": 1024,
+          "recall": 0.555616,
+          "precision": 0.26003
+        },
+        "ai": {
+          "found": 1303,
+          "recall": 0.706999,
+          "precision": 0.330879
+        }
+      },
+      "assignment": {
+        "tp": 7617,
+        "fp": 1843,
+        "fn": 7947,
+        "f1": 0.608776
+      }
+    },
+    "delta": 0.12968,
+    "ci": [
+      0.106253,
+      0.151932
+    ],
+    "cohorts": {
+      "standard": {
+        "errors": 434,
+        "slots": 645,
+        "ai": 0.497696,
+        "rule": 0.334101,
+        "delta": 0.163594
+      },
+      "recurring": {
+        "errors": 393,
+        "slots": 428,
+        "ai": 0.442748,
+        "rule": 0.292621,
+        "delta": 0.150127
+      },
+      "slow": {
+        "errors": 555,
+        "slots": 445,
+        "ai": 0.457658,
+        "rule": 0.363964,
+        "delta": 0.093694
+      },
+      "sparse": {
+        "errors": 461,
+        "slots": 524,
+        "ai": 0.509761,
+        "rule": 0.386117,
+        "delta": 0.123644
+      }
+    }
+  },
+  "gates": {
+    "lift": true,
+    "interval": true,
+    "cohorts": true,
+    "noDates": true,
+    "noRefs": true
+  },
+  "enable": true
+}

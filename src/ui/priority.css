@@ -1,0 +1,129 @@
+.tryPriority {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 600;
+  margin-top: 16px;
+  padding: 5px 0;
+}
+.tryPriority:hover {
+  text-decoration: underline;
+}
+.reviewSwitch {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  margin: 0 17px 12px;
+  padding: 7px 10px;
+  font-size: 13px;
+  font-weight: 580;
+  line-height: 1.4;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 9px;
+  color: var(--sub);
+  text-align: left;
+}
+.reviewSwitch[aria-pressed='true'] {
+  background: var(--tint);
+  color: var(--accent);
+  border-color: color-mix(in srgb, var(--accent) 24%, var(--tint));
+}
+.switchKnob {
+  display: block;
+  margin-left: auto;
+  background: var(--sub);
+  border-radius: 20px;
+  padding: 3px;
+  width: 30px;
+}
+.switchKnob:after {
+  content: '';
+  display: block;
+  width: 12px;
+  height: 12px;
+  background: var(--surface);
+  border-radius: 50%;
+}
+[aria-pressed='true'] > .switchKnob {
+  background: var(--accent);
+}
+[aria-pressed='true'] > .switchKnob:after {
+  margin-left: 12px;
+}
+.queueMark {
+  display: grid;
+  gap: 3px;
+  width: 16px;
+}
+.queueMark i {
+  display: block;
+  height: 2px;
+  border-radius: 4px;
+  background: currentColor;
+}
+.queueMark i:nth-child(2) {
+  width: 70%;
+}
+.queueMark i:last-child {
+  width: 40%;
+}
+.queueNumber {
+  color: var(--accent);
+  font:
+    600 11px/1.5 ui-monospace,
+    monospace;
+  background: var(--tint);
+  margin-right: 7px;
+  border-radius: 4px;
+  padding: 2px 5px;
+}
+.items button[aria-pressed='true'] .queueNumber {
+  background: var(--primary);
+  color: var(--onPrimary);
+}
+.insight.aiReview {
+  background: var(--tint);
+}
+.aiReview strong {
+  color: var(--ink);
+  font-weight: 570;
+}
+.aiReview small {
+  display: block;
+  color: var(--sub);
+  font-size: 12px;
+  line-height: 1.5;
+  margin-top: 7px;
+}
+.aiReview .advice {
+  padding: 10px 12px;
+  margin: 10px 0;
+  background: var(--surface);
+  border-radius: 9px;
+}
+.advice summary {
+  font-weight: 570;
+  cursor: pointer;
+  font-size: 13px;
+  color: var(--accent);
+}
+.advice svg {
+  display: inline;
+  vertical-align: middle;
+  margin-right: 6px;
+}
+@media (max-width: 520px) {
+  .aiReview > div {
+    flex-wrap: wrap;
+  }
+  .aiReview > div span {
+    white-space: nowrap;
+  }
+  .tryPriority {
+    font-size: 13px;
+  }
+}

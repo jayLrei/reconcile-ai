@@ -63,6 +63,12 @@ try {
   await page.getByRole('dialog').waitFor()
   await shot('evidence')
   await sizes()
+  for (const key of ['priority', 'review']) {
+    await page.goto(url + '?lang=en&case=' + key)
+    await page.locator(key === 'priority' ? '.aiReview' : '.reviewTable').waitFor()
+    await shot(key)
+    await sizes()
+  }
   assert.deepEqual(errors, [])
 } finally {
   await browser.close()

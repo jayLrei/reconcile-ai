@@ -1,6 +1,6 @@
 # Usability study
 
-**Status** · The project owner reported an unclear first screen and scattered information in v1. This prompted the receipt view and the single-transaction workspace. The following study is ready for participants. No independent accounting feedback has been collected for v4 yet.
+**Status** · The project owner reported an unclear first screen and scattered information in v1. This prompted the receipt view and the single-transaction workspace. The following study is ready for participants. No independent accounting feedback has been collected for v5 yet.
 
 ## For participants
 

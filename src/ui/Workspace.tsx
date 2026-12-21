@@ -7,6 +7,9 @@ import { identifier, type Pair } from '../core/match'
 import { useCopy } from '../lang'
 
 import { optionsIndex } from '../core/options'
+import { priorityOrder } from '../core/review'
+import { adviceFile } from '../core/prioritySample'
+import './priority.css'
 import { amounts } from '../core/session'
 const PAGE = 7
 const approved = (r: Pair) => r.status === 'Matched' || r.status === 'Approved'
@@ -23,14 +26,20 @@ export default function Workspace({
   const [filter, setFilter] = useState<'open' | 'done' | 'all'>(() =>
     rows.some((r) => !approved(r)) ? 'open' : 'all',
   )
+  const [prioritize, setPriority] = useState(!data.demo || data.files[0] === adviceFile)
+  const enabled = prioritize && filter === 'open'
   const [term, search] = useState(''),
     query = useDeferredValue(term.toLowerCase().trim())
   const [pos, select] = useState(() => {
+      if (data.files[0] === adviceFile) return 0
       const query = new URLSearchParams(location.search).get('case')
       if (!data.demo || !query || new URLSearchParams(location.search).get('study') === '1')
         return 0
       const target = (
-        { safety: 0, evidence: 0, rank: 5, split: 3, batch: 16, fee: 9 } as Record<string, number>
+        { safety: 0, evidence: 0, review: 0, rank: 5, split: 3, batch: 16, fee: 9 } as Record<
+          string,
+          number
+        >
       )[query]
       return Math.max(
         0,
@@ -64,9 +73,11 @@ export default function Workspace({
           : [invoice(r), payment(r)]
         ).some((e) => e && [e.party, e.ref, e.date, e.id].join(' ').toLowerCase().includes(query)))
     const result = rows.filter(keep)
-    if (sort) result.sort((a, b) => Math.abs(gap(b)) - Math.abs(gap(a)))
+    if (enabled) result.sort(priorityOrder)
+    else if (sort) result.sort((a, b) => Math.abs(gap(b)) - Math.abs(gap(a)))
     return result
-  }, [data, rows, filter, differences, sort, query])
+  }, [data, rows, filter, differences, sort, query, enabled])
+  const scored = useMemo(() => shown.reduce((n, r) => n + Number(!!r.hint), 0), [shown])
   const current = Math.min(pos, Math.max(0, shown.length - 1)),
     row = shown[current]
   const start = Math.floor(current / PAGE) * PAGE
@@ -167,6 +178,7 @@ export default function Workspace({
                 type="checkbox"
                 checked={sort}
                 onChange={(e) => {
+                  if (e.target.checked) setPriority(false)
                   sortBy(e.target.checked)
                   reset()
                 }}
@@ -174,6 +186,26 @@ export default function Workspace({
               {t('Largest difference first', '차액 큰 순')}
             </label>
           </div>
+        )}
+        {filter === 'open' && scored > 0 && (
+          <button
+            type="button"
+            className="reviewSwitch"
+            aria-pressed={enabled}
+            onClick={() => {
+              setPriority(!prioritize)
+              sortBy(false)
+              reset()
+            }}
+          >
+            <span className="queueMark" aria-hidden="true">
+              <i />
+              <i />
+              <i />
+            </span>
+            {t('AI review order', 'AI 검토 순서')}
+            <span className="switchKnob" aria-hidden="true" />
+          </button>
         )}
         <div className="items">
           {shown.slice(start, start + PAGE).map((r, i) => {
@@ -192,7 +224,10 @@ export default function Workspace({
                 onClick={() => activate(i + start)}
               >
                 <span className="itemName">
-                  <b>{item.party}</b>
+                  <b>
+                    {enabled && r.hint && <span className="queueNumber">{i + start + 1}</span>}
+                    {item.party}
+                  </b>
                   <small>
                     {r.group ? 'G-' + item.id : item.ref || item.id} ·{' '}
                     {format(r.group ? amounts(data, r.group).billed : item.amount, data.currency)}
@@ -207,19 +242,21 @@ export default function Workspace({
                         ? t('Verify name', '법인 확인')
                         : r.reason === 'splitConflict'
                           ? t('Verify split', '분할 확인')
-                          : r.reason === 'exact'
-                            ? t('Verify link', '일치 확인')
-                            : count > 1
-                              ? t(count + ' candidates', '후보 ' + count + '건')
-                              : r.status === 'Unmatched'
-                                ? r.i == null
-                                  ? t('No invoice', '청구 없음')
-                                  : t('No payment', '입금 없음')
-                                : diff
-                                  ? (diff > 0 ? '−' : '+') + format(Math.abs(diff), data.currency)
-                                  : approved(r)
-                                    ? t('Linked', '연결됨')
-                                    : t('Check name', '이름 확인')}
+                          : enabled && r.hint?.repeat
+                            ? t('Check period', '청구 월 확인')
+                            : r.reason === 'exact'
+                              ? t('Verify link', '일치 확인')
+                              : count > 1
+                                ? t(count + ' candidates', '후보 ' + count + '건')
+                                : r.status === 'Unmatched'
+                                  ? r.i == null
+                                    ? t('No invoice', '청구 없음')
+                                    : t('No payment', '입금 없음')
+                                  : diff
+                                    ? (diff > 0 ? '−' : '+') + format(Math.abs(diff), data.currency)
+                                    : approved(r)
+                                      ? t('Linked', '연결됨')
+                                      : t('Check name', '이름 확인')}
                 </span>
               </button>
             )
@@ -275,6 +312,7 @@ export default function Workspace({
           rows={rows}
           data={data}
           count={shown.length}
+          priorityCount={enabled ? scored : 0}
           position={current}
           move={(n) => activate(current + n)}
           back={() => setView(false)}

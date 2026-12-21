@@ -1,7 +1,7 @@
 {
   "name": "reconcile-ai",
   "private": true,
-  "version": "4.0.0",
+  "version": "5.0.0",
   "description": "A local-first invoice and payment matching workspace with a small, inspectable model.",
   "license": "MIT",
   "author": "jayLrei",
@@ -20,12 +20,14 @@
     "test:browser": "playwright test",
     "screenshots": "node --import tsx scripts/screenshots.ts",
     "package": "npm run build && node --import tsx scripts/package.ts",
+    "benchmark:review": "node scripts/benchmark-review.mjs",
     "benchmark": "node --import tsx scripts/benchmark.ts",
     "holdout": "node --import tsx scripts/holdout.ts",
     "walkthrough": "node scripts/walkthrough.mjs",
     "sensitivity": "node --import tsx scripts/sensitivity.ts",
     "field": "node --import tsx scripts/field.ts",
     "train:review": "node --import tsx scripts/train-review.ts",
+    "review:transfer": "node --import tsx scripts/review-transfer.ts",
     "review:check": "node --import tsx scripts/review-test.ts",
     "compare": "node --import tsx scripts/compare.ts"
   },

@@ -1,6 +1,6 @@
 # Which matcher should ship?
 
-The weighted rule ranks proposals in v4. The logistic model receives a comparison column in the [candidate view](https://jaylrei.github.io/reconcile-ai/?case=rank). It missed the promotion criteria. There is no evidence here that a learned matcher outperforms the stronger rules on real accounts.
+The weighted rule still chooses payment links in v5. A [separate review model](REVIEW.md) orders pending proposals after matching. The logistic model receives a comparison column in the [candidate view](https://jaylrei.github.io/reconcile-ai/?case=rank). It missed the promotion criteria. There is no evidence here that a learned matcher outperforms the stronger rules on real accounts.
 
 [Interactive results](https://jaylrei.github.io/reconcile-ai/?case=evidence) · [Protocol](../evaluation/protocol.md) · [Full report](../evaluation/results.json) · [Source](../scripts/compare.ts)
 

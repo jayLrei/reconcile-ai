@@ -6,6 +6,10 @@ Download [sample-invoices.xlsx](../examples/sample-invoices.xlsx) and [sample-pa
 
 The [safety demo](https://jaylrei.github.io/reconcile-ai/?case=safety) shows a 60/40 split, a three-part split, conflicting company forms and competing sums. A proposed split stays unlinked in exported data until approved. Verify the original evidence before overriding a warning.
 
+## AI review order
+
+Fresh imports show pending one-to-one suggestions in AI review order. The model uses only the records in this import. Turn the switch off to check the original invoice order. Open the other tabs to see confirmed links or all rows. A position in the queue does not imply a confirmed error. Review every proposal before acting. The switch affects only the view. [Try the monthly payment example](https://jaylrei.github.io/reconcile-ai/?case=priority).
+
 ## Prepare a file
 
 Use one header row and one transaction per row. Avoid merged cells, subtotal rows, footers and blank column titles. Keep account details and other unrelated data out of the files. The same column cannot represent two different fields. Dates and references can be skipped.

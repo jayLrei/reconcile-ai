@@ -1,3 +1,41 @@
+.reportMode {
+  margin: 14px 0 0;
+  width: fit-content;
+}
+.reportMode button {
+  font-size: 14px;
+  padding: 8px 16px;
+}
+.reviewBudget {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 0 0 8px;
+}
+.reviewBudget small {
+  margin-left: auto;
+  color: var(--sub);
+}
+.reviewBudget .labTabs button {
+  padding: 5px 9px;
+}
+.experiment .reviewTable td,
+.experiment .reviewTable th {
+  padding-block: 8px;
+}
+@media (max-width: 540px) {
+  .reviewBudget small {
+    width: 100%;
+  }
+  .reviewBudget b {
+    font-size: 12px;
+  }
+  .reportMode button {
+    font-size: 12px;
+    padding: 8px;
+  }
+}
 footer {
   flex-wrap: wrap;
   gap: 8px;

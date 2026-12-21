@@ -23,6 +23,8 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run train && git diff --exit-code -- src/core/weights.json src/core/dropout.json
+      - run: npm run train:review && git diff --exit-code -- src/core/review-trees.json
+      - run: npm run review:check
       - run: npm test
       - run: npm run compare
       - run: npm run evaluate && npm run holdout

@@ -30,7 +30,7 @@ XLSX or PDF ─► bounded document reader ──────────► sam
                                   │
               reserve exact → check splits → index → rank → assign
                                   │
-                     review queue and history
+                review scoring → queue and history
                           │               │
                  worker CSV export   optional IndexedDB copy
 ```
@@ -38,6 +38,10 @@ XLSX or PDF ─► bounded document reader ──────────► sam
 [FileSession](../src/worker/client.ts) correlates requests from the two file slots. Only the headers, first row, filename and record count are needed to map fields. The [worker](../src/worker/engine.worker.ts) holds the tables until the import closes. Normalized data and assignments return to React by structured cloning. A separate worker prepares CSV output. The inline worker, fonts and model ship in the HTML file.
 
 Spreadsheet and PDF extraction still run on the main thread with tighter limits. CSV parsing, matching and export move off the main thread, but copying results, filtering, sorting, snapshot storage and rendering still cost time and memory. Seven visible queue entries per page bound DOM size. The application holds complete inputs in memory.
+
+## Scoring a review queue
+
+The worker computes compact frequency maps and a median settlement lag for unique references before it scores pending proposals. It returns ranks as numeric margins and a few source facts alongside the rows. The interface sorts a filtered copy and preserves the original row order for export and undo. This adds memory and sorting work. See the [review study](REVIEW.md) for the task and its limits.
 
 ## Candidate retrieval at scale
 
@@ -48,6 +52,8 @@ Remaining payments enter up to five buckets keyed by reference, normalized name,
 At most 240 retrieved payments enter scoring per remaining invoice. With bounded field lengths, index storage and best-candidate tracking grow linearly with input size. Which keys are selective matters much more than row count alone. Dense collisions below the cap can be slow. Large repetitive groups can cause valid pairs to be missed.
 
 ## Measurements
+
+In v5 the same opt-in browser test took 1,805, 1,888 and 1,804 ms (median 1,805 ms). This tests 80,000 automatically linked and 20,000 AI-ranked proposals. A second [benchmark](../scripts/benchmark-review.mjs) uses the default import configuration. All 100,000 suggestions remain pending. With AI ordering enabled the three runs took 2,240, 2,223 and 2,222 ms (median 2,223 ms). The script checks that turning AI ordering off restores source order. Run `npm run benchmark:review` after packaging and installing Chromium. These are local observations, with no speedup claim.
 
 v4 synthetic local measurements on macOS arm64, Node.js 26.5.0. These timings are observations from one machine. They are sensitive to data shape, CPU, memory and browser.
 

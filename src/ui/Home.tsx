@@ -80,12 +80,13 @@ function Receipts({ tryDemo }: { tryDemo: () => void }) {
 }
 type Props = {
   upload: () => void
+  priority: () => void
   demo: () => void
   resume?: () => void
   restore?: () => void
   guide: () => void
 }
-export default function Home({ upload, demo, resume, restore, guide }: Props) {
+export default function Home({ upload, priority, demo, resume, restore, guide }: Props) {
   const t = useCopy()
   return (
     <main className="home inner">
@@ -103,8 +104,8 @@ export default function Home({ upload, demo, resume, restore, guide }: Props) {
           </h1>
           <p>
             {t(
-              'Compare two files, spot missing or partial payments and review each difference before you export.',
-              '청구서와 입금 내역을 비교해 미입금과 금액 차이를 찾아요. 거래별로 확인한 뒤 결과를 내려받으세요.',
+              'Compare two files to spot missing or partial payments. AI brings potential matching errors to the top of your review list.',
+              '두 파일을 비교해 미입금과 금액 차이를 찾아요. 잘못 연결됐을 수 있는 거래는 AI가 검토 목록 위로 올려줘요.',
             )}
           </p>
           <div className="heroButtons">
@@ -136,6 +137,12 @@ export default function Home({ upload, demo, resume, restore, guide }: Props) {
             </button>
           ) : (
             <div className="formats">CSV · TSV · Excel · PDF</div>
+          )}
+          {!resume && (
+            <button className="tryPriority" onClick={priority}>
+              {t('Try AI review on a recurring bill', 'AI로 잘못 연결된 입금 찾기')}
+              <ArrowRight size={15} />
+            </button>
           )}
         </div>
         <Receipts tryDemo={demo} />

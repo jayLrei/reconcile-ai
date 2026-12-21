@@ -64,7 +64,7 @@ export function Ranking({
                     </b>
                   </div>
                   <div className="evidence">
-                    {t('ML comparison', '모델 비교')} <b>{Math.round(c.learned * 100)}/100</b>
+                    {t('Legacy ML', '이전 모델')} <b>{Math.round(c.learned * 100)}/100</b>
                   </div>
                   <div className="evidence">
                     {t('Name similarity', '이름 유사도')} <b>{Math.round(c.name * 100)}%</b>
@@ -86,8 +86,8 @@ export function Ranking({
           </div>
           <p>
             {t(
-              'Matching references take priority. The rule weights name and amount at 40% each and timing at 20%. Without dates, the first two split the weight equally. ML scores are for comparison only. Neither score is a probability.',
-              '일치하는 참조번호가 우선이에요. 이름 40%, 금액 40%, 날짜 20%로 평가하며 날짜가 없으면 이름과 금액을 절반씩 반영해요. 모델 점수는 비교용이에요. 두 점수 모두 확률을 뜻하지 않아요.',
+              'Matching references take priority. The rule weights name and amount at 40% each and timing at 20%. Without dates, the first two split the weight equally. The legacy ML score is for comparison only. AI review order ranks pending pairs separately. Neither score is a probability.',
+              '일치하는 참조번호가 우선이에요. 이름 40%, 금액 40%, 날짜 20%로 평가하며 날짜가 없으면 이름과 금액을 절반씩 반영해요. 이전 모델 점수는 비교용이에요. AI 검토 순서는 승인 대기 중인 거래를 별도로 정렬해요. 두 점수 모두 확률을 뜻하지 않아요.',
             )}
           </p>
           <div className="actions">

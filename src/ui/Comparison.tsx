@@ -23,6 +23,7 @@ import { form, incompatible } from '../core/identity'
 import { outsideWindow } from '../core/ranking'
 import { findBundle, optionsIndex } from '../core/options'
 import { Allocate, GroupDetails } from './Allocation'
+import { ReviewNote } from './ReviewNote'
 import { Ranking } from './Ranking'
 import { Layers } from 'lucide-react'
 export type Action = (r: Pair, p?: number, group?: Allocation) => void
@@ -32,6 +33,7 @@ type Props = Batch & {
   change: Action
   back: () => void
   move: (step: number) => void
+  priorityCount: number
   position: number
   count: number
 }
@@ -234,6 +236,7 @@ export function Comparison({
   move,
   back,
   position,
+  priorityCount,
   count,
   ranked,
 }: Props) {
@@ -419,18 +422,28 @@ export function Comparison({
               <Sheet item={b} source={data.files[1]} currency={data.currency} invoice={false} />
             )}
           </div>
-          <div className="insight">
-            <div>
-              <Sparkles />
-              <b>{t('Why this result?', '이렇게 판단한 이유')}</b>
-              {a && b && row.status === 'Review' && (
-                <span>
-                  {t('Rule score', '규칙 점수')} {Math.round(score(a, b) * 100)}/100
-                </span>
-              )}
+          {row.hint && priorityCount > 0 ? (
+            <ReviewNote
+              row={row}
+              data={data}
+              number={position + 1}
+              count={priorityCount}
+              desc={desc}
+            />
+          ) : (
+            <div className="insight">
+              <div>
+                <Sparkles />
+                <b>{t('Why this result?', '이렇게 판단한 이유')}</b>
+                {a && b && row.status === 'Review' && (
+                  <span>
+                    {t('Rule score', '규칙 점수')} {Math.round(score(a, b) * 100)}/100
+                  </span>
+                )}
+              </div>
+              <p>{desc}</p>
             </div>
-            <p>{desc}</p>
-          </div>
+          )}
           <div className="moreActions">
             {choices.length > 1 && (
               <Ranking

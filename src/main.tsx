@@ -22,7 +22,9 @@ import { Modal, History, Export, Guide } from './ui/Dialogs'
 import { Evidence } from './ui/Evidence'
 import { safetySample } from './core/safetySample'
 import { sample } from './core/demo'
-import { reconcile, totals } from './core/match'
+import { prioritySample } from './core/prioritySample'
+import { withPriority } from './core/review'
+import { forImport, reconcile, totals } from './core/match'
 import type { Batch } from './worker/jobs'
 import { session, decide, allocate, undo, redo, type Session } from './core/session'
 import { snapshot } from './core/snapshot'
@@ -38,14 +40,21 @@ function App({ lang, translate }: { lang: Lang; translate: (v: Lang) => void }) 
     const target = new URLSearchParams(location.search).get('case')
     if (
       new URLSearchParams(location.search).get('study') !== '1' &&
-      (!target || !['rank', 'split', 'batch', 'fee', 'safety', 'evidence'].includes(target))
+      (!target ||
+        !['rank', 'split', 'batch', 'fee', 'safety', 'evidence', 'priority', 'review'].includes(
+          target,
+        ))
     )
       return
+    if (target === 'priority' && new URLSearchParams(location.search).get('study') !== '1') {
+      const data = prioritySample()
+      return session({ data, rows: withPriority(data, forImport(data)) })
+    }
     const data =
       target === 'safety' && new URLSearchParams(location.search).get('study') !== '1'
         ? safetySample()
         : sample()
-    return session({ data, rows: reconcile(data) })
+    return session({ data, rows: withPriority(data, reconcile(data)) })
   })
   const [key, bump] = useState(0)
   const [home, goHome] = useState(!value)
@@ -108,7 +117,7 @@ function App({ lang, translate }: { lang: Lang; translate: (v: Lang) => void }) 
   }
   function demo() {
     const data = sample()
-    start({ data, rows: reconcile(data) })
+    start({ data, rows: withPriority(data, reconcile(data)) })
   }
   function change(next: Session) {
     set(next)
@@ -278,6 +287,10 @@ function App({ lang, translate }: { lang: Lang; translate: (v: Lang) => void }) 
         </main>
       ) : (
         <Home
+          priority={() => {
+            const data = prioritySample()
+            start({ data, rows: withPriority(data, forImport(data)) })
+          }}
           demo={() => (locked ? show('demo') : demo())}
           upload={() => show('import')}
           resume={value ? () => goHome(false) : undefined}

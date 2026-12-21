@@ -1,4 +1,4 @@
-import { deepStrictEqual } from 'node:assert'
+import { deepStrictEqual, strictEqual } from 'node:assert'
 import { readFileSync, writeFileSync } from 'node:fs'
 import { generate, groups, rng } from '../evaluation/review-batches'
 import { evaluateQueue, rules, summary, type Counts } from './review-metrics'
@@ -72,5 +72,8 @@ const raw =
   ) + '\n'
 const path = 'evaluation/review-results.json'
 if (process.argv.includes('--record')) writeFileSync(path, raw)
-else deepStrictEqual(JSON.parse(raw), JSON.parse(readFileSync(path, 'utf8')))
+else {
+  deepStrictEqual(JSON.parse(raw), JSON.parse(readFileSync(path, 'utf8')))
+  strictEqual(enable, true, 'The deployed review queue must pass its frozen adoption checks')
+}
 console.log('Final', full.primary, full.ci, full.cohorts, { gates, enable })
