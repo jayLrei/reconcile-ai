@@ -15,6 +15,7 @@ export { score, signals } from './ranking'
 export type Status = 'Matched' | 'Review' | 'Unmatched' | 'Approved'
 export type Allocation = { invoices: number[]; payments: number[]; fee: number }
 export type Pair = {
+  hint?: import('./review').ReviewHint
   i?: number
   p?: number
   status: Status

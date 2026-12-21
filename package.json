@@ -25,6 +25,8 @@
     "walkthrough": "node scripts/walkthrough.mjs",
     "sensitivity": "node --import tsx scripts/sensitivity.ts",
     "field": "node --import tsx scripts/field.ts",
+    "train:review": "node --import tsx scripts/train-review.ts",
+    "review:check": "node --import tsx scripts/review-test.ts",
     "compare": "node --import tsx scripts/compare.ts"
   },
   "dependencies": {
