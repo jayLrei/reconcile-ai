@@ -22,7 +22,9 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      - run: npm run train && git diff --exit-code -- src/core/weights.json src/core/dropout.json
       - run: npm test
+      - run: npm run compare
       - run: npm run evaluate && npm run holdout
       - run: npm run package
       - run: npx playwright install --with-deps chromium --only-shell

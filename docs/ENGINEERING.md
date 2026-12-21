@@ -28,7 +28,7 @@ XLSX or PDF ─► bounded document reader ──────────► sam
                                   │
                     validate rows and minor units
                                   │
-              exact links → index → rank → assign
+              reserve exact → check splits → index → rank → assign
                                   │
                      review queue and history
                           │               │
@@ -41,24 +41,26 @@ Spreadsheet and PDF extraction still run on the main thread with tighter limits.
 
 ## Candidate retrieval at scale
 
-Comparing every pair from two 100,000-row tables would require 10 billion comparisons. The first pass reserves unique exact links. Remaining payments enter up to five buckets keyed by reference, normalized name, amount, first four characters or last four characters. An invoice queries those keys and deduplicates the results. A bucket exceeding 48 entries is discarded in full, avoiding a preference for earlier rows.
+Comparing every pair from two 100,000-row tables would require 10 billion comparisons. The first pass reserves unique exact links. The split pass inspects remaining payments by normalized name, with at most 64 payments per bucket. A reverse scan tracks later amounts to find all eligible two- and three-part sums in quadratic time per bounded bucket. Multiple sums, competing claims or a competing single full payment can suppress a suggestion. A split remains provisional until confirmed. The review UI checks availability after manual edits.
+
+Remaining payments enter up to five buckets keyed by reference, normalized name, amount, first four characters or last four characters. An invoice queries those keys and deduplicates the results. A bucket exceeding 48 entries is discarded in full, avoiding a preference for earlier rows.
 
 At most 240 retrieved payments enter scoring per remaining invoice. With bounded field lengths, index storage and best-candidate tracking grow linearly with input size. Which keys are selective matters much more than row count alone. Dense collisions below the cap can be slow. Large repetitive groups can cause valid pairs to be missed.
 
 ## Measurements
 
-Synthetic local measurements on macOS arm64, Node.js 26.5.0. These timings are observations from one machine. They are sensitive to data shape, CPU, memory and browser.
+v4 synthetic local measurements on macOS arm64, Node.js 26.5.0. These timings are observations from one machine. They are sensitive to data shape, CPU, memory and browser.
 
 | Check | Rows on each side | Median of 3 |
 | --- | ---: | ---: |
-| Matching engine | 1,000 | 2.4 ms |
-| Matching engine | 10,000 | 29.8 ms |
-| Matching engine | 100,000 | 802.8 ms |
-| Offline Chromium, file selection through review display | 100,000 | 1,238 ms |
+| Matching engine | 1,000 | 3.5 ms |
+| Matching engine | 10,000 | 38.8 ms |
+| Matching engine | 100,000 | 1,063.5 ms |
+| Offline Chromium, file selection through review display | 100,000 | 1,820 ms |
 
-The [engine benchmark](../scripts/benchmark.ts) warms up with 1,000 rows. It generates unique names and amounts, reverses the payments and removes every fifth payment reference. Each 100,000-row run checks 80,000 automatic links and 20,000 proposed links against the original positions. The three matching times were 804.0, 802.8 and 793.2 ms. In a separate single run with identical names and amounts and no references, all 100,000 links were withheld in 326.6 ms.
+The [engine benchmark](../scripts/benchmark.ts) warms up with 1,000 rows. It generates unique names and amounts, reverses the payments and removes every fifth payment reference. Each 100,000-row run checks 80,000 automatic links and 20,000 proposed links against the original positions. The three matching times were 1,063.5, 1,104.0 and 981.4 ms. In a separate single run with identical names and amounts and no references, all 100,000 links were withheld in 468.2 ms.
 
-The [browser test](../tests/browser/workspace.spec.ts) uses separate generated CSVs with no dates and the same missing-reference pattern. It starts timing after the buffers are generated and before the first file selection. Timing ends when the progress label appears and two animation frames have elapsed. It includes Playwright interaction, CSV import, validation, matching, worker messaging and the first view. Runs took 1,228, 1,239 and 1,238 ms. Export and human review are excluded. The two benchmarks use different inputs, so subtracting the medians would give an unreliable estimate of rendering time.
+The [browser test](../tests/browser/workspace.spec.ts) uses separate generated CSVs with no dates and the same missing-reference pattern. It starts timing after the buffers are generated and before the first file selection. Timing ends when the progress label appears and two animation frames have elapsed. It includes Playwright interaction, CSV import, validation, matching, worker messaging and the first view. Runs with automatic linking enabled took 1,854, 1,820 and 1,772 ms. Both v4 medians for 100,000 rows were slower than v3 on this machine (802.8 ms for matching and 1,238 ms through display). The v4 test also includes the extra opt-in click. This comparison does not isolate individual causes. Export and human review are excluded. The two benchmarks use different inputs, so subtracting the medians would give an unreliable estimate of rendering time.
 
 ```sh
 npm ci

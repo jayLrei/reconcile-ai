@@ -28,12 +28,12 @@ test('time boundary applies to both exact and ranked matching', () => {
     }
   }
 })
-test('three equal-amount, missing-reference payments are separable with model scoring', () => {
+test('three equal-amount, missing-reference payments are ordered by the deployed rule', () => {
   assert.equal(reconcile(data, undefined, 'rules')[5].p, undefined)
   assert.equal(rows[5].p, 4)
   assert.deepEqual(
     optionsIndex(data, rows)(rows[5]).map((r) => r.p),
-    [4, 46, 45],
+    [4, 45, 46],
   )
   const next = decide(s, rows[5], 46)
   assert.equal(next.rows[5].p, 46)

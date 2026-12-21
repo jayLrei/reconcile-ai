@@ -29,7 +29,9 @@ export default function Workspace({
       const query = new URLSearchParams(location.search).get('case')
       if (!data.demo || !query || new URLSearchParams(location.search).get('study') === '1')
         return 0
-      const target = ({ rank: 5, split: 3, batch: 16, fee: 9 } as Record<string, number>)[query]
+      const target = (
+        { safety: 0, evidence: 0, rank: 5, split: 3, batch: 16, fee: 9 } as Record<string, number>
+      )[query]
       return Math.max(
         0,
         rows.filter((r) => !approved(r)).findIndex((r) => r.i === target),
@@ -47,6 +49,7 @@ export default function Workspace({
       ? amounts(data, r.group).remaining
       : (invoice(r)?.amount || 0) - (payment(r)?.amount || 0)
   const done = useMemo(() => rows.filter(approved).length, [rows])
+  const free = useMemo(() => new Set(rows.filter((r) => r.i == null).map((r) => r.p)), [rows])
   const ranked = useMemo(() => optionsIndex(data, rows), [data, rows])
   const shown = useMemo(() => {
     const keep = (r: Pair) =>
@@ -181,7 +184,11 @@ export default function Workspace({
               <button
                 key={identifier(r)}
                 aria-pressed={i + start === current}
-                aria-label={t('Inspect ', '거래 확인 ') + item.party}
+                aria-label={
+                  (r.i == null
+                    ? t('Inspect payment ' + item.id + ' from ', '입금 ' + item.id + ' 확인 ')
+                    : t('Inspect ', '거래 확인 ')) + item.party
+                }
                 onClick={() => activate(i + start)}
               >
                 <span className="itemName">
@@ -194,17 +201,25 @@ export default function Workspace({
                 <span className={'tag ' + r.status}>
                   {r.group
                     ? t('Allocated', '배분 완료')
-                    : count > 1
-                      ? t(count + ' candidates', '후보 ' + count + '건')
-                      : r.status === 'Unmatched'
-                        ? r.i == null
-                          ? t('No invoice', '청구 없음')
-                          : t('No payment', '입금 없음')
-                        : diff
-                          ? (diff > 0 ? '−' : '+') + format(Math.abs(diff), data.currency)
-                          : approved(r)
-                            ? t('Linked', '연결됨')
-                            : t('Check name', '이름 확인')}
+                    : r.split?.every((p) => free.has(p))
+                      ? t(r.split.length + ' payments', '입금 ' + r.split.length + '건')
+                      : r.reason === 'entity'
+                        ? t('Verify name', '법인 확인')
+                        : r.reason === 'splitConflict'
+                          ? t('Verify split', '분할 확인')
+                          : r.reason === 'exact'
+                            ? t('Verify link', '일치 확인')
+                            : count > 1
+                              ? t(count + ' candidates', '후보 ' + count + '건')
+                              : r.status === 'Unmatched'
+                                ? r.i == null
+                                  ? t('No invoice', '청구 없음')
+                                  : t('No payment', '입금 없음')
+                                : diff
+                                  ? (diff > 0 ? '−' : '+') + format(Math.abs(diff), data.currency)
+                                  : approved(r)
+                                    ? t('Linked', '연결됨')
+                                    : t('Check name', '이름 확인')}
                 </span>
               </button>
             )

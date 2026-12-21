@@ -181,8 +181,8 @@ export function Guide() {
       <h3>{t('2. Review differences', '2. 차이를 확인하세요')}</h3>
       <p>
         {t(
-          'Only unique references with matching names and amounts link automatically. The local model ranks other pairs. Scores describe how closely two records match. Close ties and large discrepancies stay unlinked.',
-          '참조번호가 고유하고 이름과 금액도 일치할 때만 자동 연결해요. 나머지는 기기 안에서 모델이 비교해요. 점수는 두 거래가 비슷한 정도를 뜻해요. 후보가 비슷하거나 차액이 너무 크면 직접 연결하세요.',
+          'Imports require review by default. The sample shows optional automatic linking for unique references with matching names and amounts. Reused identifiers can still mislead. Weighted rules rank suggestions. The model is for comparison only.',
+          '가져온 파일은 기본적으로 직접 승인해요. 샘플은 고유 참조번호·이름·금액이 일치할 때 자동 연결하는 옵션을 보여줘요. 재사용된 번호는 오연결될 수 있어요. 추천 순서는 가중 규칙으로 정하고 모델은 비교용으로만 써요.',
         )}
       </p>
       <h3>{t('3. Confirm and export', '3. 연결하고 내보내세요')}</h3>

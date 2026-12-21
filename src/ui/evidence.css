@@ -1,0 +1,142 @@
+footer {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.experiment {
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.experiment .labSummary,
+.labDelta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.experiment .labSummary {
+  margin: 18px 0;
+}
+.labSummary b {
+  font-size: 17px;
+}
+.experiment p {
+  margin: 9px 0;
+  line-height: 1.55;
+  color: var(--sub);
+  font-size: 13px;
+}
+.labSummary p {
+  margin: 3px 0;
+}
+.labTabs {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 4px;
+  border-radius: 11px;
+  background: var(--muted);
+  gap: 2px;
+}
+.labTabs button {
+  padding: 9px;
+  font-size: 12px;
+  color: var(--sub);
+  border-radius: 8px;
+}
+.labTabs button[aria-pressed='true'] {
+  background: var(--primary);
+  color: var(--onPrimary);
+}
+.experiment table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  font-size: 14px;
+}
+.experiment th,
+.experiment td {
+  text-align: right;
+  padding: 11px 10px;
+  border-bottom: 1px solid var(--rule);
+}
+.experiment th:first-child {
+  text-align: left;
+  font-weight: 550;
+}
+.experiment th:nth-child(2) {
+  width: 40%;
+}
+.experiment thead th {
+  font-size: 12px;
+  color: var(--sub);
+}
+.experiment td div {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: flex-end;
+}
+.experiment td span {
+  flex: 1;
+  background: var(--rule);
+  border-radius: 8px;
+  height: 9px;
+}
+.experiment td i {
+  background: var(--sub);
+  display: block;
+  height: 100%;
+  border-radius: 8px;
+}
+.experiment .winner,
+.labDelta {
+  background: var(--tint);
+  color: var(--accent);
+}
+.experiment .winner i {
+  background: var(--accent);
+}
+.labDelta {
+  margin-top: 17px;
+  padding: 13px;
+  border-radius: 10px;
+  font-size: 13px;
+}
+.experiment .labWarning {
+  color: var(--hot);
+  margin-bottom: 14px;
+}
+.experiment a {
+  color: var(--accent);
+  text-decoration: underline;
+}
+@media (max-width: 560px) {
+  .experiment th,
+  .experiment td {
+    padding: 10px 3px;
+    font-size: 12px;
+  }
+  .experiment thead th {
+    font-size: 11px;
+  }
+  .experiment th:nth-child(2) {
+    width: auto;
+  }
+  .experiment td span {
+    display: none;
+  }
+  .labTabs button {
+    font-size: 11px;
+    padding: 8px 6px;
+  }
+  .experiment th:first-child {
+    max-width: 90px;
+  }
+  .labDelta {
+    gap: 4px;
+    font-size: 12px;
+  }
+  .rankScore progress {
+    max-width: 40px;
+  }
+}

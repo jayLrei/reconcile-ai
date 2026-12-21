@@ -9,6 +9,7 @@ Use Node 22.13 or later with npm.
 ```sh
 npm ci
 npm test
+npm run compare
 npm run build
 npx playwright install chromium --only-shell
 npm run test:browser
@@ -24,4 +25,4 @@ The browser suite opens the built HTML file with networking disabled. Rebuild be
 - Explain any changes to the model in [the model notes](docs/MODEL.md). Rerun training and evaluation whenever features or training examples change.
 - Include steps to reproduce a UI change and test both a desktop viewport and a small phone.
 
-Run `npm run format` before opening a pull request. Describe the change and which checks passed. For a release, `npm run package` generates the static files and offline ZIP in `dist/`. The [verification workflow](.github/workflows/verify.yml) checks pull requests and main. The deployment job can publish only a verified artifact from main to GitHub Pages. The repository's Pages source must be GitHub Actions. No personal access token is needed in the workflow. Run `npm run holdout` before shipping model changes. Preserve the original evaluation labels and document errors.
+Run `npm run format` before opening a pull request. Describe the change and which checks passed. For a release, `npm run package` generates the static files and offline ZIP in `dist/`. The [verification workflow](.github/workflows/verify.yml) checks pull requests and main. The deployment job can publish only a verified artifact from main to GitHub Pages. The repository's Pages source must be GitHub Actions. No personal access token is needed in the workflow. Run `npm run holdout` before shipping model changes. Preserve the original evaluation labels and document errors. The v4 test set is public. Freeze a fresh independent test before making new performance claims. Keep private data outside the repository.

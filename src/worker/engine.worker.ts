@@ -1,5 +1,5 @@
 import { parseCSV, entries, exportCSV, type Grid } from '../core/files'
-import { reconcile } from '../core/match'
+import { forImport } from '../core/match'
 import type { Job } from './jobs'
 import type { Data } from '../core/features'
 
@@ -15,7 +15,7 @@ async function execute(job: Job) {
       demo: false,
       files: [grids[0].name, grids[1].name],
     }
-    const rows = reconcile(data)
+    const rows = forImport(data, job.autoExact)
     return { data, rows, elapsed: performance.now() - start }
   }
   let g: Grid

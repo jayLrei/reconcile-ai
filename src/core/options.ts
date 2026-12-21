@@ -24,6 +24,7 @@ export function optionsIndex(data: Data, rows: Pair[]) {
       return {
         p,
         priority,
+        learned: similarity(x, !Number.isFinite(lag), 'dropout'),
         weight: similarity(x, !Number.isFinite(lag), activeStrategy),
         name: x[2],
         ref: !!x[3],

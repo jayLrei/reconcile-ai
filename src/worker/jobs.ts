@@ -6,6 +6,6 @@ export type Batch = { data: Data; rows: Pair[]; elapsed?: number }
 export type Job =
   | { kind: 'csv'; slot: 0 | 1; file: File }
   | { kind: 'document'; slot: 0 | 1; grid: Grid }
-  | { kind: 'match'; maps: [Mapping, Mapping]; currency: string }
+  | { kind: 'match'; autoExact?: boolean; maps: [Mapping, Mapping]; currency: string }
   | ({ kind: 'export' } & Batch)
 export type Reply = { csv: Preview; document: Preview; match: Batch; export: string }

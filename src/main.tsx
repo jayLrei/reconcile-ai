@@ -19,6 +19,8 @@ import {
 import ImportForm from './ui/Import'
 import Workspace from './ui/Workspace'
 import { Modal, History, Export, Guide } from './ui/Dialogs'
+import { Evidence } from './ui/Evidence'
+import { safetySample } from './core/safetySample'
 import { sample } from './core/demo'
 import { reconcile, totals } from './core/match'
 import type { Batch } from './worker/jobs'
@@ -36,10 +38,13 @@ function App({ lang, translate }: { lang: Lang; translate: (v: Lang) => void }) 
     const target = new URLSearchParams(location.search).get('case')
     if (
       new URLSearchParams(location.search).get('study') !== '1' &&
-      (!target || !['rank', 'split', 'batch', 'fee'].includes(target))
+      (!target || !['rank', 'split', 'batch', 'fee', 'safety', 'evidence'].includes(target))
     )
       return
-    const data = sample()
+    const data =
+      target === 'safety' && new URLSearchParams(location.search).get('study') !== '1'
+        ? safetySample()
+        : sample()
     return session({ data, rows: reconcile(data) })
   })
   const [key, bump] = useState(0)
@@ -256,6 +261,7 @@ function App({ lang, translate }: { lang: Lang; translate: (v: Lang) => void }) 
             }}
           />
           <footer>
+            <Evidence />
             <button className="text" onClick={() => show('guide')}>
               {t('How matching works', '대조 방식')}
             </button>
@@ -318,6 +324,15 @@ function App({ lang, translate }: { lang: Lang; translate: (v: Lang) => void }) 
               </p>
               {stored && (
                 <p>
+                  {panel === 'restore' && (
+                    <>
+                      {t(
+                        'Restoring preserves past decisions and suggestions. Import again to apply current safeguards.',
+                        '기존 승인과 제안이 유지돼요. 최신 대조 기준을 적용하려면 다시 가져오세요.',
+                      )}
+                      <br />
+                    </>
+                  )}
                   {t('Last saved', '마지막 저장')} ·{' '}
                   {new Date(stored).toLocaleString(lang === 'ko' ? 'ko-KR' : 'en-US')}
                 </p>

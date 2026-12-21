@@ -18,7 +18,7 @@ export type Pair = {
   i?: number
   p?: number
   status: Status
-  reason?: 'ambiguous' | 'conflict' | 'date' | 'entity' | 'split' | 'splitConflict'
+  reason?: 'exact' | 'ambiguous' | 'conflict' | 'date' | 'entity' | 'split' | 'splitConflict'
   split?: number[]
   group?: Allocation
 }
@@ -29,6 +29,7 @@ export function reconcile(
   data: Data,
   stats?: RunStats,
   strategy: Strategy = activeStrategy,
+  minScore?: number,
 ): Pair[] {
   const { invoices, payments } = data
   const ic = uniqueRefs(invoices),
@@ -95,7 +96,7 @@ export function reconcile(
           rows[i].reason = 'entity'
         continue
       }
-      const value = candidate(prepared, right, strategy)
+      const value = candidate(prepared, right, strategy, minScore)
       if (value === undefined) {
         if (rows[i].reason === 'entity') continue
         if (prepared.code && keyRef(b) === prepared.code)
@@ -131,6 +132,18 @@ export function reconcile(
   payments.forEach((_, p) => {
     if (!used[p]) rows.push({ p, status: 'Unmatched', reason: other[p] ? 'ambiguous' : undefined })
   })
+  return rows
+}
+// A reference may be unique in the uploaded slice but reused outside it.
+export function forImport(data: Data, autoExact = false): Pair[] {
+  const rows = reconcile(data)
+  if (!autoExact)
+    for (const row of rows) {
+      if (row.status === 'Matched') {
+        row.status = 'Review'
+        row.reason = 'exact'
+      }
+    }
   return rows
 }
 export function updateLink(rows: Pair[], row: Pair, p?: number): Pair[] {

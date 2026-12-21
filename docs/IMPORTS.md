@@ -2,7 +2,9 @@
 
 ## Try the samples
 
-Download [sample-invoices.xlsx](../examples/sample-invoices.xlsx) and [sample-payments.csv](../examples/sample-payments.csv), or use the corresponding files in the offline ZIP. Select **Compare files**, add both files, keep USD and review the detected columns. The sample starts at a 75% match rate.
+Download [sample-invoices.xlsx](../examples/sample-invoices.xlsx) and [sample-payments.csv](../examples/sample-payments.csv), or use the corresponding files in the offline ZIP. Select **Compare files**, add both files, keep USD and review the detected columns. Imported files start with zero confirmed invoices by default. The built-in demo uses the optional automatic mode, starting with 36 of 48 invoices linked. Only enable that option if you know the references are reliable and unique beyond this file. Reimport to apply current checks to a historical snapshot.
+
+The [safety demo](https://jaylrei.github.io/reconcile-ai/?case=safety) shows a 60/40 split, a three-part split, conflicting company forms and competing sums. A proposed split stays unlinked in exported data until approved. Verify the original evidence before overriding a warning.
 
 ## Prepare a file
 

@@ -11,7 +11,8 @@ export const rawScore = (x: number[]) => logistic(model.weights, x)
 export const rank = (x: number[]) => rawScore(x) * x[6]
 export const strategies = ['rules', 'equal', 'weighted', 'model', 'dropout'] as const
 export type Strategy = (typeof strategies)[number]
-export const activeStrategy: Strategy = 'model'
+// Chosen by evaluation/protocol.md. The challenger remains available for side-by-side inspection.
+export const activeStrategy: Strategy = 'weighted'
 export function similarity(x: number[], missing: boolean, method: Strategy) {
   switch (method) {
     case 'rules':
@@ -35,14 +36,19 @@ export function outsideWindow(a: Entry, b: Entry) {
   const days = (Date.parse(b.date) - Date.parse(a.date)) / 86400000
   return days < 0 || days > maxLag
 }
-export function candidate(a: Prepared, b: Prepared, strategy: Strategy = activeStrategy) {
+export function candidate(
+  a: Prepared,
+  b: Prepared,
+  strategy: Strategy = activeStrategy,
+  minScore = strategy === 'weighted' ? 0.77 : 0.5,
+) {
   const lag = b.day - a.day
   if (lag < 0 || lag > maxLag || incompatible(a.form, b.form)) return
   const x = features(a, b)
   const [, , dice, sameRef, conflict, , ratio] = x
   if (conflict || ratio < 0.5 || dice < (sameRef ? 0.3 : 0.48)) return
   const value = similarity(x, !Number.isFinite(lag), strategy)
-  if (!sameRef && value < (strategy === 'weighted' ? 0.77 : 0.5)) return
+  if (!sameRef && value < minScore) return
   return value + (sameRef ? 1 : 0)
 }
 export type Top = { id: number; rank: number; second: number }

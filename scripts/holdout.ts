@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs'
 import assert from 'node:assert/strict'
 import { type Data, keyRef, keyName } from '../src/core/features'
+import { type Strategy } from '../src/core/ranking'
 import { reconcile } from '../src/core/match'
 import { sample } from '../src/core/demo'
 import { demoExpected } from '../tests/scenarios'
@@ -31,7 +32,7 @@ const cases = records.map(([name, party, amount, ref, index, bank]) => {
   if (index != null) assert.ok(data.payments[index])
   return { name, data, truth: [index == null ? null : data.payments[index].id] }
 })
-function predict(data: Data, method: string) {
+function predict(data: Data, method: Strategy | 'exact') {
   if (method === 'exact')
     return data.invoices.map((a) => {
       const options = data.payments.filter(
@@ -41,12 +42,12 @@ function predict(data: Data, method: string) {
       )
       return options.length === 1 ? options[0].id : null
     })
-  return reconcile(data, undefined, method === 'rules' ? 'rules' : 'model')
+  return reconcile(data, undefined, method)
     .filter((r) => r.i != null)
     .map((r) => (r.p == null ? null : data.payments[r.p].id))
 }
 function evaluate(label: string, records: typeof cases) {
-  for (const method of ['exact', 'rules', 'model']) {
+  for (const method of ['exact', 'rules', 'equal', 'weighted', 'model', 'dropout'] as const) {
     let tp = 0,
       fp = 0,
       fn = 0,

@@ -59,7 +59,12 @@ export function Ranking({
                   <b>{money(item.amount)}</b>
                   <div className="rankScore">
                     <progress value={points} max={100} />
-                    <b>{points}/100</b>
+                    <b>
+                      {t('Rule', '규칙')} {points}/100
+                    </b>
+                  </div>
+                  <div className="evidence">
+                    {t('ML comparison', '모델 비교')} <b>{Math.round(c.learned * 100)}/100</b>
                   </div>
                   <div className="evidence">
                     {t('Name similarity', '이름 유사도')} <b>{Math.round(c.name * 100)}%</b>
@@ -81,8 +86,8 @@ export function Ranking({
           </div>
           <p>
             {t(
-              'Matching references take priority. The score combines names, amounts, references and timing. A higher score can still be wrong. Select a payment only after checking the source.',
-              '일치하는 참조번호가 우선이에요. 이름·금액·참조번호·날짜를 비교한 점수예요. 점수가 높아도 틀릴 수 있으니 원본을 확인하고 선택하세요.',
+              'Matching references take priority. The rule weights name and amount at 40% each and timing at 20%. Without dates, the first two split the weight equally. ML scores are for comparison only. Neither score is a probability.',
+              '일치하는 참조번호가 우선이에요. 이름 40%, 금액 40%, 날짜 20%로 평가하며 날짜가 없으면 이름과 금액을 절반씩 반영해요. 모델 점수는 비교용이에요. 두 점수 모두 확률을 뜻하지 않아요.',
             )}
           </p>
           <div className="actions">

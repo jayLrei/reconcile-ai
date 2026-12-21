@@ -5,7 +5,8 @@ import type { Allocation, Pair } from '../core/match'
 import { amounts } from '../core/session'
 import { format, parseAmount } from '../core/files'
 import { outsideWindow } from '../core/ranking'
-import { keyName, type Data } from '../core/features'
+import { identityKey } from '../core/identity'
+import { type Data } from '../core/features'
 import { dateLabel, useCopy } from '../lang'
 import { Modal } from './Dialogs'
 export function GroupDetails({ data, group }: { data: Data; group: Allocation }) {
@@ -99,8 +100,8 @@ export function Allocate({ data, rows, row, suggestion, cancel, confirm }: Props
     invoices.length === 1
   const mixed =
     new Set([
-      ...invoices.map((i) => keyName(data.invoices[i])),
-      ...payments.map((p) => keyName(data.payments[p])),
+      ...invoices.map((i) => identityKey(data.invoices[i].party)),
+      ...payments.map((p) => identityKey(data.payments[p].party)),
     ]).size > 1
   function toggle(id: string) {
     charge('')
@@ -146,8 +147,8 @@ export function Allocate({ data, rows, row, suggestion, cancel, confirm }: Props
       {suggested && (
         <p className="hint">
           {t(
-            'One pair of payments adds up to the invoice. Verify both before confirming.',
-            '청구액과 합계가 일치하는 입금 두 건을 찾았어요. 두 내역을 확인하세요.',
+            'These payments add up to the invoice. Verify each entry before confirming.',
+            '입금 합계가 청구액과 같아요. 각 입금 내역을 확인하세요.',
           )}
         </p>
       )}

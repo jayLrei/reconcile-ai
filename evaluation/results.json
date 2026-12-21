@@ -1,0 +1,873 @@
+{
+  "dev": {
+    "scores": [
+      {
+        "method": "rules",
+        "combined": 0.649682,
+        "precision": 0.846154
+      },
+      {
+        "method": "equal",
+        "combined": 0.710977,
+        "precision": 0.756724
+      },
+      {
+        "method": "weighted",
+        "combined": 0.718035,
+        "precision": 0.803476
+      },
+      {
+        "method": "model",
+        "combined": 0.639878,
+        "precision": 0.754601
+      },
+      {
+        "method": "dropout",
+        "combined": 0.64835,
+        "precision": 0.753912
+      }
+    ],
+    "rule": "weighted",
+    "learned": "dropout"
+  },
+  "full": {
+    "result": {
+      "rules": {
+        "tp": 2364,
+        "fp": 433,
+        "fn": 1912,
+        "tn": 876,
+        "auto": 333,
+        "badAuto": 8,
+        "n": 5400,
+        "precision": 0.845191,
+        "recall": 0.552853,
+        "f1": 0.668458,
+        "coverage": 0.517963
+      },
+      "equal": {
+        "tp": 3105,
+        "fp": 986,
+        "fn": 1171,
+        "tn": 706,
+        "auto": 333,
+        "badAuto": 8,
+        "n": 5400,
+        "precision": 0.758983,
+        "recall": 0.726146,
+        "f1": 0.742202,
+        "coverage": 0.757593
+      },
+      "weighted": {
+        "tp": 2989,
+        "fp": 784,
+        "fn": 1287,
+        "tn": 793,
+        "auto": 333,
+        "badAuto": 8,
+        "n": 5400,
+        "precision": 0.792208,
+        "recall": 0.699018,
+        "f1": 0.742701,
+        "coverage": 0.698704
+      },
+      "model": {
+        "tp": 2543,
+        "fp": 758,
+        "fn": 1733,
+        "tn": 853,
+        "auto": 333,
+        "badAuto": 8,
+        "n": 5400,
+        "precision": 0.770373,
+        "recall": 0.594715,
+        "f1": 0.671242,
+        "coverage": 0.611296
+      },
+      "dropout": {
+        "tp": 2692,
+        "fp": 825,
+        "fn": 1584,
+        "tn": 815,
+        "auto": 333,
+        "badAuto": 8,
+        "n": 5400,
+        "precision": 0.765425,
+        "recall": 0.62956,
+        "f1": 0.690876,
+        "coverage": 0.651296
+      }
+    },
+    "cohorts": {
+      "routine": {
+        "rules": {
+          "tp": 1111,
+          "fp": 181,
+          "fn": 306,
+          "tn": 269,
+          "auto": 190,
+          "badAuto": 2,
+          "n": 1800,
+          "precision": 0.859907,
+          "recall": 0.784051,
+          "f1": 0.820229,
+          "coverage": 0.717778
+        },
+        "equal": {
+          "tp": 1290,
+          "fp": 175,
+          "fn": 127,
+          "tn": 262,
+          "auto": 190,
+          "badAuto": 2,
+          "n": 1800,
+          "precision": 0.880546,
+          "recall": 0.910374,
+          "f1": 0.895212,
+          "coverage": 0.813889
+        },
+        "weighted": {
+          "tp": 1289,
+          "fp": 131,
+          "fn": 128,
+          "tn": 292,
+          "auto": 190,
+          "badAuto": 2,
+          "n": 1800,
+          "precision": 0.907746,
+          "recall": 0.909668,
+          "f1": 0.908706,
+          "coverage": 0.788889
+        },
+        "model": {
+          "tp": 1239,
+          "fp": 124,
+          "fn": 178,
+          "tn": 314,
+          "auto": 190,
+          "badAuto": 2,
+          "n": 1800,
+          "precision": 0.909024,
+          "recall": 0.874382,
+          "f1": 0.891367,
+          "coverage": 0.757222
+        },
+        "dropout": {
+          "tp": 1199,
+          "fp": 155,
+          "fn": 218,
+          "tn": 296,
+          "auto": 190,
+          "badAuto": 2,
+          "n": 1800,
+          "precision": 0.885524,
+          "recall": 0.846154,
+          "f1": 0.865392,
+          "coverage": 0.752222
+        }
+      },
+      "repeat": {
+        "rules": {
+          "tp": 296,
+          "fp": 75,
+          "fn": 1152,
+          "tn": 323,
+          "auto": 52,
+          "badAuto": 5,
+          "n": 1800,
+          "precision": 0.797844,
+          "recall": 0.20442,
+          "f1": 0.325454,
+          "coverage": 0.206111
+        },
+        "equal": {
+          "tp": 888,
+          "fp": 431,
+          "fn": 560,
+          "tn": 185,
+          "auto": 52,
+          "badAuto": 5,
+          "n": 1800,
+          "precision": 0.673237,
+          "recall": 0.61326,
+          "f1": 0.64185,
+          "coverage": 0.732778
+        },
+        "weighted": {
+          "tp": 881,
+          "fp": 373,
+          "fn": 567,
+          "tn": 206,
+          "auto": 52,
+          "badAuto": 5,
+          "n": 1800,
+          "precision": 0.702552,
+          "recall": 0.608425,
+          "f1": 0.65211,
+          "coverage": 0.696667
+        },
+        "model": {
+          "tp": 768,
+          "fp": 387,
+          "fn": 680,
+          "tn": 226,
+          "auto": 52,
+          "badAuto": 5,
+          "n": 1800,
+          "precision": 0.664935,
+          "recall": 0.530387,
+          "f1": 0.590088,
+          "coverage": 0.641667
+        },
+        "dropout": {
+          "tp": 720,
+          "fp": 392,
+          "fn": 728,
+          "tn": 222,
+          "auto": 52,
+          "badAuto": 5,
+          "n": 1800,
+          "precision": 0.647482,
+          "recall": 0.497238,
+          "f1": 0.5625,
+          "coverage": 0.617778
+        }
+      },
+      "delayed": {
+        "rules": {
+          "tp": 957,
+          "fp": 177,
+          "fn": 454,
+          "tn": 284,
+          "auto": 91,
+          "badAuto": 1,
+          "n": 1800,
+          "precision": 0.843915,
+          "recall": 0.678242,
+          "f1": 0.752063,
+          "coverage": 0.63
+        },
+        "equal": {
+          "tp": 927,
+          "fp": 380,
+          "fn": 484,
+          "tn": 259,
+          "auto": 91,
+          "badAuto": 1,
+          "n": 1800,
+          "precision": 0.709258,
+          "recall": 0.656981,
+          "f1": 0.682119,
+          "coverage": 0.726111
+        },
+        "weighted": {
+          "tp": 819,
+          "fp": 280,
+          "fn": 592,
+          "tn": 295,
+          "auto": 91,
+          "badAuto": 1,
+          "n": 1800,
+          "precision": 0.745223,
+          "recall": 0.580439,
+          "f1": 0.65259,
+          "coverage": 0.610556
+        },
+        "model": {
+          "tp": 536,
+          "fp": 247,
+          "fn": 875,
+          "tn": 313,
+          "auto": 91,
+          "badAuto": 1,
+          "n": 1800,
+          "precision": 0.684547,
+          "recall": 0.379872,
+          "f1": 0.488605,
+          "coverage": 0.435
+        },
+        "dropout": {
+          "tp": 773,
+          "fp": 278,
+          "fn": 638,
+          "tn": 297,
+          "auto": 91,
+          "badAuto": 1,
+          "n": 1800,
+          "precision": 0.73549,
+          "recall": 0.547838,
+          "f1": 0.627945,
+          "coverage": 0.583889
+        }
+      }
+    },
+    "delta": -0.051825,
+    "ci": [
+      -0.060697,
+      -0.042196
+    ]
+  },
+  "noDates": {
+    "result": {
+      "rules": {
+        "tp": 2276,
+        "fp": 459,
+        "fn": 2000,
+        "tn": 855,
+        "auto": 334,
+        "badAuto": 9,
+        "n": 5400,
+        "precision": 0.832176,
+        "recall": 0.532273,
+        "f1": 0.649265,
+        "coverage": 0.506481
+      },
+      "equal": {
+        "tp": 2511,
+        "fp": 425,
+        "fn": 1765,
+        "tn": 875,
+        "auto": 334,
+        "badAuto": 9,
+        "n": 5400,
+        "precision": 0.855245,
+        "recall": 0.587231,
+        "f1": 0.696339,
+        "coverage": 0.543704
+      },
+      "weighted": {
+        "tp": 2529,
+        "fp": 435,
+        "fn": 1747,
+        "tn": 877,
+        "auto": 334,
+        "badAuto": 9,
+        "n": 5400,
+        "precision": 0.853239,
+        "recall": 0.591441,
+        "f1": 0.698619,
+        "coverage": 0.548889
+      },
+      "model": {
+        "tp": 2141,
+        "fp": 366,
+        "fn": 2135,
+        "tn": 966,
+        "auto": 334,
+        "badAuto": 9,
+        "n": 5400,
+        "precision": 0.854009,
+        "recall": 0.500702,
+        "f1": 0.631284,
+        "coverage": 0.464259
+      },
+      "dropout": {
+        "tp": 2134,
+        "fp": 450,
+        "fn": 2142,
+        "tn": 932,
+        "auto": 334,
+        "badAuto": 9,
+        "n": 5400,
+        "precision": 0.825851,
+        "recall": 0.499065,
+        "f1": 0.622157,
+        "coverage": 0.478519
+      }
+    },
+    "cohorts": {
+      "routine": {
+        "rules": {
+          "tp": 1085,
+          "fp": 196,
+          "fn": 332,
+          "tn": 258,
+          "auto": 190,
+          "badAuto": 2,
+          "n": 1800,
+          "precision": 0.846995,
+          "recall": 0.765702,
+          "f1": 0.804299,
+          "coverage": 0.711667
+        },
+        "equal": {
+          "tp": 1164,
+          "fp": 184,
+          "fn": 253,
+          "tn": 265,
+          "auto": 190,
+          "badAuto": 2,
+          "n": 1800,
+          "precision": 0.863501,
+          "recall": 0.821454,
+          "f1": 0.841953,
+          "coverage": 0.748889
+        },
+        "weighted": {
+          "tp": 1169,
+          "fp": 183,
+          "fn": 248,
+          "tn": 267,
+          "auto": 190,
+          "badAuto": 2,
+          "n": 1800,
+          "precision": 0.864645,
+          "recall": 0.824982,
+          "f1": 0.844348,
+          "coverage": 0.751111
+        },
+        "model": {
+          "tp": 1026,
+          "fp": 137,
+          "fn": 391,
+          "tn": 314,
+          "auto": 190,
+          "badAuto": 2,
+          "n": 1800,
+          "precision": 0.882201,
+          "recall": 0.724065,
+          "f1": 0.795349,
+          "coverage": 0.646111
+        },
+        "dropout": {
+          "tp": 1023,
+          "fp": 176,
+          "fn": 394,
+          "tn": 296,
+          "auto": 190,
+          "badAuto": 2,
+          "n": 1800,
+          "precision": 0.853211,
+          "recall": 0.721948,
+          "f1": 0.78211,
+          "coverage": 0.666111
+        }
+      },
+      "repeat": {
+        "rules": {
+          "tp": 265,
+          "fp": 76,
+          "fn": 1183,
+          "tn": 322,
+          "auto": 53,
+          "badAuto": 6,
+          "n": 1800,
+          "precision": 0.777126,
+          "recall": 0.183011,
+          "f1": 0.296255,
+          "coverage": 0.189444
+        },
+        "equal": {
+          "tp": 303,
+          "fp": 71,
+          "fn": 1145,
+          "tn": 325,
+          "auto": 53,
+          "badAuto": 6,
+          "n": 1800,
+          "precision": 0.81016,
+          "recall": 0.209254,
+          "f1": 0.332602,
+          "coverage": 0.207778
+        },
+        "weighted": {
+          "tp": 309,
+          "fp": 72,
+          "fn": 1139,
+          "tn": 324,
+          "auto": 53,
+          "badAuto": 6,
+          "n": 1800,
+          "precision": 0.811024,
+          "recall": 0.213398,
+          "f1": 0.33789,
+          "coverage": 0.211667
+        },
+        "model": {
+          "tp": 274,
+          "fp": 67,
+          "fn": 1174,
+          "tn": 333,
+          "auto": 53,
+          "badAuto": 6,
+          "n": 1800,
+          "precision": 0.803519,
+          "recall": 0.189227,
+          "f1": 0.306316,
+          "coverage": 0.189444
+        },
+        "dropout": {
+          "tp": 273,
+          "fp": 76,
+          "fn": 1175,
+          "tn": 330,
+          "auto": 53,
+          "badAuto": 6,
+          "n": 1800,
+          "precision": 0.782235,
+          "recall": 0.188536,
+          "f1": 0.30384,
+          "coverage": 0.193889
+        }
+      },
+      "delayed": {
+        "rules": {
+          "tp": 926,
+          "fp": 187,
+          "fn": 485,
+          "tn": 275,
+          "auto": 91,
+          "badAuto": 1,
+          "n": 1800,
+          "precision": 0.831986,
+          "recall": 0.656272,
+          "f1": 0.733756,
+          "coverage": 0.618333
+        },
+        "equal": {
+          "tp": 1044,
+          "fp": 170,
+          "fn": 367,
+          "tn": 285,
+          "auto": 91,
+          "badAuto": 1,
+          "n": 1800,
+          "precision": 0.859967,
+          "recall": 0.739901,
+          "f1": 0.795429,
+          "coverage": 0.674444
+        },
+        "weighted": {
+          "tp": 1051,
+          "fp": 180,
+          "fn": 360,
+          "tn": 286,
+          "auto": 91,
+          "badAuto": 1,
+          "n": 1800,
+          "precision": 0.853777,
+          "recall": 0.744862,
+          "f1": 0.795609,
+          "coverage": 0.683889
+        },
+        "model": {
+          "tp": 841,
+          "fp": 162,
+          "fn": 570,
+          "tn": 319,
+          "auto": 91,
+          "badAuto": 1,
+          "n": 1800,
+          "precision": 0.838485,
+          "recall": 0.596031,
+          "f1": 0.696769,
+          "coverage": 0.557222
+        },
+        "dropout": {
+          "tp": 838,
+          "fp": 198,
+          "fn": 573,
+          "tn": 306,
+          "auto": 91,
+          "badAuto": 1,
+          "n": 1800,
+          "precision": 0.80888,
+          "recall": 0.593905,
+          "f1": 0.68492,
+          "coverage": 0.575556
+        }
+      }
+    },
+    "delta": -0.076461,
+    "ci": [
+      -0.085797,
+      -0.066643
+    ]
+  },
+  "noRefs": {
+    "result": {
+      "rules": {
+        "tp": 1685,
+        "fp": 419,
+        "fn": 2591,
+        "tn": 897,
+        "auto": 0,
+        "badAuto": 0,
+        "n": 5400,
+        "precision": 0.800856,
+        "recall": 0.39406,
+        "f1": 0.528213,
+        "coverage": 0.38963
+      },
+      "equal": {
+        "tp": 2805,
+        "fp": 1118,
+        "fn": 1471,
+        "tn": 711,
+        "auto": 0,
+        "badAuto": 0,
+        "n": 5400,
+        "precision": 0.715014,
+        "recall": 0.655987,
+        "f1": 0.68423,
+        "coverage": 0.726481
+      },
+      "weighted": {
+        "tp": 2651,
+        "fp": 870,
+        "fn": 1625,
+        "tn": 800,
+        "auto": 0,
+        "badAuto": 0,
+        "n": 5400,
+        "precision": 0.752911,
+        "recall": 0.619972,
+        "f1": 0.680005,
+        "coverage": 0.652037
+      },
+      "model": {
+        "tp": 1944,
+        "fp": 884,
+        "fn": 2332,
+        "tn": 858,
+        "auto": 0,
+        "badAuto": 0,
+        "n": 5400,
+        "precision": 0.687412,
+        "recall": 0.45463,
+        "f1": 0.547297,
+        "coverage": 0.523704
+      },
+      "dropout": {
+        "tp": 2145,
+        "fp": 957,
+        "fn": 2131,
+        "tn": 821,
+        "auto": 0,
+        "badAuto": 0,
+        "n": 5400,
+        "precision": 0.691489,
+        "recall": 0.501637,
+        "f1": 0.581458,
+        "coverage": 0.574444
+      }
+    },
+    "cohorts": {
+      "routine": {
+        "rules": {
+          "tp": 791,
+          "fp": 190,
+          "fn": 626,
+          "tn": 277,
+          "auto": 0,
+          "badAuto": 0,
+          "n": 1800,
+          "precision": 0.80632,
+          "recall": 0.558222,
+          "f1": 0.659716,
+          "coverage": 0.545
+        },
+        "equal": {
+          "tp": 1257,
+          "fp": 182,
+          "fn": 160,
+          "tn": 267,
+          "auto": 0,
+          "badAuto": 0,
+          "n": 1800,
+          "precision": 0.873523,
+          "recall": 0.887085,
+          "f1": 0.880252,
+          "coverage": 0.799444
+        },
+        "weighted": {
+          "tp": 1262,
+          "fp": 135,
+          "fn": 155,
+          "tn": 296,
+          "auto": 0,
+          "badAuto": 0,
+          "n": 1800,
+          "precision": 0.903364,
+          "recall": 0.890614,
+          "f1": 0.896944,
+          "coverage": 0.776111
+        },
+        "model": {
+          "tp": 1111,
+          "fp": 161,
+          "fn": 306,
+          "tn": 315,
+          "auto": 0,
+          "badAuto": 0,
+          "n": 1800,
+          "precision": 0.873428,
+          "recall": 0.784051,
+          "f1": 0.826329,
+          "coverage": 0.706667
+        },
+        "dropout": {
+          "tp": 1028,
+          "fp": 201,
+          "fn": 389,
+          "tn": 299,
+          "auto": 0,
+          "badAuto": 0,
+          "n": 1800,
+          "precision": 0.836452,
+          "recall": 0.725476,
+          "f1": 0.777022,
+          "coverage": 0.682778
+        }
+      },
+      "repeat": {
+        "rules": {
+          "tp": 109,
+          "fp": 42,
+          "fn": 1339,
+          "tn": 330,
+          "auto": 0,
+          "badAuto": 0,
+          "n": 1800,
+          "precision": 0.721854,
+          "recall": 0.075276,
+          "f1": 0.136335,
+          "coverage": 0.083889
+        },
+        "equal": {
+          "tp": 821,
+          "fp": 447,
+          "fn": 627,
+          "tn": 185,
+          "auto": 0,
+          "badAuto": 0,
+          "n": 1800,
+          "precision": 0.647476,
+          "recall": 0.566989,
+          "f1": 0.604566,
+          "coverage": 0.704444
+        },
+        "weighted": {
+          "tp": 814,
+          "fp": 373,
+          "fn": 634,
+          "tn": 210,
+          "auto": 0,
+          "badAuto": 0,
+          "n": 1800,
+          "precision": 0.685762,
+          "recall": 0.562155,
+          "f1": 0.617837,
+          "coverage": 0.659444
+        },
+        "model": {
+          "tp": 674,
+          "fp": 410,
+          "fn": 774,
+          "tn": 228,
+          "auto": 0,
+          "badAuto": 0,
+          "n": 1800,
+          "precision": 0.621771,
+          "recall": 0.46547,
+          "f1": 0.532385,
+          "coverage": 0.602222
+        },
+        "dropout": {
+          "tp": 615,
+          "fp": 404,
+          "fn": 833,
+          "tn": 227,
+          "auto": 0,
+          "badAuto": 0,
+          "n": 1800,
+          "precision": 0.603533,
+          "recall": 0.424724,
+          "f1": 0.498581,
+          "coverage": 0.566111
+        }
+      },
+      "delayed": {
+        "rules": {
+          "tp": 785,
+          "fp": 187,
+          "fn": 626,
+          "tn": 290,
+          "auto": 0,
+          "badAuto": 0,
+          "n": 1800,
+          "precision": 0.807613,
+          "recall": 0.556343,
+          "f1": 0.658833,
+          "coverage": 0.54
+        },
+        "equal": {
+          "tp": 727,
+          "fp": 489,
+          "fn": 684,
+          "tn": 259,
+          "auto": 0,
+          "badAuto": 0,
+          "n": 1800,
+          "precision": 0.597862,
+          "recall": 0.515237,
+          "f1": 0.553483,
+          "coverage": 0.675556
+        },
+        "weighted": {
+          "tp": 575,
+          "fp": 362,
+          "fn": 836,
+          "tn": 294,
+          "auto": 0,
+          "badAuto": 0,
+          "n": 1800,
+          "precision": 0.613661,
+          "recall": 0.407512,
+          "f1": 0.489779,
+          "coverage": 0.520556
+        },
+        "model": {
+          "tp": 159,
+          "fp": 313,
+          "fn": 1252,
+          "tn": 315,
+          "auto": 0,
+          "badAuto": 0,
+          "n": 1800,
+          "precision": 0.336864,
+          "recall": 0.112686,
+          "f1": 0.168879,
+          "coverage": 0.262222
+        },
+        "dropout": {
+          "tp": 502,
+          "fp": 352,
+          "fn": 909,
+          "tn": 295,
+          "auto": 0,
+          "badAuto": 0,
+          "n": 1800,
+          "precision": 0.587822,
+          "recall": 0.355776,
+          "f1": 0.443267,
+          "coverage": 0.474444
+        }
+      }
+    },
+    "delta": -0.098547,
+    "ci": [
+      -0.110182,
+      -0.085965
+    ]
+  },
+  "gates": {
+    "f1": false,
+    "lowerBound": false,
+    "precision": false,
+    "noDates": false,
+    "noRefs": false,
+    "autoErrors": true
+  },
+  "selected": "weighted"
+}

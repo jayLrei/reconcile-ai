@@ -161,6 +161,7 @@ export default function ImportForm({
   const session = () => (ref.current ??= new FileSession())
   useEffect(() => () => ref.current?.close(), [])
   const [sources, setSources] = useState<(Source | undefined)[]>([])
+  const [autoExact, setAutoExact] = useState(false)
   const [currency, setCurrency] = useState('USD'),
     [replace, setReplace] = useState(false),
     [busy, setBusy] = useState(false),
@@ -171,7 +172,7 @@ export default function ImportForm({
     setBusy(true)
     setError('')
     try {
-      start(await session().run({ kind: 'match', maps: [a.map, b.map], currency }))
+      start(await session().run({ kind: 'match', autoExact, maps: [a.map, b.map], currency }))
     } catch (e) {
       setError((e as Error).message)
       setBusy(false)
@@ -228,11 +229,22 @@ export default function ImportForm({
         <summary>{t('File requirements', '파일 작성 방법')}</summary>
         <p>
           {t(
-            'Use one header row, positive amounts and optional YYYY-MM-DD dates. Excel reads the first sheet. Use text PDFs with the same simple table on each page, or one record per page with separate Customer, Reference, Date and Amount lines, each followed by a colon and a value. Check every extracted row. No scans or split payments.',
-            '첫 행은 열 제목, 금액은 양수, 날짜는 YYYY-MM-DD 형식으로 입력하세요. 엑셀은 첫 시트만 읽어요. PDF는 페이지마다 같은 형식의 표를 쓰거나 한 페이지에 거래 한 건씩 거래처, 참조번호, 날짜, 금액 뒤에 콜론과 값을 한 줄씩 적어주세요. 추출한 행을 확인하세요. 스캔본과 분할 입금은 지원하지 않아요.',
+            'Use one header row, positive amounts and optional YYYY-MM-DD dates. Excel reads the first sheet. Use text PDFs with the same simple table on each page, or one record per page with separate Customer, Reference, Date and Amount lines, each followed by a colon and a value. Check every extracted row. No scanned PDFs. Review split payments before confirming.',
+            '첫 행은 열 제목, 금액은 양수, 날짜는 YYYY-MM-DD 형식으로 입력하세요. 엑셀은 첫 시트만 읽어요. PDF는 페이지마다 같은 형식의 표를 쓰거나 한 페이지에 거래 한 건씩 거래처, 참조번호, 날짜, 금액 뒤에 콜론과 값을 한 줄씩 적어주세요. 추출한 행을 확인하세요. 스캔본은 지원하지 않아요. 분할 입금은 내역을 직접 확인하세요.',
           )}
         </p>
       </details>
+      <label className="check">
+        <input
+          type="checkbox"
+          checked={autoExact}
+          onChange={(e) => setAutoExact(e.target.checked)}
+        />
+        {t(
+          'Auto-link exact matches only if references are reliable and never reused',
+          '참조번호가 신뢰할 수 있고 재사용되지 않을 때만 일치 항목 자동 연결',
+        )}
+      </label>
       {previous && (
         <label className="check">
           <input type="checkbox" checked={replace} onChange={(e) => setReplace(e.target.checked)} />

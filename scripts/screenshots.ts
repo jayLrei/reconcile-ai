@@ -59,6 +59,10 @@ try {
     await page.getByRole('dialog').waitFor()
     await shot(key)
   }
+  await page.goto(url + '?lang=en&case=evidence')
+  await page.getByRole('dialog').waitFor()
+  await shot('evidence')
+  await sizes()
   assert.deepEqual(errors, [])
 } finally {
   await browser.close()

@@ -1,0 +1,12 @@
+[
+  {
+    "invoices": [
+      { "id": "I1", "party": "Pine", "ref": "A28", "amount": 40000, "date": "2026-01-02" },
+      { "id": "I2", "party": "Elm", "ref": "", "amount": 70000, "date": "" }
+    ],
+    "payments": [
+      { "id": "P1", "party": "Pine", "ref": "A28", "amount": 40000, "date": "2026-01-05" }
+    ],
+    "labels": [["I2", null], ["I1", "P1"]]
+  }
+]
