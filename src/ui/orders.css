@@ -1,0 +1,858 @@
+.orderPane .paneHead span.outside {
+  color: var(--hot);
+  background: var(--highlight);
+}
+.forest .paneHead span.outside {
+  background: #ffd39724;
+  color: #ffe2b9;
+}
+.queuePreview {
+  font-size: 13px;
+  margin-top: 9px;
+}
+.queuePreview summary {
+  font-weight: 620;
+  padding: 3px 0;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.queuePreview > div {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding: 4px 2px;
+  border-top: 1px solid var(--track);
+}
+.queuePreview .chosen {
+  background: #fbb24a30;
+}
+.studio .ruleCount {
+  color: var(--sub);
+  font-size: 14px;
+  margin-top: 14px;
+}
+.ruleCount b {
+  color: var(--ink);
+}
+@media (max-width: 640px) {
+  .queuePreview,
+  .studio .ruleCount {
+    font-size: 12px;
+  }
+}
+.studio .ruleCount + .receiptCheck {
+  margin-top: 12px;
+}
+@media (max-height: 900px) and (min-width: 801px) {
+  .studio.inner {
+    padding-top: 11px;
+  }
+  .studio .orderNav {
+    margin-bottom: 11px;
+  }
+  .studio .orderControls {
+    margin-top: 12px;
+    padding-top: 10px;
+  }
+  .studio .orderPane {
+    padding: 14px 22px;
+  }
+  .studio .orderPosition strong {
+    font-size: 48px;
+  }
+  .studio .orderFocus {
+    margin: 12px 0 9px;
+  }
+  .studio .receiptCheck {
+    padding: 16px 20px;
+  }
+}
+@media (max-width: 640px) {
+  .studio .orderTitle .segments button:last-child {
+    flex: 0.68;
+  }
+  .studio .orderTitle .segments button {
+    font-size: 12px;
+  }
+  .studio .orderNav {
+    margin-bottom: 8px;
+  }
+  .studio .folio {
+    font-size: 11px;
+  }
+  .studio .orderLead {
+    margin-top: 8px;
+  }
+  .studio .orderControls {
+    padding-top: 9px;
+    margin-top: 10px;
+  }
+  .studio .orderPane {
+    padding: 11px;
+  }
+}
+/* A short visual index of the review queue, from the home page to the ledger. */
+.app.landing .tryPriority {
+  color: #dafa9c;
+  margin-top: 9px;
+}
+.compareHero {
+  width: min(100%, 435px);
+  border-radius: 15px;
+  padding: 14px 18px 14px 14px;
+  gap: 14px;
+  text-align: left;
+  margin: 24px 0 0;
+  background: #d9fa94;
+  color: #103c30;
+  box-shadow: 0 8px 24px #031b141c;
+}
+.compareHero strong,
+.compareHero small {
+  display: block;
+}
+.compareHero strong {
+  font-size: 17px;
+  letter-spacing: -0.025em;
+}
+.compareHero small {
+  font-size: 13px;
+  line-height: 1.45;
+  color: #32553b;
+  font-weight: 510;
+  word-break: keep-all;
+}
+.compareHero svg {
+  margin-left: auto;
+  width: 23px;
+  height: 23px;
+  transition: transform 0.2s;
+}
+.compareHero:hover {
+  background: #e4ffad;
+}
+.compareHero:hover svg {
+  transform: translateX(4px);
+}
+.heroGlyph {
+  align-self: center;
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  background: #103e32;
+  color: #defca0;
+  padding: 11px;
+  border-radius: 11px;
+}
+.heroGlyph i {
+  height: 11px;
+  width: 5px;
+  background: currentColor;
+  border-radius: 4px;
+}
+.heroGlyph i:nth-child(2) {
+  height: 17px;
+}
+.heroGlyph i:last-child {
+  height: 24px;
+}
+.compareHero + .heroButtons {
+  width: min(100%, 435px);
+  margin: 12px 0;
+  gap: 10px;
+}
+.compareHero + .heroButtons .btn {
+  flex: 1;
+  padding: 0 8px;
+  min-height: 45px;
+  height: auto;
+  font-size: 15px;
+  gap: 7px;
+}
+.compareHero + .heroButtons .primary {
+  color: white;
+  background: #ffffff18;
+  border-color: #e7fdec61;
+}
+.compareHero + .heroButtons .primary:hover {
+  background: #ffffff25;
+}
+.studio.inner {
+  width: min(92%, 1020px);
+  padding: 22px 0 64px;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+.orderNav,
+.orderTitle,
+.orderControls,
+.orderControls label,
+.orderControls > div,
+.segments,
+.paneHead,
+.paneHead b,
+.orderFocus,
+.orderPosition,
+.checkHeader,
+.liveFoot,
+.fixed,
+.fixed b,
+.recoverTop,
+.recoverEnd,
+.trialActions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.orderNav,
+.orderTitle,
+.orderControls,
+.paneHead,
+.recoverEnd,
+.liveFoot {
+  justify-content: space-between;
+}
+.orderNav {
+  margin-bottom: 25px;
+}
+.orderNav .text {
+  min-height: 32px;
+}
+.folio,
+.trialCount {
+  font:
+    600 12px/1.4 ui-monospace,
+    monospace;
+  letter-spacing: 0.085em;
+  color: var(--accent);
+  margin-bottom: 7px;
+}
+.studio h1 {
+  font-size: clamp(32px, 4vw, 48px);
+  letter-spacing: -0.055em;
+}
+.orderLead {
+  margin: 10px 0 4px;
+  color: var(--sub);
+  font-size: 16px;
+  text-wrap: pretty;
+}
+.segments {
+  font-size: 13px;
+  padding: 4px;
+  border: 1px solid var(--rule);
+  background: var(--surface);
+  border-radius: 12px;
+  gap: 2px;
+}
+.segments button {
+  min-height: 34px;
+  border-radius: 8px;
+  padding: 5px 14px;
+  line-height: 1.22;
+  color: var(--sub);
+  font-weight: 580;
+}
+.segments button:hover,
+.compareNow:hover,
+.ruleRanks button:hover,
+.billChoices button:hover,
+.recoverGrid button:hover {
+  color: var(--accent);
+  background: var(--tint);
+}
+.segments button[aria-pressed='true'] {
+  background: var(--primary);
+  color: var(--onPrimary);
+}
+.orderControls {
+  margin: 18px 0 12px;
+  padding-top: 15px;
+  border-top: 1px solid var(--rule);
+  font-weight: 550;
+  font-size: 14px;
+}
+.orderControls select,
+.orderSearch input {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  height: 44px;
+  padding: 0 12px;
+}
+.orderControls select {
+  min-width: 165px;
+}
+.orderSearch {
+  position: relative;
+  margin-bottom: 13px;
+}
+.orderSearch input {
+  width: 100%;
+}
+.orderSearch > div {
+  position: absolute;
+  padding: 7px;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: var(--surface);
+  z-index: 3;
+  border-radius: 12px;
+  border: 1px solid var(--rule);
+  box-shadow: 0 10px 30px #122f2820;
+}
+.orderSearch button {
+  display: flex;
+  justify-content: start;
+  padding: 8px;
+  width: 100%;
+  text-align: left;
+}
+.orderSearch button:hover {
+  background: var(--tint);
+}
+.orderFocus {
+  margin: 16px 0 12px;
+  font-size: 14px;
+  color: var(--sub);
+  gap: 18px;
+}
+.orderFocus b,
+.orderFocus strong {
+  font-size: 20px;
+  color: var(--ink);
+  letter-spacing: -0.035em;
+}
+.orderFocus strong {
+  margin-left: auto;
+}
+.duel,
+.billChoices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.orderPane,
+.receiptCheck,
+.recover {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 20px;
+  padding: 21px 26px;
+  box-shadow: var(--shadow);
+}
+.orderPane {
+  --bar: #1b805b;
+  --marker: #e88737;
+  --track: var(--rule);
+  --secondary: var(--sub);
+}
+.dark .orderPane {
+  --bar: #86d4a7;
+}
+.orderPane.forest {
+  --bar: #d7fa91;
+  --marker: #ffb870;
+  --track: #416658;
+  --secondary: #c3decc;
+  color: #f7fff4;
+  background: linear-gradient(118deg, #0d382e, #174b3d);
+  border-color: #325b49;
+}
+.paneHead b {
+  font-size: 17px;
+  gap: 7px;
+  letter-spacing: -0.035em;
+}
+.paneHead span {
+  font-weight: 570;
+  background: var(--tint);
+  color: var(--accent);
+  border-radius: 20px;
+  padding: 4px 10px;
+  font-size: 12px;
+}
+.forest .paneHead span {
+  background: #d5ff9320;
+  color: #d7fa91;
+}
+.orderPosition {
+  align-items: baseline;
+  color: var(--secondary);
+  font-size: 18px;
+  gap: 10px;
+  margin: 9px 0 14px;
+}
+.orderPosition strong {
+  font-size: clamp(46px, 4.3vw, 62px);
+  font-weight: 570;
+  color: var(--ink);
+  line-height: 1.1;
+  letter-spacing: -0.065em;
+  font-variant-numeric: normal;
+}
+.forest .orderPosition strong {
+  color: #f5ffef;
+}
+.rankRibbon {
+  display: flex;
+  gap: clamp(2px, 0.35vw, 5px);
+  height: 23px;
+  align-items: center;
+  margin: 0 0 10px;
+}
+.rankRibbon i {
+  flex: 1;
+  height: 78%;
+  border-radius: 3px;
+  background: var(--track);
+}
+.rankRibbon i.in {
+  background: var(--bar);
+}
+.rankRibbon i.pointer {
+  height: 125%;
+  background: var(--marker);
+  box-shadow: inset 0 0 0 1px #7c420a40;
+}
+.orderPane small {
+  font-size: 13px;
+  color: var(--secondary);
+}
+.ruleRanks {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+  margin: 12px 0 20px;
+}
+.ruleRanks button,
+.billChoices button,
+.recoverGrid button {
+  min-width: 0;
+  color: var(--sub);
+  text-align: left;
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  padding: 10px 13px;
+  background: var(--surface);
+}
+.ruleRanks button,
+.billChoices button {
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+  line-height: 1.3;
+}
+.ruleRanks b {
+  font-size: 18px;
+  color: var(--ink);
+}
+.ruleRanks [aria-pressed='true'],
+.billChoices [aria-pressed='true'],
+.recoverGrid [aria-pressed='true'] {
+  border-color: var(--accent);
+  background: var(--tint);
+  color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+.receiptCheck {
+  border-style: dashed;
+  border-color: color-mix(in srgb, var(--accent) 48%, var(--rule));
+}
+.checkHeader > svg {
+  width: 25px;
+  height: 25px;
+  color: var(--accent);
+}
+.receiptCheck h2 {
+  font-size: 21px;
+  letter-spacing: -0.035em;
+  line-height: 1.3;
+}
+.checkHeader p,
+.orderHelp,
+.liveFoot p,
+.orderResults p,
+.fixed span,
+.trial p {
+  color: var(--sub);
+  font-size: 14px;
+  line-height: 1.55;
+}
+.checkHeader p {
+  margin-top: 4px;
+}
+.checkHeader .btn,
+.fixed .btn {
+  margin-left: auto;
+}
+.noteStub {
+  margin: 17px 0;
+  background: var(--highlight);
+  padding: 15px 20px;
+  color: var(--hot);
+  border-left: 4px solid currentColor;
+  border-radius: 0 10px 10px 0;
+}
+.noteStub p {
+  font-size: 17px;
+  color: var(--ink);
+  margin: 4px 0;
+}
+.billChoices button {
+  padding: 14px 17px;
+  align-items: center;
+}
+.billChoices b {
+  font-size: 17px;
+  color: var(--ink);
+}
+.fixed,
+.liveFoot {
+  margin-top: 17px;
+}
+.fixed b {
+  color: var(--accent);
+  gap: 6px;
+}
+.orderHelp {
+  font-size: 13px;
+  margin: 12px 0 15px;
+}
+.orderResults {
+  border-top: 1px solid var(--rule);
+  margin-top: 22px;
+  padding: 17px 0;
+}
+.orderResults summary {
+  font-weight: 600;
+  color: var(--accent);
+}
+.orderResults p {
+  margin: 12px 0;
+}
+.orderResults table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.orderResults th,
+.orderResults td {
+  border-bottom: 1px solid var(--rule);
+  padding: 8px 5px;
+  text-align: right;
+}
+.orderResults th:first-child {
+  text-align: left;
+}
+.firstThree {
+  display: grid;
+  gap: 4px;
+  margin-top: 14px;
+}
+.firstThree button {
+  border-radius: 7px;
+  padding: 8px 10px;
+  justify-content: start;
+  text-align: left;
+  font-size: 13px;
+}
+.firstThree span {
+  margin-right: auto;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.firstThree button[aria-pressed='true'],
+.firstThree button:hover {
+  background: var(--tint);
+  color: var(--accent);
+}
+.forest .firstThree button[aria-pressed='true'],
+.forest .firstThree button:hover {
+  background: #ffffff22;
+  color: white;
+}
+.applyOrder {
+  border-color: currentColor;
+  margin-top: 17px;
+  width: 100%;
+}
+.applyOrder:hover {
+  background: var(--primary);
+  color: var(--onPrimary);
+}
+.forest .applyOrder:hover {
+  background: #d7fa91;
+  color: #103e32;
+}
+.compareNow {
+  margin: -4px 17px 9px;
+  color: var(--accent);
+  font-size: 13px;
+  padding: 7px 8px;
+  border-radius: 7px;
+  justify-content: start;
+  font-weight: 590;
+}
+.compareNow svg {
+  width: 15px;
+  height: 15px;
+}
+.recover {
+  margin: 0 0 18px;
+  background: var(--tint);
+  padding: 14px 18px;
+}
+.recoverGrid {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  margin: 8px 0 12px;
+}
+.recoverGrid button {
+  justify-content: space-between;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+}
+.recoverGrid span {
+  display: grid;
+  gap: 4px;
+}
+.recoverGrid small,
+.recoverEnd small,
+.recoverTop small {
+  font-size: 13px;
+  color: var(--sub);
+}
+.recoverTop .icon {
+  margin-left: auto;
+}
+.studio.trial {
+  max-width: 700px;
+}
+.trial .receiptCheck {
+  margin-top: 24px;
+}
+.trial p {
+  margin: 12px 0;
+}
+.trial .btn.primary {
+  margin-top: 5px;
+}
+.trialActions {
+  flex-wrap: wrap;
+  margin-top: 22px;
+}
+.trialActions .btn {
+  border: 1px solid var(--rule);
+  margin-top: 0;
+  flex: 1;
+}
+@media (max-width: 800px) {
+  .orderNav {
+    margin-bottom: 15px;
+  }
+  .orderTitle,
+  .orderControls,
+  .liveFoot,
+  .fixed,
+  .recoverEnd {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .orderControls {
+    margin-top: 12px;
+    padding-top: 12px;
+  }
+  .orderLead {
+    font-size: 14px;
+  }
+  .ruleRanks {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .orderPane,
+  .receiptCheck {
+    padding: 15px;
+    border-radius: 15px;
+  }
+  .paneHead b {
+    font-size: 15px;
+  }
+  .paneHead span {
+    font-size: 11px;
+  }
+  .compareHero {
+    margin-top: 19px;
+  }
+  .recoverTop {
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 640px) {
+  .studio.inner {
+    padding-top: 10px;
+  }
+  .orderTitle .segments,
+  .orderControls label,
+  .orderControls > div {
+    width: 100%;
+    justify-content: space-between;
+    gap: 4px;
+  }
+  .orderTitle .segments button {
+    flex: 1;
+    padding: 5px;
+    font-size: 12.5px;
+  }
+  .orderControls {
+    font-size: 13px;
+    gap: 7px;
+  }
+  .orderControls .segments button {
+    padding: 4px 12px;
+    font-size: 12px;
+    min-height: 30px;
+  }
+  .orderControls select {
+    min-width: 0;
+    width: 55%;
+    height: 39px;
+  }
+  .orderFocus {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0 6px;
+    font-size: 12px;
+    margin: 13px 0 8px;
+  }
+  .orderFocus strong {
+    grid-area: 1/2;
+  }
+  .orderFocus b,
+  .orderFocus strong {
+    font-size: 17px;
+  }
+  .orderFocus span {
+    grid-column: 1/-1;
+  }
+  .duel,
+  .billChoices {
+    gap: 8px;
+  }
+  .duel:has(.firstThree) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .orderPane {
+    padding: 13px;
+  }
+  .paneHead {
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  .paneHead span {
+    display: none;
+  }
+  .paneHead b {
+    font-size: 13px;
+  }
+  .orderPosition {
+    font-size: 14px;
+    gap: 4px;
+    margin: 6px 0 10px;
+    flex-wrap: wrap;
+  }
+  .orderPosition strong {
+    font-size: 36px;
+  }
+  .rankRibbon {
+    height: 17px;
+    gap: 1px;
+    margin-bottom: 5px;
+  }
+  .rankRibbon i {
+    border-radius: 1px;
+  }
+  .orderPane small {
+    display: block;
+    font-size: 11px;
+  }
+  .ruleRanks {
+    gap: 5px;
+    margin: 8px 0 12px;
+  }
+  .ruleRanks button {
+    font-size: 11px;
+    gap: 2px;
+    padding: 7px 8px;
+  }
+  .ruleRanks b {
+    font-size: 15px;
+  }
+  .checkHeader {
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+  .checkHeader .btn,
+  .fixed .btn,
+  .liveFoot .btn,
+  .recoverEnd .btn {
+    width: 100%;
+    margin-top: 6px;
+  }
+  .checkHeader > svg {
+    display: none;
+  }
+  .receiptCheck h2 {
+    font-size: 17px;
+  }
+  .billChoices button {
+    font-size: 12px;
+    padding: 10px 6px;
+  }
+  .billChoices b {
+    font-size: 14px;
+  }
+  .recover {
+    padding: 12px;
+  }
+  .recoverGrid button {
+    font-size: 12px;
+    padding: 9px 7px;
+  }
+  .recoverGrid small {
+    font-size: 11px;
+  }
+  .recoverTop small {
+    order: 5;
+    width: 100%;
+  }
+  .trialActions {
+    gap: 5px;
+  }
+  .trialActions .btn {
+    padding: 0 8px;
+    font-size: 13px;
+  }
+  .orderResults table {
+    font-size: 12px;
+  }
+  .compareHero + .heroButtons .btn {
+    font-size: 13px;
+    padding: 0 4px;
+  }
+  .compareHero {
+    gap: 10px;
+    padding: 10px;
+  }
+  .compareHero small {
+    font-size: 12px;
+  }
+  .compareHero strong {
+    font-size: 16px;
+  }
+}

@@ -1,0 +1,234 @@
+{
+  "full": {
+    "files": 480,
+    "proposals": 15925,
+    "budget": 3378,
+    "errors": 3435,
+    "amount": 3661294400,
+    "large": 390,
+    "correct": 12490,
+    "unassigned": 12875,
+    "missed": 8725,
+    "metrics": {
+      "context": {
+        "caught": 1364,
+        "recall": 0.397089,
+        "face": 0.370727,
+        "large": 0.435897
+      },
+      "ai": {
+        "caught": 1575,
+        "recall": 0.458515,
+        "face": 0.42267,
+        "large": 0.45641
+      },
+      "hybrid": {
+        "caught": 1596,
+        "recall": 0.464629,
+        "face": 0.432227,
+        "large": 0.479487
+      },
+      "amount": {
+        "caught": 739,
+        "recall": 0.215138,
+        "face": 0.82321,
+        "large": 1
+      },
+      "value": {
+        "caught": 1211,
+        "recall": 0.352547,
+        "face": 0.859237,
+        "large": 0.923077
+      }
+    },
+    "delta": 0.006114,
+    "faceDelta": 0.009557
+  },
+  "cohorts": {
+    "installments": {
+      "files": 120,
+      "proposals": 3780,
+      "budget": 808,
+      "errors": 837,
+      "amount": 969149000,
+      "large": 104,
+      "correct": 2943,
+      "unassigned": 3420,
+      "missed": 2510,
+      "metrics": {
+        "context": {
+          "caught": 296,
+          "recall": 0.353644,
+          "face": 0.375723,
+          "large": 0.326923
+        },
+        "ai": {
+          "caught": 340,
+          "recall": 0.406213,
+          "face": 0.451738,
+          "large": 0.461538
+        },
+        "hybrid": {
+          "caught": 345,
+          "recall": 0.412186,
+          "face": 0.449778,
+          "large": 0.461538
+        },
+        "amount": {
+          "caught": 195,
+          "recall": 0.232975,
+          "face": 0.78157,
+          "large": 1
+        },
+        "value": {
+          "caught": 282,
+          "recall": 0.336918,
+          "face": 0.841199,
+          "large": 0.903846
+        }
+      },
+      "delta": 0.005974,
+      "faceDelta": -0.00196
+    },
+    "corporate": {
+      "files": 120,
+      "proposals": 5551,
+      "budget": 1157,
+      "errors": 493,
+      "amount": 498393400,
+      "large": 48,
+      "correct": 5058,
+      "unassigned": 1649,
+      "missed": 822,
+      "metrics": {
+        "context": {
+          "caught": 342,
+          "recall": 0.693712,
+          "face": 0.693296,
+          "large": 0.666667
+        },
+        "ai": {
+          "caught": 365,
+          "recall": 0.740365,
+          "face": 0.699968,
+          "large": 0.75
+        },
+        "hybrid": {
+          "caught": 370,
+          "recall": 0.750507,
+          "face": 0.740814,
+          "large": 0.729167
+        },
+        "amount": {
+          "caught": 99,
+          "recall": 0.200811,
+          "face": 0.840043,
+          "large": 1
+        },
+        "value": {
+          "caught": 260,
+          "recall": 0.527383,
+          "face": 0.928305,
+          "large": 0.979167
+        }
+      },
+      "delta": 0.010142,
+      "faceDelta": 0.040846
+    },
+    "arrears": {
+      "files": 120,
+      "proposals": 3125,
+      "budget": 669,
+      "errors": 1259,
+      "amount": 1174739900,
+      "large": 144,
+      "correct": 1866,
+      "unassigned": 4075,
+      "missed": 2521,
+      "metrics": {
+        "context": {
+          "caught": 485,
+          "recall": 0.385226,
+          "face": 0.274985,
+          "large": 0.416667
+        },
+        "ai": {
+          "caught": 505,
+          "recall": 0.401112,
+          "face": 0.317179,
+          "large": 0.388889
+        },
+        "hybrid": {
+          "caught": 517,
+          "recall": 0.410643,
+          "face": 0.311158,
+          "large": 0.402778
+        },
+        "amount": {
+          "caught": 271,
+          "recall": 0.21525,
+          "face": 0.82028,
+          "large": 1
+        },
+        "value": {
+          "caught": 385,
+          "recall": 0.305798,
+          "face": 0.830587,
+          "large": 0.902778
+        }
+      },
+      "delta": 0.009531,
+      "faceDelta": -0.006021
+    },
+    "mixed": {
+      "files": 120,
+      "proposals": 3469,
+      "budget": 744,
+      "errors": 846,
+      "amount": 1019012100,
+      "large": 94,
+      "correct": 2623,
+      "unassigned": 3731,
+      "missed": 2872,
+      "metrics": {
+        "context": {
+          "caught": 241,
+          "recall": 0.28487,
+          "face": 0.318582,
+          "large": 0.468085
+        },
+        "ai": {
+          "caught": 365,
+          "recall": 0.431442,
+          "face": 0.381013,
+          "large": 0.404255
+        },
+        "hybrid": {
+          "caught": 364,
+          "recall": 0.43026,
+          "face": 0.404179,
+          "large": 0.489362
+        },
+        "amount": {
+          "caught": 174,
+          "recall": 0.205674,
+          "face": 0.857957,
+          "large": 1
+        },
+        "value": {
+          "caught": 284,
+          "recall": 0.335697,
+          "face": 0.875641,
+          "large": 0.946809
+        }
+      },
+      "delta": -0.001182,
+      "faceDelta": 0.023166
+    }
+  },
+  "ci": [
+    0.000292,
+    0.011593
+  ],
+  "selected": "ai"
+}

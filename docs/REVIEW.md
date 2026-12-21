@@ -6,6 +6,8 @@ The matcher chooses proposed links using [weighted rules](MODEL.md). A separate 
 
 In the demo, a payment from Linden arrives in February. Two monthly invoices have the same amount. The matcher gives the February link a score of 99/100. The review queue brings it to the top. Open the simulated remittance note to see that the customer paid January. The note is separate evidence that the model never receives. This example illustrates the workflow and contributes no benchmark observations.
 
+See the [v6 review comparison](ORDERS.md) for a different simulator, competing orders, a correction flow and a high-value case. The results below refer to the v5 experiment.
+
 ## Why change the order?
 
 The older [v4 experiment](MODEL.md) had 784 false proposals. Of those, 725 had no shared reference. Simply checking the dollar gap first can miss a plausible but wrong link. We evaluated the order in which a reviewer sees the same set of proposed links.

@@ -10,6 +10,8 @@ import { optionsIndex } from '../core/options'
 import { priorityOrder } from '../core/review'
 import { adviceFile } from '../core/prioritySample'
 import './priority.css'
+import { labels, type SortPlan } from './Orders'
+import { ArrowRightLeft } from 'lucide-react'
 import { amounts } from '../core/session'
 const PAGE = 7
 const approved = (r: Pair) => r.status === 'Matched' || r.status === 'Approved'
@@ -17,7 +19,11 @@ export default function Workspace({
   data,
   rows,
   change,
+  plan,
+  compare,
 }: {
+  plan?: SortPlan
+  compare: () => void
   data: Batch['data']
   rows: Pair[]
   change: Action
@@ -26,11 +32,12 @@ export default function Workspace({
   const [filter, setFilter] = useState<'open' | 'done' | 'all'>(() =>
     rows.some((r) => !approved(r)) ? 'open' : 'all',
   )
-  const [prioritize, setPriority] = useState(!data.demo || data.files[0] === adviceFile)
+  const [prioritize, setPriority] = useState(!!plan || !data.demo || data.files[0] === adviceFile)
   const enabled = prioritize && filter === 'open'
   const [term, search] = useState(''),
     query = useDeferredValue(term.toLowerCase().trim())
   const [pos, select] = useState(() => {
+      if (plan) return plan.focus == null ? 0 : Math.max(0, plan.indices.indexOf(plan.focus))
       if (data.files[0] === adviceFile) return 0
       const query = new URLSearchParams(location.search).get('case')
       if (!data.demo || !query || new URLSearchParams(location.search).get('study') === '1')
@@ -46,7 +53,7 @@ export default function Workspace({
         rows.filter((r) => !approved(r)).findIndex((r) => r.i === target),
       )
     }),
-    [view, setView] = useState(() => data.demo && innerWidth <= 800),
+    [view, setView] = useState(() => (data.demo || plan?.focus != null) && innerWidth <= 800),
     [menu, options] = useState(false)
   const [sort, sortBy] = useState(false),
     [differences, onlyDiff] = useState(false)
@@ -60,6 +67,10 @@ export default function Workspace({
   const done = useMemo(() => rows.filter(approved).length, [rows])
   const free = useMemo(() => new Set(rows.filter((r) => r.i == null).map((r) => r.p)), [rows])
   const ranked = useMemo(() => optionsIndex(data, rows), [data, rows])
+  const positions = useMemo(
+    () => (plan ? new Map(plan.indices.map((i, j) => [i, j])) : null),
+    [plan],
+  )
   const shown = useMemo(() => {
     const keep = (r: Pair) =>
       (filter === 'all' || approved(r) === (filter === 'done')) &&
@@ -73,10 +84,16 @@ export default function Workspace({
           : [invoice(r), payment(r)]
         ).some((e) => e && [e.party, e.ref, e.date, e.id].join(' ').toLowerCase().includes(query)))
     const result = rows.filter(keep)
-    if (enabled) result.sort(priorityOrder)
+    if (enabled && positions) {
+      const rank = (r: Pair) =>
+        r.status === 'Review'
+          ? (positions.get(r.i ?? -1) ?? Number.MAX_SAFE_INTEGER)
+          : Number.MAX_SAFE_INTEGER
+      result.sort((a, b) => rank(a) - rank(b))
+    } else if (enabled) result.sort(priorityOrder)
     else if (sort) result.sort((a, b) => Math.abs(gap(b)) - Math.abs(gap(a)))
     return result
-  }, [data, rows, filter, differences, sort, query, enabled])
+  }, [data, rows, filter, differences, sort, query, enabled, positions])
   const scored = useMemo(() => shown.reduce((n, r) => n + Number(!!r.hint), 0), [shown])
   const current = Math.min(pos, Math.max(0, shown.length - 1)),
     row = shown[current]
@@ -203,8 +220,14 @@ export default function Workspace({
               <i />
               <i />
             </span>
-            {t('AI review order', 'AI 검토 순서')}
+            {plan ? labels(t)[plan.mode] : t('AI review order', 'AI 검토 순서')}
             <span className="switchKnob" aria-hidden="true" />
+          </button>
+        )}
+        {filter === 'open' && rows.some((r) => r.status === 'Review') && (
+          <button className="compareNow" onClick={compare}>
+            <ArrowRightLeft />
+            {t('Compare orders', '검토 순서 비교')}
           </button>
         )}
         <div className="items">
@@ -306,6 +329,7 @@ export default function Workspace({
       </section>
       {row ? (
         <Comparison
+          orderLabel={enabled && plan ? labels(t)[plan.mode] : undefined}
           row={row}
           ranked={ranked}
           key={identifier(row) + row.status + row.p}

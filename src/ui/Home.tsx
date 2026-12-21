@@ -80,13 +80,14 @@ function Receipts({ tryDemo }: { tryDemo: () => void }) {
 }
 type Props = {
   upload: () => void
+  compare: () => void
   priority: () => void
   demo: () => void
   resume?: () => void
   restore?: () => void
   guide: () => void
 }
-export default function Home({ upload, priority, demo, resume, restore, guide }: Props) {
+export default function Home({ compare, upload, priority, demo, resume, restore, guide }: Props) {
   const t = useCopy()
   return (
     <main className="home inner">
@@ -108,6 +109,23 @@ export default function Home({ upload, priority, demo, resume, restore, guide }:
               '두 파일을 비교해 미입금과 금액 차이를 찾아요. 잘못 연결됐을 수 있는 거래는 AI가 검토 목록 위로 올려줘요.',
             )}
           </p>
+          <button className="compareHero" onClick={compare}>
+            <span className="heroGlyph" aria-hidden="true">
+              <i />
+              <i />
+              <i />
+            </span>
+            <span>
+              <strong>{t('Try AI vs rules', 'AI와 규칙 직접 비교')}</strong>
+              <small>
+                {t(
+                  'One payment. Which invoice did it settle?',
+                  '220달러 입금 한 건, 어느 청구서가 맞을까요?',
+                )}
+              </small>
+            </span>
+            <ArrowRight />
+          </button>
           <div className="heroButtons">
             <button className="btn primary" onClick={resume || upload}>
               {resume ? (

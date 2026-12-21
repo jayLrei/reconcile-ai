@@ -3,8 +3,15 @@ import type { Data } from '../core/features'
 import { score, type Pair } from '../core/match'
 import { adviceFile } from '../core/prioritySample'
 import { useCopy } from '../lang'
-type Props = { data: Data; row: Pair; number: number; count: number; desc: string }
-export function ReviewNote({ data, row, number, count, desc }: Props) {
+type Props = {
+  data: Data
+  row: Pair
+  orderLabel?: string
+  number: number
+  count: number
+  desc: string
+}
+export function ReviewNote({ data, row, number, count, desc, orderLabel }: Props) {
   const t = useCopy()
   const hint = row.hint!
   const a = data.invoices[row.i!],
@@ -51,7 +58,7 @@ export function ReviewNote({ data, row, number, count, desc }: Props) {
       <div>
         <ListOrdered size={17} />
         <b>
-          {t('AI review', 'AI 검토')} · {number}/{count}
+          {orderLabel || t('AI review', 'AI 검토')} · {number}/{count}
         </b>
         <span>
           {t('Rule score', '규칙 점수')} {Math.round(score(a, b) * 100)}/100
@@ -83,8 +90,8 @@ export function ReviewNote({ data, row, number, count, desc }: Props) {
       ) : null}
       <small>
         {t(
-          'AI orders pending suggestions only. Check the source before approving.',
-          'AI는 대기 중인 제안의 순서만 정해요. 승인 전에 원본을 확인하세요.',
+          'Only the review order changes. Check the source before approving.',
+          '검토 순서만 바뀌어요. 승인 전에 원본을 확인하세요.',
         )}
       </small>
     </section>

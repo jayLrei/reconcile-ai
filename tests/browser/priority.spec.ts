@@ -39,13 +39,11 @@ test('a real worker import uses the same ordering and switches back to source or
     ],
     ['Payments', 'Oak,B-1,50,2026-01-04\nJune,B-2,65,2026-01-04\nLinden,,1800,2026-02-05'],
   ]) {
-    await page
-      .getByLabel(label, { exact: true })
-      .setInputFiles({
-        name: label + '.csv',
-        mimeType: 'text/csv',
-        buffer: Buffer.from('Customer,Reference,Amount,Date\n' + records),
-      })
+    await page.getByLabel(label, { exact: true }).setInputFiles({
+      name: label + '.csv',
+      mimeType: 'text/csv',
+      buffer: Buffer.from('Customer,Reference,Amount,Date\n' + records),
+    })
   }
   await btn(page, 'Reconcile').click()
   await expect(page.locator('.reviewTitle h2')).toHaveText('Linden')

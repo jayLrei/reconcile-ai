@@ -69,6 +69,17 @@ try {
     await shot(key)
     await sizes()
   }
+  for (const locale of ['en', 'ko']) {
+    await page.goto(url + '?lang=' + locale + '&case=compare')
+    await page.locator('.duel').waitFor()
+    await shot(locale === 'en' ? 'compare' : 'compare-ko')
+    await sizes()
+    if (locale === 'en') {
+      await page.setViewportSize({ width: 390, height: 844 })
+      await shot('compare-mobile')
+      await page.setViewportSize(desktop)
+    }
+  }
   assert.deepEqual(errors, [])
 } finally {
   await browser.close()

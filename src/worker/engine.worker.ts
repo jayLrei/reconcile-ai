@@ -1,4 +1,5 @@
 import { parseCSV, entries, exportCSV, type Grid } from '../core/files'
+import { inspectQueue } from '../core/inspectQueue'
 import { withPriority } from '../core/review'
 import { forImport } from '../core/match'
 import type { Job } from './jobs'
@@ -6,6 +7,7 @@ import type { Data } from '../core/features'
 
 const grids: Grid[] = []
 async function execute(job: Job) {
+  if (job.kind === 'compare') return inspectQueue(job.data, job.rows)
   if (job.kind === 'export') return exportCSV(job.data, job.rows)
   if (job.kind === 'match') {
     const start = performance.now()

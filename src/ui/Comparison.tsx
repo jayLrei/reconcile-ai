@@ -33,6 +33,7 @@ type Props = Batch & {
   change: Action
   back: () => void
   move: (step: number) => void
+  orderLabel?: string
   priorityCount: number
   position: number
   count: number
@@ -236,6 +237,7 @@ export function Comparison({
   move,
   back,
   position,
+  orderLabel,
   priorityCount,
   count,
   ranked,
@@ -424,6 +426,7 @@ export function Comparison({
           </div>
           {row.hint && priorityCount > 0 ? (
             <ReviewNote
+              orderLabel={orderLabel}
               row={row}
               data={data}
               number={position + 1}

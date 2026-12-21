@@ -1,6 +1,18 @@
 # Usability study
 
-**Status** · The project owner reported an unclear first screen and scattered information in v1. This prompted the receipt view and the single-transaction workspace. The following study is ready for participants. No independent accounting feedback has been collected for v5 yet.
+**Status** · The project owner reported an unclear first screen and scattered information in v1. This prompted the receipt view and the single-transaction workspace. The following study is ready for participants. No independent participant results have been collected for v6. Automation is excluded from participant counts.
+
+## Blind review pilot
+
+Open [English](https://jaylrei.github.io/reconcile-ai/?case=trial&lang=en) or [Korean](https://jaylrei.github.io/reconcile-ai/?case=trial&lang=ko). Each round uses the first five suggestions on a different fictional file. Compare the proposed invoice ID to the simulated remittance note. Accept correct links, flag incorrect ones and skip anything unclear. Each timer covers the interval from starting a round to submitting its fifth decision, including interruptions. Both method names stay hidden until both rounds end. Stop at any time by closing the page.
+
+The app randomizes the two files and the two methods independently. One round uses AI and the other the context rule. Files 25 and 69 are drawn from the older simulation and excluded from the featured walkthroughs. Five checks per file is a fixed workload, separate from the percentage-based benchmark. The note is generated from the source label. This task measures recognition given explicit evidence. Normal review may involve ambiguous records.
+
+**Optional export** · Save results as JSON downloads two summaries with file numbers, order names, elapsed milliseconds, errors present, correct flags, missed errors, false alarms and skips. A skipped error is also missed. The app sends nothing. Only share the report voluntarily. Keep participant records outside the repository.
+
+For a pilot, record the number invited, completed, interrupted and assisted. Use one first attempt per person. Inspect all four file/order assignments and separate first-round effects. Compare correct flags per five checks, false alarms, misses, skips and elapsed times together. Report paired observations and assignment counts. Randomization cannot guarantee balanced groups in a small pilot. A single run cannot establish a productivity gain.
+
+## Three-task usability study
 
 ## For participants
 

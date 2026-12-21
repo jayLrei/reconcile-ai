@@ -32,6 +32,9 @@ import './style.css'
 import './workspace.css'
 import './responsive.css'
 import './review.css'
+import { Recovery } from './ui/Recovery'
+import { Orders, type SortPlan } from './ui/Orders'
+import { Trial } from './ui/Trial'
 
 type Panel = 'import' | 'guide' | 'output' | 'record' | 'save' | 'demo' | 'restore'
 function App({ lang, translate }: { lang: Lang; translate: (v: Lang) => void }) {
@@ -56,6 +59,18 @@ function App({ lang, translate }: { lang: Lang; translate: (v: Lang) => void }) 
         : sample()
     return session({ data, rows: withPriority(data, reconcile(data)) })
   })
+  const [lab, setLab] = useState<'demo' | 'live' | 'trial' | undefined>(() => {
+    const s = new URLSearchParams(location.search)
+    if (s.get('study') === '1') return
+    const target = s.get('case')
+    return target === 'compare' || target === 'value' || target === 'rule'
+      ? 'demo'
+      : target === 'trial'
+        ? 'trial'
+        : undefined
+  })
+  const [pendingDemo, setPendingDemo] = useState<Session>()
+  const [plan, setPlan] = useState<SortPlan>()
   const [key, bump] = useState(0)
   const [home, goHome] = useState(!value)
   const [dark, theme] = useState(false)
@@ -101,10 +116,13 @@ function App({ lang, translate }: { lang: Lang; translate: (v: Lang) => void }) 
     return () => window.removeEventListener('beforeunload', exit)
   }, [dirty, value])
   function close() {
+    setPendingDemo(undefined)
     show(undefined)
     fail(false)
   }
   function load(s: Session) {
+    setLab(undefined)
+    setPlan(undefined)
     set(s)
     bump((k) => k + 1)
     goHome(false)
@@ -125,8 +143,20 @@ function App({ lang, translate }: { lang: Lang; translate: (v: Lang) => void }) 
   }
   function replay(back: boolean) {
     if (!value) return
-    change(back ? undo(value) : redo(value))
-    if (!panel) notify(t('Decision undone', '검토를 취소했어요'))
+    const next = back ? undo(value) : redo(value)
+    // A plan ranks the proposals that existed at comparison time. Undo can restore a previously absent pair.
+    const restored = back && plan && value.past.at(-1)?.before
+    if (restored && restored.status === 'Review' && !plan!.indices.includes(restored.i ?? -1)) {
+      setPlan(undefined)
+      bump((k) => k + 1)
+      notify(
+        t(
+          'Decision undone. Order reset for the restored pair.',
+          '거래를 복원해 검토 순서를 초기화했어요.',
+        ),
+      )
+    } else if (!panel) notify(t('Decision undone', '검토를 취소했어요'))
+    change(next)
   }
   async function storage(mode: 'read' | 'remove' | 'save') {
     try {
@@ -154,12 +184,16 @@ function App({ lang, translate }: { lang: Lang; translate: (v: Lang) => void }) 
     } catch {}
   }
   return (
-    <div className={'app ' + (active ? 'work' : 'landing') + (dark ? ' dark' : '')}>
+    <div className={'app ' + (active || lab ? 'work' : 'landing') + (dark ? ' dark' : '')}>
       <header>
         <div className="inner head">
           <button
             aria-label={t('Reconcile AI home', 'Reconcile AI 홈')}
-            onClick={() => goHome(true)}
+            onClick={() => {
+              setLab(undefined)
+              goHome(true)
+              window.scrollTo(0, 0)
+            }}
           >
             <Wordmark />
           </button>
@@ -184,7 +218,7 @@ function App({ lang, translate }: { lang: Lang; translate: (v: Lang) => void }) 
             >
               <GithubIcon />
             </a>
-            {active && (
+            {active && !lab && (
               <button
                 className="btn primary new"
                 aria-label={t('New comparison', '새 비교')}
@@ -197,7 +231,37 @@ function App({ lang, translate }: { lang: Lang; translate: (v: Lang) => void }) 
           </div>
         </div>
       </header>
-      {active && total ? (
+      {lab === 'trial' ? (
+        <Trial close={() => setLab('demo')} />
+      ) : lab ? (
+        <Orders
+          key={lab}
+          live={lab === 'live' ? value : undefined}
+          close={() => {
+            setLab(undefined)
+            window.scrollTo(0, 0)
+          }}
+          apply={(p) => {
+            setPlan(p)
+            bump((k) => k + 1)
+            setLab(undefined)
+            window.scrollTo(0, 0)
+          }}
+          open={(s) => {
+            if (locked) {
+              setPendingDemo(s)
+              show('demo')
+              return
+            }
+            load(s)
+            protect(true)
+          }}
+          trial={() => {
+            setLab('trial')
+            window.scrollTo(0, 0)
+          }}
+        />
+      ) : active && total ? (
         <main className="inner content">
           <div className="heading">
             <div>
@@ -251,7 +315,20 @@ function App({ lang, translate }: { lang: Lang; translate: (v: Lang) => void }) 
           {key === 0 &&
             value.data.demo &&
             new URLSearchParams(location.search).get('study') === '1' && <Study value={value} />}
+          <Recovery
+            key={'recovery-' + value.past.length}
+            value={value}
+            confirm={(r, p) => {
+              change(decide(value, r, p))
+              notify(t('Replacement confirmed', '대체 연결을 확정했어요'))
+            }}
+          />
           <Workspace
+            plan={plan}
+            compare={() => {
+              setLab('live')
+              window.scrollTo(0, 0)
+            }}
             key={key}
             data={value.data}
             rows={value.rows}
@@ -287,6 +364,10 @@ function App({ lang, translate }: { lang: Lang; translate: (v: Lang) => void }) 
         </main>
       ) : (
         <Home
+          compare={() => {
+            setLab('demo')
+            window.scrollTo(0, 0)
+          }}
           priority={() => {
             const data = prioritySample()
             start({ data, rows: withPriority(data, forImport(data)) })
@@ -310,7 +391,15 @@ function App({ lang, translate }: { lang: Lang; translate: (v: Lang) => void }) 
                   '현재 작업이 교체돼요. 필요한 결과를 먼저 내보내세요.',
                 )}
               </p>
-              <button className="btn primary full" onClick={demo}>
+              <button
+                className="btn primary full"
+                onClick={() => {
+                  if (pendingDemo) {
+                    load(pendingDemo)
+                    protect(true)
+                  } else demo()
+                }}
+              >
                 {t('Open sample', '샘플 열기')}
               </button>
             </>

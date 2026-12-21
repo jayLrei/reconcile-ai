@@ -7,5 +7,12 @@ export type Job =
   | { kind: 'csv'; slot: 0 | 1; file: File }
   | { kind: 'document'; slot: 0 | 1; grid: Grid }
   | { kind: 'match'; autoExact?: boolean; maps: [Mapping, Mapping]; currency: string }
+  | ({ kind: 'compare' } & Batch)
   | ({ kind: 'export' } & Batch)
-export type Reply = { csv: Preview; document: Preview; match: Batch; export: string }
+export type Reply = {
+  compare: import('../core/inspectQueue').Ranked[]
+  csv: Preview
+  document: Preview
+  match: Batch
+  export: string
+}

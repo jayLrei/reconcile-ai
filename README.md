@@ -1,10 +1,28 @@
 # Reconcile AI
 
-Match invoices to payments and inspect likely mistakes first. Transparent rules suggest links. A tree ensemble running on your device prioritizes the review queue. Inspect the originals, correct a link and export a CSV in your browser. No account or API key required.
+A customer paid $220. Five invoices have that exact amount. Which one did they pay?
 
-**[Try the demo](https://jaylrei.github.io/reconcile-ai/?lang=en)** · [한국어로 시작하기](https://jaylrei.github.io/reconcile-ai/?lang=ko) · [Download the offline ZIP](https://jaylrei.github.io/reconcile-ai/reconcile-ai.zip) · [Release history](https://github.com/jayLrei/reconcile-ai/releases)
+Reconcile AI compares invoices and bank payments in your browser. Rules propose links. A local tree ensemble puts likely mistakes near the top for you to check. Verify a payment, fix a link and export the results. No account or API key required.
+
+**[Try AI vs rules](https://jaylrei.github.io/reconcile-ai/?case=compare&lang=en)** · [Open the app](https://jaylrei.github.io/reconcile-ai/?lang=en) · [한국어로 시작하기](https://jaylrei.github.io/reconcile-ai/?lang=ko) · [Download the offline ZIP](https://jaylrei.github.io/reconcile-ai/reconcile-ai.zip) · [Release history](https://github.com/jayLrei/reconcile-ai/releases)
 
 [![Two receipts from Orbit Studio show a $4,850 invoice and a $4,700 payment. The note shows $150 short.](docs/images/home.png)](https://jaylrei.github.io/reconcile-ai/)
+
+## What can you catch in five checks?
+
+[Open the $220 case](https://jaylrei.github.io/reconcile-ai/?case=compare&lang=en). The learned order puts the disputed payment first in a queue of 25. Six rule-based orders put it between sixth and twenty-third. Open both lists. The model and the context rule each surface two mistakes in the first five, but they flag different pairs.
+
+1. Change the review budget from 20% to 40%. See which rules now include this payment.
+2. Open the remittance note. Choose the invoice it names, confirm the correction and inspect the updated ledger. Undo each decision individually.
+3. [Try the reverse case](https://jaylrei.github.io/reconcile-ai/?case=rule&lang=en) where the context rule wins, or [inspect a $21,000 transfer](https://jaylrei.github.io/reconcile-ai/?case=value&lang=en) where the cost of missing a large invoice matters.
+
+[![The learned queue and context rule put the same simulated payment at positions 1 and 6.](docs/images/compare.png)](https://jaylrei.github.io/reconcile-ai/?case=compare&lang=en)
+
+These examples were selected after evaluation. They illustrate queue priorities. Only the reviewer can verify the payment against external evidence.
+
+**The broader result** · Across 480 new simulated files with 3,435 wrong proposals, checking the first 20% per file (rounded up) surfaced **1,575 errors with AI (45.85%)** and **1,364 with the context rule (39.71%)**. The hybrid reached 46.46%, below the improvement required to change the default. Real-world time savings are unknown.
+
+[Reproduce the v6 study](docs/ORDERS.md) · [Blind review test](https://jaylrei.github.io/reconcile-ai/?case=trial&lang=en) · [Mobile preview](docs/images/compare-mobile.png) · [한국어 체험](https://jaylrei.github.io/reconcile-ai/?case=compare&lang=ko)
 
 ## Can you spot the wrong month?
 
@@ -12,7 +30,7 @@ Linden pays $1,800 in February. Two monthly invoices have the same amount. The p
 
 [![Linden payment with a repeated amount and a separate remittance note](docs/images/priority.png)](https://jaylrei.github.io/reconcile-ai/?case=priority)
 
-On 400 simulated files, the same 2,465 review slots contained **1,023 of 1,581 wrong proposals (64.7%)** with the model and **820 (51.9%)** with the strongest development rule. The remaining 558 mistakes still require attention. The model reorders the same proposed links. Independent field results and human review times remain unknown.
+In the earlier v5 test on 400 simulated files, the same 2,465 review slots contained **1,023 of 1,581 wrong proposals (64.7%)** with the model and **820 (51.9%)** with the strongest development rule. The remaining 558 mistakes still require attention. The model reorders the same proposed links. Independent field results and human review times remain unknown.
 
 [Explore budgets and missing data](https://jaylrei.github.io/reconcile-ai/?case=review) · [Read the study](docs/REVIEW.md) · [Inspect the results](evaluation/review-results.json)
 
@@ -50,6 +68,8 @@ Orbit Studio owes **$4,850**. Two transfers carry the same reference. One is **$
 ## Compare your files
 
 Download and extract the ZIP, then open `index.html` in a modern desktop browser. Choose **Compare files**, add an invoice list and a payment list, verify the detected columns and select a shared currency. The bundle includes sample files. Imports require confirmation even for exact matches by default. Use automatic linking only when references are reliable and never reused. The built-in demo shows the optional automatic mode. No installation, API key or account is required.
+
+In **To review**, choose **Compare orders**. Search by name, reference or ID, compare ranks, then apply an order or inspect the selected pair. A rejected suggestion can show up to three available alternatives. Verify the original records and confirm a replacement, or leave it unresolved. Imported data has no answer key.
 
 | Input | Limit per file | What to prepare |
 | --- | --- | --- |
@@ -92,6 +112,9 @@ npm run dev
 | `npm test` | Check matching, file parsing, row integrity and reversible decisions |
 | `npm run train:review` | Recreate the local error-ranking ensemble |
 | `npm run review:check` | Verify queue results and adoption gates on 400 held-out synthetic files |
+| `npm run orders:check` | Reproduce the frozen v6 comparison, intervals and decision on 480 new files |
+| `npm run orders:breakdown` | Count errors unique to one review order and overlaps across both simulations |
+| `npm run cases:check` | Rebuild the walkthrough and pilot inputs in memory and verify the bundled data |
 | `npm run review:transfer` | Repeat the review diagnostic on the older simulator |
 | `npm run compare` | Reproduce the full report, masks, confidence intervals and selected method |
 | `npm run sensitivity` | Check sensitivity to the cutoff for missing references |

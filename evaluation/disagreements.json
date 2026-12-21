@@ -1,0 +1,50 @@
+{
+  "v5": {
+    "files": 400,
+    "budget": 2465,
+    "errors": 1581,
+    "byMethod": {
+      "input": 358,
+      "difference": 352,
+      "weakScore": 368,
+      "reference": 621,
+      "manual": 820,
+      "context": 820,
+      "ai": 1023
+    },
+    "onlyAI": 80,
+    "onlyRules": 358,
+    "both": 943,
+    "neither": 200,
+    "aiWithoutContext": 320,
+    "contextWithoutAI": 117,
+    "aiMinusContext": [
+      0.104962,
+      0.153205
+    ]
+  },
+  "v6": {
+    "files": 480,
+    "budget": 3378,
+    "errors": 3435,
+    "byMethod": {
+      "input": 722,
+      "difference": 1185,
+      "weakScore": 666,
+      "reference": 1129,
+      "manual": 1348,
+      "context": 1364,
+      "ai": 1575
+    },
+    "onlyAI": 80,
+    "onlyRules": 1362,
+    "both": 1495,
+    "neither": 498,
+    "aiWithoutContext": 603,
+    "contextWithoutAI": 392,
+    "aiMinusContext": [
+      0.046374,
+      0.075862
+    ]
+  }
+}

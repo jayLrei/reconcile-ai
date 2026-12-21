@@ -181,8 +181,8 @@ export function Guide() {
       <h3>{t('2. Review differences', '2. 차이를 확인하세요')}</h3>
       <p>
         {t(
-          'Imports require review by default. The sample shows optional automatic linking for unique references with matching names and amounts. Reused identifiers can still mislead. Rules suggest pairs. AI review order puts potential mistakes first among pending proposals. Turn it off to restore file order. Verify every pair before approving.',
-          '가져온 파일은 기본적으로 직접 승인해요. 샘플은 고유 참조번호·이름·금액이 일치할 때 자동 연결하는 옵션을 보여줘요. 재사용된 번호는 오연결될 수 있어요. 규칙으로 연결 후보를 정해요. AI 검토 순서는 오류 가능성이 있는 제안을 먼저 보여줘요. 끄면 파일 순서로 돌아가요. 승인 전에 모든 거래를 확인하세요.',
+          'Imports require review by default. The sample shows optional automatic linking for unique references with matching names and amounts. Reused identifiers can still mislead. Rules suggest pairs. AI review order puts potential mistakes first among pending proposals. Compare orders to view the same proposals side by side, including options for larger invoices. Turn ordering off to restore file order. Verify every pair before approving.',
+          '가져온 파일은 기본적으로 직접 승인해요. 샘플은 고유 참조번호·이름·금액이 일치할 때 자동 연결하는 옵션을 보여줘요. 재사용된 번호는 오연결될 수 있어요. 규칙으로 연결 후보를 정해요. AI 검토 순서는 오류 가능성이 있는 제안을 먼저 보여줘요. 검토 순서 비교에서 같은 제안을 나란히 보고 고액 우선순위도 선택할 수 있어요. 끄면 파일 순서로 돌아가요. 승인 전에 모든 거래를 확인하세요.',
         )}
       </p>
       <h3>{t('3. Confirm and export', '3. 연결하고 내보내세요')}</h3>

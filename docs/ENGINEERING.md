@@ -53,6 +53,8 @@ At most 240 retrieved payments enter scoring per remaining invoice. With bounded
 
 ## Measurements
 
+For v6, three consecutive offline Chromium runs took 1,836, 1,804 and 1,853 ms (median 1,836 ms) in this development environment. The timer covers importing 100,000 rows per side through the initial review paint. It excludes the optional order comparison and manual review. A separate full-suite run took 2,288 ms. Compare only runs under similar load.
+
 In v5 the same opt-in browser test took 1,805, 1,888 and 1,804 ms (median 1,805 ms). This tests 80,000 automatically linked and 20,000 AI-ranked proposals. A second [benchmark](../scripts/benchmark-review.mjs) uses the default import configuration. All 100,000 suggestions remain pending. With AI ordering enabled the three runs took 2,240, 2,223 and 2,222 ms (median 2,223 ms). The script checks that turning AI ordering off restores source order. Run `npm run benchmark:review` after packaging and installing Chromium. These are local observations, with no speedup claim.
 
 v4 synthetic local measurements on macOS arm64, Node.js 26.5.0. These timings are observations from one machine. They are sensitive to data shape, CPU, memory and browser.
