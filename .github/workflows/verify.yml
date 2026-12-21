@@ -32,7 +32,7 @@ jobs:
           unzip -t dist/reconcile-ai.zip
           unzip -p dist/reconcile-ai.zip index.html | cmp - dist/index.html
           sha256sum dist/index.html dist/reconcile-ai.zip
-      - uses: actions/upload-pages-artifact@v4
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         with:
           path: dist
@@ -52,5 +52,5 @@ jobs:
       url: ${{ steps.publish.outputs.page_url }}
     steps:
       - name: Deploy verified artifact
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
         id: publish
