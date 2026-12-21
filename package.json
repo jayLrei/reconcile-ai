@@ -1,7 +1,7 @@
 {
   "name": "reconcile-ai",
   "private": true,
-  "version": "6.0.0",
+  "version": "7.0.0",
   "description": "A local-first invoice and payment matching workspace with a small, inspectable model.",
   "license": "MIT",
   "author": "jayLrei",

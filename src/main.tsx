@@ -35,6 +35,7 @@ import './review.css'
 import { Recovery } from './ui/Recovery'
 import { Orders, type SortPlan } from './ui/Orders'
 import { Trial } from './ui/Trial'
+import { QuarterReport } from './ui/QuarterReport'
 
 type Panel = 'import' | 'guide' | 'output' | 'record' | 'save' | 'demo' | 'restore'
 function App({ lang, translate }: { lang: Lang; translate: (v: Lang) => void }) {
@@ -59,10 +60,11 @@ function App({ lang, translate }: { lang: Lang; translate: (v: Lang) => void }) 
         : sample()
     return session({ data, rows: withPriority(data, reconcile(data)) })
   })
-  const [lab, setLab] = useState<'demo' | 'live' | 'trial' | undefined>(() => {
+  const [lab, setLab] = useState<'demo' | 'live' | 'trial' | 'quarter' | undefined>(() => {
     const s = new URLSearchParams(location.search)
     if (s.get('study') === '1') return
     const target = s.get('case')
+    if (target === 'quarter') return 'quarter'
     return target === 'compare' || target === 'value' || target === 'rule'
       ? 'demo'
       : target === 'trial'
@@ -231,10 +233,25 @@ function App({ lang, translate }: { lang: Lang; translate: (v: Lang) => void }) 
           </div>
         </div>
       </header>
-      {lab === 'trial' ? (
+      {lab === 'quarter' ? (
+        <QuarterReport
+          close={() => {
+            setLab(undefined)
+            window.scrollTo(0, 0)
+          }}
+          compare={() => {
+            setLab('demo')
+            window.scrollTo(0, 0)
+          }}
+        />
+      ) : lab === 'trial' ? (
         <Trial close={() => setLab('demo')} />
       ) : lab ? (
         <Orders
+          results={() => {
+            setLab('quarter')
+            window.scrollTo(0, 0)
+          }}
           key={lab}
           live={lab === 'live' ? value : undefined}
           close={() => {
@@ -364,6 +381,10 @@ function App({ lang, translate }: { lang: Lang; translate: (v: Lang) => void }) 
         </main>
       ) : (
         <Home
+          results={() => {
+            setLab('quarter')
+            window.scrollTo(0, 0)
+          }}
           compare={() => {
             setLab('demo')
             window.scrollTo(0, 0)

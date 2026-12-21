@@ -81,13 +81,23 @@ function Receipts({ tryDemo }: { tryDemo: () => void }) {
 type Props = {
   upload: () => void
   compare: () => void
+  results: () => void
   priority: () => void
   demo: () => void
   resume?: () => void
   restore?: () => void
   guide: () => void
 }
-export default function Home({ compare, upload, priority, demo, resume, restore, guide }: Props) {
+export default function Home({
+  results,
+  compare,
+  upload,
+  priority,
+  demo,
+  resume,
+  restore,
+  guide,
+}: Props) {
   const t = useCopy()
   return (
     <main className="home inner">
@@ -157,10 +167,16 @@ export default function Home({ compare, upload, priority, demo, resume, restore,
             <div className="formats">CSV · TSV · Excel · PDF</div>
           )}
           {!resume && (
-            <button className="tryPriority" onClick={priority}>
-              {t('Try AI review on a recurring bill', 'AI로 잘못 연결된 입금 찾기')}
-              <ArrowRight size={15} />
-            </button>
+            <div className="extraCases">
+              <button className="tryPriority" onClick={results}>
+                {t('Public data results', '공개 데이터 검증 결과')}
+                <ArrowUpRight />
+              </button>
+              <button className="tryPriority" onClick={priority}>
+                {t('Try AI review on a recurring bill', 'AI로 잘못 연결된 입금 찾기')}
+                <ArrowRight size={15} />
+              </button>
+            </div>
           )}
         </div>
         <Receipts tryDemo={demo} />

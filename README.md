@@ -8,6 +8,18 @@ Reconcile AI compares invoices and bank payments in your browser. Rules propose 
 
 [![Two receipts from Orbit Studio show a $4,850 invoice and a $4,700 payment. The note shows $150 short.](docs/images/home.png)](https://jaylrei.github.io/reconcile-ai/)
 
+## What changed on real payment records?
+
+[Explore the quarterly results](https://jaylrei.github.io/reconcile-ai/?case=quarter&lang=en) · [한국어 검증 화면](https://jaylrei.github.io/reconcile-ai/?case=quarter&lang=ko) · [Methods and limitations](docs/QUARTERLY.md)
+
+When the same vendor sends several equal bills, a payment can look like a good match for the wrong month. v7 checks the order of repeated amounts and how long similar payments take. It applies the extra model to long, fully dated files with no payment references and at least 100 rows per side.
+
+We reconstructed separate lists from West Hollywood's public vendor payments. With each document assigned to its own quarter, a bill and its payment can land in different files. Reviewing the first 20% of proposals per quarter surfaced **1,532 of 1,767 errors with v7**, compared with 784 for v6 and 1,221 for a new sequence rule. In a separate replay including grouped payments, the rule led by 80. The dashboard shows both.
+
+[![Public register replay with controls for time window and review budget](docs/images/quarter.png)](https://jaylrei.github.io/reconcile-ai/?case=quarter&lang=en)
+
+These are errors in the app's proposed links on reserved dates from one city. A reconstructed register cannot establish accuracy on independent bank statements, time saved or actual financial losses.
+
 ## What can you catch in five checks?
 
 [Open the $220 case](https://jaylrei.github.io/reconcile-ai/?case=compare&lang=en). The learned order puts the disputed payment first in a queue of 25. Six rule-based orders put it between sixth and twenty-third. Open both lists. The model and the context rule each surface two mistakes in the first five, but they flag different pairs.
@@ -111,6 +123,9 @@ npm run dev
 | --- | --- |
 | `npm test` | Check matching, file parsing, row integrity and reversible decisions |
 | `npm run train:review` | Recreate the local error-ranking ensemble |
+| `npm run registers:fetch` | Download the official register extracts into a Git-ignored directory |
+| `npm run registers:fit-check` | Refit the second stage locally and verify the published weights |
+| `npm run registers:check` | Reproduce the public payment report and compare its counts and file hashes |
 | `npm run review:check` | Verify queue results and adoption gates on 400 held-out synthetic files |
 | `npm run orders:check` | Reproduce the frozen v6 comparison, intervals and decision on 480 new files |
 | `npm run orders:breakdown` | Count errors unique to one review order and overlaps across both simulations |

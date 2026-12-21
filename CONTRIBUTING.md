@@ -21,6 +21,8 @@ npm run test:browser
 
 The browser suite opens the built HTML file with networking disabled. Rebuild before rerunning it. To update the README previews from the same sample data, run `npm run screenshots`.
 
+The [quarterly protocol](evaluation/register-protocol.md) separates development and reserved time periods. The results are now public. Use fresh records for any future tuning claims. To reproduce these numbers, use the [register instructions](docs/QUARTERLY.md). Keep raw records and any other identifying details out of version control.
+
 ## Making changes
 
 - Keep the matching logic independent of the interface. A source row must appear once in exports. Group fees must count once and undo must restore the prior row order.

@@ -98,8 +98,9 @@ type Props = {
   apply: (v: SortPlan) => void
   open: (s: Session) => void
   trial: () => void
+  results: () => void
 }
-export function Orders({ live, close, apply, open, trial }: Props) {
+export function Orders({ live, close, apply, open, trial, results }: Props) {
   const t = useCopy()
   const [n, change] = useState(() => {
     const s = new URLSearchParams(location.search).get('case')
@@ -187,6 +188,12 @@ export function Orders({ live, close, apply, open, trial }: Props) {
         </p>
       )}
       <OrderResults />
+      {!live && (
+        <button className="text" onClick={results}>
+          {t('Results on public records', '공개 지급 대장 검증 결과')}
+          <ArrowRight />
+        </button>
+      )}
     </main>
   )
 }
@@ -347,7 +354,8 @@ function Workbench({ batch, q, example, open, apply }: Board) {
           <select value={mode} onChange={(e) => setMode(e.target.value as Order)}>
             {(
               [
-                ...(q[0]?.shifted != null ? (['previous', 'chronology'] as const) : []),
+                ...(q[0]?.sequenceAI ? (['previous'] as const) : []),
+                ...(q[0]?.shifted != null ? (['chronology'] as const) : []),
                 'context',
                 'input',
                 'manual',
@@ -376,7 +384,15 @@ function Workbench({ batch, q, example, open, apply }: Board) {
           </div>
         </div>
       </div>
-      {q[0]?.shifted != null && (
+      {!q[0]?.sequenceAI && q[0]?.shifted != null && (
+        <p className="orderHelp">
+          {t(
+            'Short window. The original AI order is active. Try the sequence rule for repeated amounts and date conflicts.',
+            '짧은 기간에는 기존 AI를 유지해요. 같은 금액의 거래가 반복되면 시간 순서 규칙을 선택할 수 있어요.',
+          )}
+        </p>
+      )}
+      {q[0]?.sequenceAI && (
         <p className="orderHelp">
           {t(
             'Sequence review is active. Compare the new AI with v6 or a rule that prioritizes date-order conflicts and amount gaps. Check each link against your records.',

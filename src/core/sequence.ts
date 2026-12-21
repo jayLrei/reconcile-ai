@@ -25,7 +25,7 @@ export const sequenceNames = [
   'sameDay',
   'daysFromTypical',
 ]
-export function supportsSequence(data: Data) {
+export function supportsSequence(data: Data, ruleOnly = false) {
   if (data.invoices.length < 100 || data.payments.length < 100) return false
   // Keep the broad v6 order for short windows, remittance references and undated files.
   let low = '',
@@ -35,7 +35,10 @@ export function supportsSequence(data: Data) {
     if (!low || b.date < low) low = b.date
     if (!high || b.date > high) high = b.date
   }
-  return Date.parse(high) - Date.parse(low) >= 45 * 86400000 && data.invoices.every((a) => !!a.date)
+  return (
+    (ruleOnly || Date.parse(high) - Date.parse(low) >= 45 * 86400000) &&
+    data.invoices.every((a) => !!a.date)
+  )
 }
 
 const groupKey = (a: Entry) => JSON.stringify([keyName(a), a.amount])

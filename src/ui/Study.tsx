@@ -43,7 +43,7 @@ export function Study({ value }: { value: Session }) {
   ]
   const completed = tasks.filter((a) => a.ok).length
   const report = [
-    'Reconcile AI v6',
+    'Reconcile AI v7',
     role,
     rating + ' / 5',
     elapsed + ' s',

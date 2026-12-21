@@ -1,5 +1,7 @@
 # What changes when a reviewer has limited time?
 
+The [v7 public register replay](QUARTERLY.md) adds a second stage for eligible long windows. The following study describes v6.
+
 The matcher proposes the same pairs under every order. A 64-tree model trained on synthetic files scores each proposal for review. A reviewer still needs evidence to confirm a link. The [v5 model notes](REVIEW.md) describe the inputs and training. This release retains the model and the rule-based matcher.
 
 ## Try a disagreement

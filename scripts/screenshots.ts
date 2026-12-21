@@ -80,6 +80,17 @@ try {
       await page.setViewportSize(desktop)
     }
   }
+  for (const lang of ['en', 'ko']) {
+    await page.goto(url + '?lang=' + lang + '&case=quarter')
+    await page.locator('.registerCard').waitFor()
+    await shot(lang === 'en' ? 'quarter' : 'quarter-ko')
+    await sizes()
+    if (lang === 'ko') {
+      await page.setViewportSize({ width: 390, height: 844 })
+      await page.locator('.reportFilters .segments button').nth(1).click()
+      await shot('quarter-mobile')
+    }
+  }
   assert.deepEqual(errors, [])
 } finally {
   await browser.close()

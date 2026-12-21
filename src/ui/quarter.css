@@ -1,0 +1,238 @@
+.extraCases {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 17px;
+}
+.app.landing .extraCases .tryPriority {
+  font-size: 13px;
+  gap: 5px;
+}
+.extraCases .tryPriority svg {
+  width: 14px;
+}
+.quarter .orderLead {
+  max-width: 810px;
+}
+.reportFilters,
+.reportFilters label,
+.reportTop {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+.reportFilters {
+  margin: 24px 0 14px;
+}
+.reportFilters label {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  gap: 4px;
+  padding: 0 10px;
+  color: var(--accent);
+}
+.reportFilters select {
+  background: none;
+  font-size: 14px;
+  font-weight: 570;
+  height: 42px;
+  border: 0;
+}
+.reportFilters select option {
+  background: var(--surface);
+}
+.registerCard {
+  box-shadow: var(--shadow);
+  background: var(--surface);
+  padding: 25px 30px;
+  border: 1px solid var(--rule);
+  border-radius: 21px;
+}
+.reportTop h2 {
+  font-size: 22px;
+}
+.registerCard p,
+.reportNotes p {
+  margin-top: 6px;
+  color: var(--sub);
+  font-size: 14px;
+  text-wrap: pretty;
+}
+.reportBars {
+  margin: 25px 0;
+  display: grid;
+  gap: 18px;
+}
+.reportRow {
+  display: grid;
+  grid-template-columns: 145px 1fr 126px 83px;
+  align-items: center;
+  font-size: 15px;
+  gap: 16px;
+}
+.reportRow span,
+.reportRow strong {
+  text-align: right;
+  white-space: nowrap;
+}
+.reportRow span {
+  font-size: 14px;
+  color: var(--sub);
+}
+.reportRow strong {
+  font-size: 20px;
+  letter-spacing: -0.045em;
+}
+.reportRow > div {
+  height: 18px;
+  border-radius: 5px;
+  background: var(--muted);
+  overflow: hidden;
+}
+.reportRow i {
+  display: block;
+  height: 100%;
+  border-radius: 5px;
+  background: #99ada4;
+}
+.rr-manual i {
+  background: #789891;
+}
+.rr-chronology i {
+  background: #e6a351;
+}
+.rr-ai i {
+  background: var(--accent);
+}
+.rr-ai b,
+.rr-ai strong {
+  color: var(--accent);
+}
+.reportFoot {
+  background: var(--tint);
+  border-radius: 13px;
+  padding: 16px 18px;
+}
+.reportFoot .reportBand {
+  font-weight: 550;
+  color: var(--ink);
+  font-size: 13px;
+}
+.reportFoot b {
+  font-size: 17px;
+  color: var(--accent);
+}
+.reportNotes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 30px;
+  margin: 24px 0 16px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--rule);
+}
+.reportNotes h3 {
+  line-height: 1.4;
+}
+@media (max-width: 850px) {
+  .reportFilters > .segments {
+    flex: 1 0 100%;
+    justify-content: space-between;
+  }
+  .reportFilters > .segments button {
+    flex: auto;
+  }
+  .reportRow {
+    grid-template-columns: 122px 1fr 100px 69px;
+    font-size: 14px;
+    gap: 10px;
+  }
+  .reportRow strong {
+    font-size: 17px;
+  }
+}
+@media (max-width: 680px) {
+  .quarter h1 {
+    font-size: 29px;
+  }
+  .reportFilters {
+    margin-top: 16px;
+    gap: 8px;
+  }
+  .reportFilters label {
+    width: 100%;
+    flex-wrap: nowrap;
+  }
+  .reportFilters select {
+    min-width: 0;
+    flex: 1;
+    height: 38px;
+  }
+  .reportFilters > .segments {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .reportFilters > .segments button {
+    font-size: 12px;
+    padding: 5px;
+  }
+  .registerCard {
+    padding: 17px 14px;
+    border-radius: 16px;
+  }
+  .reportTop {
+    gap: 10px;
+  }
+  .reportTop h2 {
+    font-size: 19px;
+  }
+  .reportTop .segments {
+    width: 100%;
+  }
+  .reportTop button {
+    flex: 1;
+    min-height: 32px;
+  }
+  .reportBars {
+    margin: 16px 0;
+    gap: 13px;
+  }
+  .reportRow {
+    grid-template-columns: 1fr auto auto;
+    gap: 4px 7px;
+    font-size: 13px;
+  }
+  .reportRow span {
+    font-size: 12px;
+  }
+  .reportRow strong {
+    font-size: 15px;
+    min-width: 56px;
+  }
+  .reportRow > div {
+    grid-column: 1/-1;
+    grid-row: 2;
+    height: 10px;
+  }
+  .reportFoot {
+    padding: 12px;
+  }
+  .reportFoot b {
+    font-size: 14px;
+  }
+  .registerCard p,
+  .reportNotes p {
+    font-size: 13px;
+    line-height: 1.55;
+  }
+  .reportNotes {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    margin-top: 18px;
+  }
+  .extraCases {
+    gap: 0 12px;
+  }
+}

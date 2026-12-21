@@ -1,6 +1,6 @@
 # Usability study
 
-**Status** · The project owner reported an unclear first screen and scattered information in v1. This prompted the receipt view and the single-transaction workspace. The following study is ready for participants. No independent participant results have been collected for v6. Automation is excluded from participant counts.
+**Status** · The project owner reported an unclear first screen and scattered information in v1. This prompted the receipt view and the single-transaction workspace. The following study is ready for participants. No independent participant results have been collected for v7. Automation is excluded from participant counts.
 
 ## Blind review pilot
 

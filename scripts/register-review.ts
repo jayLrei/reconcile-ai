@@ -57,8 +57,13 @@ export function scoreBatch(batch: RegisterBatch, seen?: Trace, monthly = false) 
         ? 0
         : v,
     )
+    // Evaluate the standalone rule on every workload, including months for
+    // which the app intentionally skips the new model and its feature index.
+    const chronology = Number(shifted || !!s.difference)
+    if (on) assert.equal(chronology, r.scores.chronology)
     return {
       ...r,
+      scores: { ...r.scores, chronology },
       wrong,
       kind,
       shifted,

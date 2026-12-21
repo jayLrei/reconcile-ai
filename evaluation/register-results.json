@@ -1,0 +1,2275 @@
+{
+  "accepted": true,
+  "inputs": {
+    "older": {
+      "meta": [
+        {
+          "source": "jaed-p39k",
+          "raw": 20470,
+          "issued": 20192,
+          "sha256": "64436575be3cc560fcc10b49687da7f58be3e6bb4ecfdcf84500d280b0029b99"
+        },
+        {
+          "source": "cz69-a684",
+          "raw": 20569,
+          "issued": 20349,
+          "sha256": "b365c16fbc9b703f0b8e2e06d11eb74a862b6cbe0b924b38c2daab5d9f709ecf"
+        },
+        {
+          "source": "by9g-vc9g",
+          "raw": 24122,
+          "issued": 23866,
+          "sha256": "5843a6d3a88e197a0ccb0041fae594b86b7acda198dce189e0feb30fa609fbb0"
+        },
+        {
+          "source": "yjid-9pyh",
+          "raw": 18411,
+          "issued": 18246,
+          "sha256": "28ac7ae4f331e60959e1eb8b0761c62ae6f12bc86a91302a7a7246256b7ef5c6"
+        }
+      ],
+      "issuedRows": 82653,
+      "checks": 31101,
+      "windowChecks": 30656,
+      "single": 19378,
+      "eligible": 23560,
+      "clean": 18777,
+      "differentAmounts": 115,
+      "lateOrPrepaid": 949
+    },
+    "development": {
+      "meta": [
+        {
+          "source": "7kgt-b5t8",
+          "raw": 16342,
+          "issued": 16135,
+          "sha256": "84322624fd01e8f91d7c11ac157c9477cc3425384b6f972003af78f6d9f8a0e9"
+        },
+        {
+          "source": "yai6-dpmb",
+          "raw": 15722,
+          "issued": 15498,
+          "sha256": "af952593a7e0879e4c67757766dca7045c821765e95b8cab169041851dc5bdf6"
+        },
+        {
+          "source": "e46y-98wp",
+          "raw": 17132,
+          "issued": 16928,
+          "sha256": "5997f83a00c1d85c5f2d1a7c7336c88d030d23910b0c28fb18cb0420ecfa3aab"
+        },
+        {
+          "source": "b8ph-69yc",
+          "raw": 23553,
+          "issued": 23262,
+          "sha256": "ffbe0667cc3bb7ab2ce38a96901a88c07f96875f6079f11e6a90e37ad3751097"
+        },
+        {
+          "source": "y2yz-icwv",
+          "raw": 11210,
+          "issued": 11033,
+          "sha256": "ee8a79c72cacf5a7b815bddf85e030f14635f440b20504286b8e70196b239d77"
+        }
+      ],
+      "issuedRows": 82856,
+      "checks": 34607,
+      "windowChecks": 34606,
+      "single": 23693,
+      "eligible": 29107,
+      "clean": 23077,
+      "differentAmounts": 126,
+      "lateOrPrepaid": 1158
+    },
+    "recent": {
+      "meta": [
+        {
+          "source": "5d72-njxw",
+          "raw": 24831,
+          "issued": 24268,
+          "sha256": "56fbdb01abefec09958f4e483f102148c33f9f425191aabec55aaccbb68936b9"
+        }
+      ],
+      "issuedRows": 24268,
+      "checks": 9103,
+      "windowChecks": 6827,
+      "single": 4374,
+      "eligible": 5534,
+      "clean": 4192,
+      "differentAmounts": 40,
+      "lateOrPrepaid": 159
+    }
+  },
+  "development": {
+    "monthly": {
+      "periods": 60,
+      "enabled": 0,
+      "bills": 23077,
+      "payments": 23077,
+      "proposed": 20839,
+      "errors": 488,
+      "groupErrors": 0,
+      "cross": 0,
+      "priorCorrect": 0,
+      "shifted": 436,
+      "wrongShifted": 367,
+      "categories": [
+        {
+          "kind": "repeat",
+          "total": 2203,
+          "wrong": 367,
+          "v6": 359,
+          "checklist": 364,
+          "v7": 359
+        },
+        {
+          "kind": "amount",
+          "total": 224,
+          "wrong": 121,
+          "v6": 56,
+          "checklist": 1,
+          "v7": 56
+        },
+        {
+          "kind": "unique",
+          "total": 18412,
+          "wrong": 0,
+          "v6": 0,
+          "checklist": 0,
+          "v7": 0
+        },
+        {
+          "kind": "name",
+          "total": 0,
+          "wrong": 0,
+          "v6": 0,
+          "checklist": 0,
+          "v7": 0
+        }
+      ],
+      "budgets": [
+        {
+          "percent": 10,
+          "slots": 2112,
+          "hits": {
+            "input": 0,
+            "difference": 121,
+            "weakScore": 0,
+            "reference": 0,
+            "manual": 312,
+            "context": 275,
+            "previous": 346,
+            "chronology": 488,
+            "noPosition": 346,
+            "ai": 346
+          },
+          "best": "manual"
+        },
+        {
+          "percent": 20,
+          "slots": 4190,
+          "hits": {
+            "input": 7,
+            "difference": 125,
+            "weakScore": 0,
+            "reference": 0,
+            "manual": 365,
+            "context": 347,
+            "previous": 415,
+            "chronology": 488,
+            "noPosition": 415,
+            "ai": 415
+          },
+          "best": "manual"
+        },
+        {
+          "percent": 40,
+          "slots": 8361,
+          "hits": {
+            "input": 30,
+            "difference": 142,
+            "weakScore": 13,
+            "reference": 13,
+            "manual": 371,
+            "context": 365,
+            "previous": 435,
+            "chronology": 488,
+            "noPosition": 435,
+            "ai": 435
+          },
+          "best": "manual"
+        }
+      ],
+      "vsV6": {
+        "wins": 0,
+        "losses": 0,
+        "interval": [
+          0,
+          0
+        ]
+      },
+      "vsManual": {
+        "wins": 34,
+        "losses": 3,
+        "interval": [
+          6.78,
+          14.159
+        ]
+      },
+      "vsChronology": {
+        "wins": 0,
+        "losses": 41,
+        "interval": [
+          -19.687,
+          -11.131
+        ]
+      }
+    },
+    "quarterly": {
+      "periods": 20,
+      "enabled": 20,
+      "bills": 23077,
+      "payments": 23077,
+      "proposed": 20340,
+      "errors": 1121,
+      "groupErrors": 0,
+      "cross": 641,
+      "priorCorrect": 364,
+      "shifted": 1006,
+      "wrongShifted": 865,
+      "categories": [
+        {
+          "kind": "repeat",
+          "total": 5796,
+          "wrong": 868,
+          "v6": 458,
+          "checklist": 612,
+          "v7": 867
+        },
+        {
+          "kind": "amount",
+          "total": 351,
+          "wrong": 253,
+          "v6": 116,
+          "checklist": 10,
+          "v7": 253
+        },
+        {
+          "kind": "unique",
+          "total": 14193,
+          "wrong": 0,
+          "v6": 0,
+          "checklist": 0,
+          "v7": 0
+        },
+        {
+          "kind": "name",
+          "total": 0,
+          "wrong": 0,
+          "v6": 0,
+          "checklist": 0,
+          "v7": 0
+        }
+      ],
+      "budgets": [
+        {
+          "percent": 10,
+          "slots": 2042,
+          "hits": {
+            "input": 4,
+            "difference": 256,
+            "weakScore": 1,
+            "reference": 1,
+            "manual": 209,
+            "context": 190,
+            "previous": 299,
+            "chronology": 1081,
+            "noPosition": 785,
+            "ai": 1090
+          },
+          "best": "difference"
+        },
+        {
+          "percent": 20,
+          "slots": 4076,
+          "hits": {
+            "input": 45,
+            "difference": 278,
+            "weakScore": 6,
+            "reference": 6,
+            "manual": 622,
+            "context": 594,
+            "previous": 574,
+            "chronology": 1120,
+            "noPosition": 972,
+            "ai": 1120
+          },
+          "best": "manual"
+        },
+        {
+          "percent": 40,
+          "slots": 8143,
+          "hits": {
+            "input": 232,
+            "difference": 406,
+            "weakScore": 117,
+            "reference": 117,
+            "manual": 902,
+            "context": 867,
+            "previous": 1002,
+            "chronology": 1121,
+            "noPosition": 1114,
+            "ai": 1121
+          },
+          "best": "manual"
+        }
+      ],
+      "vsV6": {
+        "wins": 20,
+        "losses": 0,
+        "interval": [
+          39.739,
+          57.156
+        ]
+      },
+      "vsManual": {
+        "wins": 20,
+        "losses": 0,
+        "interval": [
+          37.569,
+          50.845
+        ]
+      },
+      "vsChronology": {
+        "wins": 1,
+        "losses": 1,
+        "interval": [
+          -0.263,
+          0.266
+        ]
+      }
+    },
+    "byDate": {
+      "periods": 20,
+      "enabled": 20,
+      "bills": 22693,
+      "payments": 23077,
+      "proposed": 14490,
+      "errors": 1456,
+      "groupErrors": 0,
+      "cross": 626,
+      "priorCorrect": 0,
+      "shifted": 1688,
+      "wrongShifted": 447,
+      "categories": [
+        {
+          "kind": "repeat",
+          "total": 5466,
+          "wrong": 1082,
+          "v6": 442,
+          "checklist": 627,
+          "v7": 755
+        },
+        {
+          "kind": "amount",
+          "total": 429,
+          "wrong": 363,
+          "v6": 166,
+          "checklist": 2,
+          "v7": 356
+        },
+        {
+          "kind": "unique",
+          "total": 8594,
+          "wrong": 10,
+          "v6": 0,
+          "checklist": 0,
+          "v7": 0
+        },
+        {
+          "kind": "name",
+          "total": 1,
+          "wrong": 1,
+          "v6": 1,
+          "checklist": 0,
+          "v7": 1
+        }
+      ],
+      "budgets": [
+        {
+          "percent": 10,
+          "slots": 1457,
+          "hits": {
+            "input": 164,
+            "difference": 476,
+            "weakScore": 20,
+            "reference": 20,
+            "manual": 199,
+            "context": 179,
+            "previous": 334,
+            "chronology": 453,
+            "noPosition": 750,
+            "ai": 898
+          },
+          "best": "difference"
+        },
+        {
+          "percent": 20,
+          "slots": 2904,
+          "hits": {
+            "input": 256,
+            "difference": 518,
+            "weakScore": 121,
+            "reference": 121,
+            "manual": 629,
+            "context": 595,
+            "previous": 609,
+            "chronology": 942,
+            "noPosition": 1045,
+            "ai": 1112
+          },
+          "best": "manual"
+        },
+        {
+          "percent": 40,
+          "slots": 5803,
+          "hits": {
+            "input": 460,
+            "difference": 678,
+            "weakScore": 288,
+            "reference": 288,
+            "manual": 1052,
+            "context": 1001,
+            "previous": 1122,
+            "chronology": 1386,
+            "noPosition": 1404,
+            "ai": 1405
+          },
+          "best": "manual"
+        }
+      ],
+      "vsV6": {
+        "wins": 19,
+        "losses": 1,
+        "interval": [
+          24.871,
+          43.767
+        ]
+      },
+      "vsManual": {
+        "wins": 20,
+        "losses": 0,
+        "interval": [
+          24.606,
+          42.005
+        ]
+      },
+      "vsChronology": {
+        "wins": 15,
+        "losses": 3,
+        "interval": [
+          4.804,
+          20.89
+        ]
+      }
+    },
+    "mixed": {
+      "periods": 20,
+      "enabled": 20,
+      "bills": 47099,
+      "payments": 29107,
+      "proposed": 21366,
+      "errors": 2830,
+      "groupErrors": 1267,
+      "cross": 673,
+      "priorCorrect": 0,
+      "shifted": 1564,
+      "wrongShifted": 1065,
+      "categories": [
+        {
+          "kind": "repeat",
+          "total": 6171,
+          "wrong": 1089,
+          "v6": 424,
+          "checklist": 722,
+          "v7": 1085
+        },
+        {
+          "kind": "amount",
+          "total": 1820,
+          "wrong": 1734,
+          "v6": 1148,
+          "checklist": 66,
+          "v7": 1622
+        },
+        {
+          "kind": "unique",
+          "total": 13368,
+          "wrong": 0,
+          "v6": 0,
+          "checklist": 0,
+          "v7": 0
+        },
+        {
+          "kind": "name",
+          "total": 7,
+          "wrong": 7,
+          "v6": 5,
+          "checklist": 0,
+          "v7": 7
+        }
+      ],
+      "budgets": [
+        {
+          "percent": 10,
+          "slots": 2145,
+          "hits": {
+            "input": 89,
+            "difference": 1680,
+            "weakScore": 424,
+            "reference": 424,
+            "manual": 270,
+            "context": 248,
+            "previous": 1197,
+            "chronology": 1551,
+            "noPosition": 1813,
+            "ai": 1872
+          },
+          "best": "difference"
+        },
+        {
+          "percent": 20,
+          "slots": 4282,
+          "hits": {
+            "input": 275,
+            "difference": 1762,
+            "weakScore": 570,
+            "reference": 570,
+            "manual": 788,
+            "context": 731,
+            "previous": 1577,
+            "chronology": 2773,
+            "noPosition": 2498,
+            "ai": 2714
+          },
+          "best": "difference"
+        },
+        {
+          "percent": 40,
+          "slots": 8555,
+          "hits": {
+            "input": 852,
+            "difference": 1896,
+            "weakScore": 1023,
+            "reference": 1023,
+            "manual": 1390,
+            "context": 1246,
+            "previous": 2260,
+            "chronology": 2828,
+            "noPosition": 2796,
+            "ai": 2830
+          },
+          "best": "difference"
+        }
+      ],
+      "vsV6": {
+        "wins": 20,
+        "losses": 0,
+        "interval": [
+          36.239,
+          43.844
+        ]
+      },
+      "vsManual": {
+        "wins": 20,
+        "losses": 0,
+        "interval": [
+          63.611,
+          72.334
+        ]
+      },
+      "vsChronology": {
+        "wins": 1,
+        "losses": 13,
+        "interval": [
+          -3.297,
+          -1.059
+        ]
+      }
+    }
+  },
+  "older": {
+    "monthly": {
+      "periods": 47,
+      "enabled": 0,
+      "bills": 18777,
+      "payments": 18777,
+      "proposed": 16979,
+      "errors": 504,
+      "groupErrors": 0,
+      "cross": 0,
+      "priorCorrect": 0,
+      "shifted": 387,
+      "wrongShifted": 380,
+      "categories": [
+        {
+          "kind": "repeat",
+          "total": 1632,
+          "wrong": 382,
+          "v6": 378,
+          "checklist": 379,
+          "v7": 378
+        },
+        {
+          "kind": "amount",
+          "total": 225,
+          "wrong": 122,
+          "v6": 63,
+          "checklist": 3,
+          "v7": 63
+        },
+        {
+          "kind": "unique",
+          "total": 15122,
+          "wrong": 0,
+          "v6": 0,
+          "checklist": 0,
+          "v7": 0
+        },
+        {
+          "kind": "name",
+          "total": 0,
+          "wrong": 0,
+          "v6": 0,
+          "checklist": 0,
+          "v7": 0
+        }
+      ],
+      "budgets": [
+        {
+          "percent": 10,
+          "slots": 1723,
+          "hits": {
+            "input": 2,
+            "difference": 123,
+            "weakScore": 1,
+            "reference": 1,
+            "manual": 341,
+            "context": 304,
+            "previous": 395,
+            "chronology": 503,
+            "noPosition": 395,
+            "ai": 395
+          },
+          "best": "manual"
+        },
+        {
+          "percent": 20,
+          "slots": 3417,
+          "hits": {
+            "input": 4,
+            "difference": 125,
+            "weakScore": 3,
+            "reference": 3,
+            "manual": 382,
+            "context": 369,
+            "previous": 441,
+            "chronology": 504,
+            "noPosition": 441,
+            "ai": 441
+          },
+          "best": "manual"
+        },
+        {
+          "percent": 40,
+          "slots": 6811,
+          "hits": {
+            "input": 46,
+            "difference": 140,
+            "weakScore": 16,
+            "reference": 16,
+            "manual": 392,
+            "context": 382,
+            "previous": 450,
+            "chronology": 504,
+            "noPosition": 450,
+            "ai": 450
+          },
+          "best": "manual"
+        }
+      ],
+      "vsV6": {
+        "wins": 0,
+        "losses": 0,
+        "interval": [
+          0,
+          0
+        ]
+      },
+      "vsManual": {
+        "wins": 29,
+        "losses": 1,
+        "interval": [
+          8.434,
+          15.414
+        ]
+      },
+      "vsChronology": {
+        "wins": 0,
+        "losses": 31,
+        "interval": [
+          -16.545,
+          -9.025
+        ]
+      }
+    },
+    "quarterly": {
+      "periods": 16,
+      "enabled": 16,
+      "bills": 18777,
+      "payments": 18777,
+      "proposed": 16772,
+      "errors": 1144,
+      "groupErrors": 0,
+      "cross": 644,
+      "priorCorrect": 293,
+      "shifted": 880,
+      "wrongShifted": 863,
+      "categories": [
+        {
+          "kind": "repeat",
+          "total": 4949,
+          "wrong": 866,
+          "v6": 440,
+          "checklist": 570,
+          "v7": 865
+        },
+        {
+          "kind": "amount",
+          "total": 370,
+          "wrong": 276,
+          "v6": 132,
+          "checklist": 2,
+          "v7": 276
+        },
+        {
+          "kind": "unique",
+          "total": 11451,
+          "wrong": 0,
+          "v6": 0,
+          "checklist": 0,
+          "v7": 0
+        },
+        {
+          "kind": "name",
+          "total": 2,
+          "wrong": 2,
+          "v6": 1,
+          "checklist": 0,
+          "v7": 2
+        }
+      ],
+      "budgets": [
+        {
+          "percent": 10,
+          "slots": 1685,
+          "hits": {
+            "input": 7,
+            "difference": 278,
+            "weakScore": 3,
+            "reference": 3,
+            "manual": 97,
+            "context": 94,
+            "previous": 188,
+            "chronology": 1118,
+            "noPosition": 790,
+            "ai": 1120
+          },
+          "best": "difference"
+        },
+        {
+          "percent": 20,
+          "slots": 3361,
+          "hits": {
+            "input": 44,
+            "difference": 293,
+            "weakScore": 13,
+            "reference": 13,
+            "manual": 572,
+            "context": 537,
+            "previous": 573,
+            "chronology": 1140,
+            "noPosition": 926,
+            "ai": 1143
+          },
+          "best": "manual"
+        },
+        {
+          "percent": 40,
+          "slots": 6714,
+          "hits": {
+            "input": 273,
+            "difference": 435,
+            "weakScore": 85,
+            "reference": 85,
+            "manual": 921,
+            "context": 871,
+            "previous": 1019,
+            "chronology": 1143,
+            "noPosition": 1144,
+            "ai": 1144
+          },
+          "best": "manual"
+        }
+      ],
+      "vsV6": {
+        "wins": 15,
+        "losses": 0,
+        "interval": [
+          42.263,
+          56.342
+        ]
+      },
+      "vsManual": {
+        "wins": 15,
+        "losses": 0,
+        "interval": [
+          43.667,
+          55.796
+        ]
+      },
+      "vsChronology": {
+        "wins": 2,
+        "losses": 0,
+        "interval": [
+          0,
+          0.62
+        ]
+      }
+    },
+    "byDate": {
+      "periods": 16,
+      "enabled": 16,
+      "bills": 18309,
+      "payments": 18777,
+      "proposed": 13484,
+      "errors": 1487,
+      "groupErrors": 0,
+      "cross": 624,
+      "priorCorrect": 0,
+      "shifted": 1314,
+      "wrongShifted": 464,
+      "categories": [
+        {
+          "kind": "repeat",
+          "total": 4685,
+          "wrong": 1100,
+          "v6": 452,
+          "checklist": 616,
+          "v7": 903
+        },
+        {
+          "kind": "amount",
+          "total": 431,
+          "wrong": 377,
+          "v6": 173,
+          "checklist": 6,
+          "v7": 367
+        },
+        {
+          "kind": "unique",
+          "total": 8365,
+          "wrong": 7,
+          "v6": 0,
+          "checklist": 0,
+          "v7": 0
+        },
+        {
+          "kind": "name",
+          "total": 3,
+          "wrong": 3,
+          "v6": 1,
+          "checklist": 0,
+          "v7": 3
+        }
+      ],
+      "budgets": [
+        {
+          "percent": 10,
+          "slots": 1356,
+          "hits": {
+            "input": 199,
+            "difference": 519,
+            "weakScore": 36,
+            "reference": 36,
+            "manual": 167,
+            "context": 152,
+            "previous": 282,
+            "chronology": 527,
+            "noPosition": 895,
+            "ai": 1034
+          },
+          "best": "difference"
+        },
+        {
+          "percent": 20,
+          "slots": 2701,
+          "hits": {
+            "input": 310,
+            "difference": 588,
+            "weakScore": 76,
+            "reference": 76,
+            "manual": 622,
+            "context": 595,
+            "previous": 626,
+            "chronology": 991,
+            "noPosition": 1219,
+            "ai": 1273
+          },
+          "best": "manual"
+        },
+        {
+          "percent": 40,
+          "slots": 5399,
+          "hits": {
+            "input": 561,
+            "difference": 754,
+            "weakScore": 216,
+            "reference": 216,
+            "manual": 1088,
+            "context": 1050,
+            "previous": 1234,
+            "chronology": 1425,
+            "noPosition": 1431,
+            "ai": 1439
+          },
+          "best": "manual"
+        }
+      ],
+      "vsV6": {
+        "wins": 16,
+        "losses": 0,
+        "interval": [
+          37.588,
+          50.731
+        ]
+      },
+      "vsManual": {
+        "wins": 16,
+        "losses": 0,
+        "interval": [
+          36.936,
+          50.518
+        ]
+      },
+      "vsChronology": {
+        "wins": 12,
+        "losses": 2,
+        "interval": [
+          9.079,
+          29.086
+        ]
+      }
+    },
+    "mixed": {
+      "periods": 16,
+      "enabled": 16,
+      "bills": 37963,
+      "payments": 23560,
+      "proposed": 17708,
+      "errors": 2580,
+      "groupErrors": 1092,
+      "cross": 666,
+      "priorCorrect": 0,
+      "shifted": 1178,
+      "wrongShifted": 966,
+      "categories": [
+        {
+          "kind": "repeat",
+          "total": 5212,
+          "wrong": 979,
+          "v6": 349,
+          "checklist": 671,
+          "v7": 967
+        },
+        {
+          "kind": "amount",
+          "total": 1670,
+          "wrong": 1591,
+          "v6": 1049,
+          "checklist": 39,
+          "v7": 1515
+        },
+        {
+          "kind": "unique",
+          "total": 10818,
+          "wrong": 2,
+          "v6": 0,
+          "checklist": 0,
+          "v7": 0
+        },
+        {
+          "kind": "name",
+          "total": 8,
+          "wrong": 8,
+          "v6": 5,
+          "checklist": 0,
+          "v7": 8
+        }
+      ],
+      "budgets": [
+        {
+          "percent": 10,
+          "slots": 1777,
+          "hits": {
+            "input": 93,
+            "difference": 1538,
+            "weakScore": 445,
+            "reference": 445,
+            "manual": 134,
+            "context": 130,
+            "previous": 1052,
+            "chronology": 1510,
+            "noPosition": 1582,
+            "ai": 1689
+          },
+          "best": "difference"
+        },
+        {
+          "percent": 20,
+          "slots": 3546,
+          "hits": {
+            "input": 279,
+            "difference": 1605,
+            "weakScore": 627,
+            "reference": 627,
+            "manual": 710,
+            "context": 676,
+            "previous": 1403,
+            "chronology": 2556,
+            "noPosition": 2208,
+            "ai": 2490
+          },
+          "best": "difference"
+        },
+        {
+          "percent": 40,
+          "slots": 7088,
+          "hits": {
+            "input": 850,
+            "difference": 1733,
+            "weakScore": 949,
+            "reference": 949,
+            "manual": 1307,
+            "context": 1166,
+            "previous": 2042,
+            "chronology": 2573,
+            "noPosition": 2520,
+            "ai": 2577
+          },
+          "best": "difference"
+        }
+      ],
+      "vsV6": {
+        "wins": 16,
+        "losses": 0,
+        "interval": [
+          38.688,
+          45.192
+        ]
+      },
+      "vsManual": {
+        "wins": 16,
+        "losses": 0,
+        "interval": [
+          65.75,
+          72.242
+        ]
+      },
+      "vsChronology": {
+        "wins": 1,
+        "losses": 11,
+        "interval": [
+          -3.582,
+          -1.478
+        ]
+      }
+    }
+  },
+  "recent": {
+    "monthly": {
+      "periods": 12,
+      "enabled": 0,
+      "bills": 4192,
+      "payments": 4192,
+      "proposed": 3813,
+      "errors": 108,
+      "groupErrors": 0,
+      "cross": 0,
+      "priorCorrect": 0,
+      "shifted": 86,
+      "wrongShifted": 81,
+      "categories": [
+        {
+          "kind": "repeat",
+          "total": 399,
+          "wrong": 81,
+          "v6": 81,
+          "checklist": 81,
+          "v7": 81
+        },
+        {
+          "kind": "amount",
+          "total": 62,
+          "wrong": 27,
+          "v6": 12,
+          "checklist": 0,
+          "v7": 12
+        },
+        {
+          "kind": "unique",
+          "total": 3352,
+          "wrong": 0,
+          "v6": 0,
+          "checklist": 0,
+          "v7": 0
+        },
+        {
+          "kind": "name",
+          "total": 0,
+          "wrong": 0,
+          "v6": 0,
+          "checklist": 0,
+          "v7": 0
+        }
+      ],
+      "budgets": [
+        {
+          "percent": 10,
+          "slots": 387,
+          "hits": {
+            "input": 0,
+            "difference": 27,
+            "weakScore": 0,
+            "reference": 0,
+            "manual": 77,
+            "context": 68,
+            "previous": 89,
+            "chronology": 108,
+            "noPosition": 89,
+            "ai": 89
+          },
+          "best": "manual"
+        },
+        {
+          "percent": 20,
+          "slots": 768,
+          "hits": {
+            "input": 0,
+            "difference": 27,
+            "weakScore": 0,
+            "reference": 0,
+            "manual": 81,
+            "context": 80,
+            "previous": 93,
+            "chronology": 108,
+            "noPosition": 93,
+            "ai": 93
+          },
+          "best": "manual"
+        },
+        {
+          "percent": 40,
+          "slots": 1530,
+          "hits": {
+            "input": 2,
+            "difference": 27,
+            "weakScore": 0,
+            "reference": 0,
+            "manual": 81,
+            "context": 81,
+            "previous": 93,
+            "chronology": 108,
+            "noPosition": 93,
+            "ai": 93
+          },
+          "best": "manual"
+        }
+      ],
+      "vsV6": {
+        "wins": 0,
+        "losses": 0,
+        "interval": [
+          0,
+          0
+        ]
+      },
+      "vsManual": {
+        "wins": 9,
+        "losses": 0,
+        "interval": [
+          6.818,
+          16.883
+        ]
+      },
+      "vsChronology": {
+        "wins": 0,
+        "losses": 9,
+        "interval": [
+          -19.231,
+          -8.73
+        ]
+      }
+    },
+    "quarterly": {
+      "periods": 4,
+      "enabled": 4,
+      "bills": 4192,
+      "payments": 4192,
+      "proposed": 3663,
+      "errors": 240,
+      "groupErrors": 0,
+      "cross": 132,
+      "priorCorrect": 100,
+      "shifted": 175,
+      "wrongShifted": 165,
+      "categories": [
+        {
+          "kind": "repeat",
+          "total": 931,
+          "wrong": 166,
+          "v6": 115,
+          "checklist": 148,
+          "v7": 166
+        },
+        {
+          "kind": "amount",
+          "total": 106,
+          "wrong": 74,
+          "v6": 38,
+          "checklist": 11,
+          "v7": 74
+        },
+        {
+          "kind": "unique",
+          "total": 2626,
+          "wrong": 0,
+          "v6": 0,
+          "checklist": 0,
+          "v7": 0
+        },
+        {
+          "kind": "name",
+          "total": 0,
+          "wrong": 0,
+          "v6": 0,
+          "checklist": 0,
+          "v7": 0
+        }
+      ],
+      "budgets": [
+        {
+          "percent": 10,
+          "slots": 367,
+          "hits": {
+            "input": 1,
+            "difference": 75,
+            "weakScore": 1,
+            "reference": 1,
+            "manual": 62,
+            "context": 57,
+            "previous": 91,
+            "chronology": 239,
+            "noPosition": 167,
+            "ai": 240
+          },
+          "best": "difference"
+        },
+        {
+          "percent": 20,
+          "slots": 734,
+          "hits": {
+            "input": 2,
+            "difference": 75,
+            "weakScore": 1,
+            "reference": 1,
+            "manual": 159,
+            "context": 150,
+            "previous": 153,
+            "chronology": 239,
+            "noPosition": 203,
+            "ai": 240
+          },
+          "best": "manual"
+        },
+        {
+          "percent": 40,
+          "slots": 1466,
+          "hits": {
+            "input": 55,
+            "difference": 100,
+            "weakScore": 19,
+            "reference": 19,
+            "manual": 186,
+            "context": 177,
+            "previous": 213,
+            "chronology": 240,
+            "noPosition": 240,
+            "ai": 240
+          },
+          "best": "manual"
+        }
+      ],
+      "vsV6": {
+        "wins": 4,
+        "losses": 0,
+        "interval": [
+          27.35,
+          44.715
+        ]
+      },
+      "vsManual": {
+        "wins": 4,
+        "losses": 0,
+        "interval": [
+          23.932,
+          46.218
+        ]
+      },
+      "vsChronology": {
+        "wins": 1,
+        "losses": 0,
+        "interval": [
+          0,
+          1.224
+        ]
+      }
+    },
+    "byDate": {
+      "periods": 4,
+      "enabled": 4,
+      "bills": 3776,
+      "payments": 4192,
+      "proposed": 2545,
+      "errors": 280,
+      "groupErrors": 0,
+      "cross": 125,
+      "priorCorrect": 0,
+      "shifted": 271,
+      "wrongShifted": 105,
+      "categories": [
+        {
+          "kind": "repeat",
+          "total": 886,
+          "wrong": 183,
+          "v6": 104,
+          "checklist": 131,
+          "v7": 164
+        },
+        {
+          "kind": "amount",
+          "total": 119,
+          "wrong": 96,
+          "v6": 54,
+          "checklist": 0,
+          "v7": 95
+        },
+        {
+          "kind": "unique",
+          "total": 1540,
+          "wrong": 1,
+          "v6": 0,
+          "checklist": 0,
+          "v7": 0
+        },
+        {
+          "kind": "name",
+          "total": 0,
+          "wrong": 0,
+          "v6": 0,
+          "checklist": 0,
+          "v7": 0
+        }
+      ],
+      "budgets": [
+        {
+          "percent": 10,
+          "slots": 256,
+          "hits": {
+            "input": 17,
+            "difference": 101,
+            "weakScore": 4,
+            "reference": 4,
+            "manual": 59,
+            "context": 45,
+            "previous": 90,
+            "chronology": 119,
+            "noPosition": 194,
+            "ai": 222
+          },
+          "best": "difference"
+        },
+        {
+          "percent": 20,
+          "slots": 510,
+          "hits": {
+            "input": 57,
+            "difference": 127,
+            "weakScore": 12,
+            "reference": 12,
+            "manual": 131,
+            "context": 129,
+            "previous": 158,
+            "chronology": 230,
+            "noPosition": 243,
+            "ai": 259
+          },
+          "best": "manual"
+        },
+        {
+          "percent": 40,
+          "slots": 1020,
+          "hits": {
+            "input": 93,
+            "difference": 151,
+            "weakScore": 53,
+            "reference": 53,
+            "manual": 195,
+            "context": 186,
+            "previous": 240,
+            "chronology": 270,
+            "noPosition": 271,
+            "ai": 279
+          },
+          "best": "manual"
+        }
+      ],
+      "vsV6": {
+        "wins": 4,
+        "losses": 0,
+        "interval": [
+          28.148,
+          45.385
+        ]
+      },
+      "vsManual": {
+        "wins": 4,
+        "losses": 0,
+        "interval": [
+          32.117,
+          58.741
+        ]
+      },
+      "vsChronology": {
+        "wins": 3,
+        "losses": 0,
+        "interval": [
+          2.787,
+          19.048
+        ]
+      }
+    },
+    "mixed": {
+      "periods": 4,
+      "enabled": 4,
+      "bills": 9347,
+      "payments": 5534,
+      "proposed": 3841,
+      "errors": 582,
+      "groupErrors": 255,
+      "cross": 137,
+      "priorCorrect": 0,
+      "shifted": 300,
+      "wrongShifted": 192,
+      "categories": [
+        {
+          "kind": "repeat",
+          "total": 1041,
+          "wrong": 193,
+          "v6": 107,
+          "checklist": 156,
+          "v7": 193
+        },
+        {
+          "kind": "amount",
+          "total": 412,
+          "wrong": 387,
+          "v6": 250,
+          "checklist": 11,
+          "v7": 350
+        },
+        {
+          "kind": "unique",
+          "total": 2386,
+          "wrong": 0,
+          "v6": 0,
+          "checklist": 0,
+          "v7": 0
+        },
+        {
+          "kind": "name",
+          "total": 2,
+          "wrong": 2,
+          "v6": 0,
+          "checklist": 0,
+          "v7": 2
+        }
+      ],
+      "budgets": [
+        {
+          "percent": 10,
+          "slots": 386,
+          "hits": {
+            "input": 15,
+            "difference": 356,
+            "weakScore": 92,
+            "reference": 92,
+            "manual": 70,
+            "context": 60,
+            "previous": 251,
+            "chronology": 273,
+            "noPosition": 362,
+            "ai": 380
+          },
+          "best": "difference"
+        },
+        {
+          "percent": 20,
+          "slots": 771,
+          "hits": {
+            "input": 52,
+            "difference": 391,
+            "weakScore": 125,
+            "reference": 125,
+            "manual": 167,
+            "context": 171,
+            "previous": 357,
+            "chronology": 559,
+            "noPosition": 500,
+            "ai": 545
+          },
+          "best": "difference"
+        },
+        {
+          "percent": 40,
+          "slots": 1539,
+          "hits": {
+            "input": 178,
+            "difference": 411,
+            "weakScore": 205,
+            "reference": 205,
+            "manual": 277,
+            "context": 254,
+            "previous": 465,
+            "chronology": 582,
+            "noPosition": 574,
+            "ai": 582
+          },
+          "best": "difference"
+        }
+      ],
+      "vsV6": {
+        "wins": 4,
+        "losses": 0,
+        "interval": [
+          30.1,
+          35.552
+        ]
+      },
+      "vsManual": {
+        "wins": 4,
+        "losses": 0,
+        "interval": [
+          58.361,
+          70.357
+        ]
+      },
+      "vsChronology": {
+        "wins": 1,
+        "losses": 3,
+        "interval": [
+          -7.358,
+          2.597
+        ]
+      }
+    }
+  },
+  "holdout": {
+    "monthly": {
+      "periods": 59,
+      "enabled": 0,
+      "bills": 22969,
+      "payments": 22969,
+      "proposed": 20792,
+      "errors": 612,
+      "groupErrors": 0,
+      "cross": 0,
+      "priorCorrect": 0,
+      "shifted": 473,
+      "wrongShifted": 461,
+      "categories": [
+        {
+          "kind": "repeat",
+          "total": 2031,
+          "wrong": 463,
+          "v6": 459,
+          "checklist": 460,
+          "v7": 459
+        },
+        {
+          "kind": "amount",
+          "total": 287,
+          "wrong": 149,
+          "v6": 75,
+          "checklist": 3,
+          "v7": 75
+        },
+        {
+          "kind": "unique",
+          "total": 18474,
+          "wrong": 0,
+          "v6": 0,
+          "checklist": 0,
+          "v7": 0
+        },
+        {
+          "kind": "name",
+          "total": 0,
+          "wrong": 0,
+          "v6": 0,
+          "checklist": 0,
+          "v7": 0
+        }
+      ],
+      "budgets": [
+        {
+          "percent": 10,
+          "slots": 2110,
+          "hits": {
+            "input": 2,
+            "difference": 150,
+            "weakScore": 1,
+            "reference": 1,
+            "manual": 418,
+            "context": 372,
+            "previous": 484,
+            "chronology": 611,
+            "noPosition": 484,
+            "ai": 484
+          },
+          "best": "manual"
+        },
+        {
+          "percent": 20,
+          "slots": 4185,
+          "hits": {
+            "input": 4,
+            "difference": 152,
+            "weakScore": 3,
+            "reference": 3,
+            "manual": 463,
+            "context": 449,
+            "previous": 534,
+            "chronology": 612,
+            "noPosition": 534,
+            "ai": 534
+          },
+          "best": "manual"
+        },
+        {
+          "percent": 40,
+          "slots": 8341,
+          "hits": {
+            "input": 48,
+            "difference": 167,
+            "weakScore": 16,
+            "reference": 16,
+            "manual": 473,
+            "context": 463,
+            "previous": 543,
+            "chronology": 612,
+            "noPosition": 543,
+            "ai": 543
+          },
+          "best": "manual"
+        }
+      ],
+      "vsV6": {
+        "wins": 0,
+        "losses": 0,
+        "interval": [
+          0,
+          0
+        ]
+      },
+      "vsManual": {
+        "wins": 38,
+        "losses": 1,
+        "interval": [
+          8.803,
+          14.662
+        ]
+      },
+      "vsChronology": {
+        "wins": 0,
+        "losses": 40,
+        "interval": [
+          -16.399,
+          -9.707
+        ]
+      }
+    },
+    "quarterly": {
+      "periods": 20,
+      "enabled": 20,
+      "bills": 22969,
+      "payments": 22969,
+      "proposed": 20435,
+      "errors": 1384,
+      "groupErrors": 0,
+      "cross": 776,
+      "priorCorrect": 393,
+      "shifted": 1055,
+      "wrongShifted": 1028,
+      "categories": [
+        {
+          "kind": "repeat",
+          "total": 5880,
+          "wrong": 1032,
+          "v6": 555,
+          "checklist": 718,
+          "v7": 1031
+        },
+        {
+          "kind": "amount",
+          "total": 476,
+          "wrong": 350,
+          "v6": 170,
+          "checklist": 13,
+          "v7": 350
+        },
+        {
+          "kind": "unique",
+          "total": 14077,
+          "wrong": 0,
+          "v6": 0,
+          "checklist": 0,
+          "v7": 0
+        },
+        {
+          "kind": "name",
+          "total": 2,
+          "wrong": 2,
+          "v6": 1,
+          "checklist": 0,
+          "v7": 2
+        }
+      ],
+      "budgets": [
+        {
+          "percent": 10,
+          "slots": 2052,
+          "hits": {
+            "input": 8,
+            "difference": 353,
+            "weakScore": 4,
+            "reference": 4,
+            "manual": 159,
+            "context": 151,
+            "previous": 279,
+            "chronology": 1357,
+            "noPosition": 957,
+            "ai": 1360
+          },
+          "best": "difference"
+        },
+        {
+          "percent": 20,
+          "slots": 4095,
+          "hits": {
+            "input": 46,
+            "difference": 368,
+            "weakScore": 14,
+            "reference": 14,
+            "manual": 731,
+            "context": 687,
+            "previous": 726,
+            "chronology": 1379,
+            "noPosition": 1129,
+            "ai": 1383
+          },
+          "best": "manual"
+        },
+        {
+          "percent": 40,
+          "slots": 8180,
+          "hits": {
+            "input": 328,
+            "difference": 535,
+            "weakScore": 104,
+            "reference": 104,
+            "manual": 1107,
+            "context": 1048,
+            "previous": 1232,
+            "chronology": 1383,
+            "noPosition": 1384,
+            "ai": 1384
+          },
+          "best": "manual"
+        }
+      ],
+      "vsV6": {
+        "wins": 19,
+        "losses": 0,
+        "interval": [
+          40.461,
+          53.556
+        ]
+      },
+      "vsManual": {
+        "wins": 19,
+        "losses": 0,
+        "interval": [
+          40.582,
+          52.593
+        ]
+      },
+      "vsChronology": {
+        "wins": 3,
+        "losses": 0,
+        "interval": [
+          0,
+          0.608
+        ]
+      }
+    },
+    "byDate": {
+      "periods": 20,
+      "enabled": 20,
+      "bills": 22085,
+      "payments": 22969,
+      "proposed": 16029,
+      "errors": 1767,
+      "groupErrors": 0,
+      "cross": 749,
+      "priorCorrect": 0,
+      "shifted": 1585,
+      "wrongShifted": 569,
+      "categories": [
+        {
+          "kind": "repeat",
+          "total": 5571,
+          "wrong": 1283,
+          "v6": 556,
+          "checklist": 747,
+          "v7": 1067
+        },
+        {
+          "kind": "amount",
+          "total": 550,
+          "wrong": 473,
+          "v6": 227,
+          "checklist": 6,
+          "v7": 462
+        },
+        {
+          "kind": "unique",
+          "total": 9905,
+          "wrong": 8,
+          "v6": 0,
+          "checklist": 0,
+          "v7": 0
+        },
+        {
+          "kind": "name",
+          "total": 3,
+          "wrong": 3,
+          "v6": 1,
+          "checklist": 0,
+          "v7": 3
+        }
+      ],
+      "budgets": [
+        {
+          "percent": 10,
+          "slots": 1612,
+          "hits": {
+            "input": 216,
+            "difference": 620,
+            "weakScore": 40,
+            "reference": 40,
+            "manual": 226,
+            "context": 197,
+            "previous": 372,
+            "chronology": 646,
+            "noPosition": 1089,
+            "ai": 1256
+          },
+          "best": "difference"
+        },
+        {
+          "percent": 20,
+          "slots": 3211,
+          "hits": {
+            "input": 367,
+            "difference": 715,
+            "weakScore": 88,
+            "reference": 88,
+            "manual": 753,
+            "context": 724,
+            "previous": 784,
+            "chronology": 1221,
+            "noPosition": 1462,
+            "ai": 1532
+          },
+          "best": "manual"
+        },
+        {
+          "percent": 40,
+          "slots": 6419,
+          "hits": {
+            "input": 654,
+            "difference": 905,
+            "weakScore": 269,
+            "reference": 269,
+            "manual": 1283,
+            "context": 1236,
+            "previous": 1474,
+            "chronology": 1695,
+            "noPosition": 1702,
+            "ai": 1718
+          },
+          "best": "manual"
+        }
+      ],
+      "vsV6": {
+        "wins": 20,
+        "losses": 0,
+        "interval": [
+          36.872,
+          48.756
+        ]
+      },
+      "vsManual": {
+        "wins": 20,
+        "losses": 0,
+        "interval": [
+          37.39,
+          50.206
+        ]
+      },
+      "vsChronology": {
+        "wins": 15,
+        "losses": 2,
+        "interval": [
+          8.854,
+          26.58
+        ]
+      }
+    },
+    "mixed": {
+      "periods": 20,
+      "enabled": 20,
+      "bills": 47310,
+      "payments": 29094,
+      "proposed": 21549,
+      "errors": 3162,
+      "groupErrors": 1347,
+      "cross": 803,
+      "priorCorrect": 0,
+      "shifted": 1478,
+      "wrongShifted": 1158,
+      "categories": [
+        {
+          "kind": "repeat",
+          "total": 6253,
+          "wrong": 1172,
+          "v6": 456,
+          "checklist": 827,
+          "v7": 1160
+        },
+        {
+          "kind": "amount",
+          "total": 2082,
+          "wrong": 1978,
+          "v6": 1299,
+          "checklist": 50,
+          "v7": 1865
+        },
+        {
+          "kind": "unique",
+          "total": 13204,
+          "wrong": 2,
+          "v6": 0,
+          "checklist": 0,
+          "v7": 0
+        },
+        {
+          "kind": "name",
+          "total": 10,
+          "wrong": 10,
+          "v6": 5,
+          "checklist": 0,
+          "v7": 10
+        }
+      ],
+      "budgets": [
+        {
+          "percent": 10,
+          "slots": 2163,
+          "hits": {
+            "input": 108,
+            "difference": 1894,
+            "weakScore": 537,
+            "reference": 537,
+            "manual": 204,
+            "context": 190,
+            "previous": 1303,
+            "chronology": 1783,
+            "noPosition": 1944,
+            "ai": 2069
+          },
+          "best": "difference"
+        },
+        {
+          "percent": 20,
+          "slots": 4317,
+          "hits": {
+            "input": 331,
+            "difference": 1996,
+            "weakScore": 752,
+            "reference": 752,
+            "manual": 877,
+            "context": 847,
+            "previous": 1760,
+            "chronology": 3115,
+            "noPosition": 2708,
+            "ai": 3035
+          },
+          "best": "difference"
+        },
+        {
+          "percent": 40,
+          "slots": 8627,
+          "hits": {
+            "input": 1028,
+            "difference": 2144,
+            "weakScore": 1154,
+            "reference": 1154,
+            "manual": 1584,
+            "context": 1420,
+            "previous": 2507,
+            "chronology": 3155,
+            "noPosition": 3094,
+            "ai": 3159
+          },
+          "best": "difference"
+        }
+      ],
+      "vsV6": {
+        "wins": 20,
+        "losses": 0,
+        "interval": [
+          36.981,
+          43.476
+        ]
+      },
+      "vsManual": {
+        "wins": 20,
+        "losses": 0,
+        "interval": [
+          65.316,
+          71.21
+        ]
+      },
+      "vsChronology": {
+        "wins": 2,
+        "losses": 14,
+        "interval": [
+          -3.793,
+          -1.225
+        ]
+      }
+    }
+  },
+  "series": [
+    {
+      "period": "2016Q3",
+      "slots": 237,
+      "errors": 49,
+      "ai": 49,
+      "previous": 29,
+      "manual": 24,
+      "chronology": 49
+    },
+    {
+      "period": "2016Q4",
+      "slots": 268,
+      "errors": 66,
+      "ai": 66,
+      "previous": 43,
+      "manual": 35,
+      "chronology": 66
+    },
+    {
+      "period": "2017Q1",
+      "slots": 219,
+      "errors": 91,
+      "ai": 91,
+      "previous": 43,
+      "manual": 54,
+      "chronology": 91
+    },
+    {
+      "period": "2017Q2",
+      "slots": 226,
+      "errors": 73,
+      "ai": 73,
+      "previous": 34,
+      "manual": 32,
+      "chronology": 73
+    },
+    {
+      "period": "2017Q3",
+      "slots": 215,
+      "errors": 70,
+      "ai": 70,
+      "previous": 30,
+      "manual": 31,
+      "chronology": 70
+    },
+    {
+      "period": "2017Q4",
+      "slots": 283,
+      "errors": 94,
+      "ai": 94,
+      "previous": 42,
+      "manual": 51,
+      "chronology": 94
+    },
+    {
+      "period": "2018Q1",
+      "slots": 216,
+      "errors": 101,
+      "ai": 101,
+      "previous": 28,
+      "manual": 35,
+      "chronology": 101
+    },
+    {
+      "period": "2018Q2",
+      "slots": 225,
+      "errors": 75,
+      "ai": 75,
+      "previous": 29,
+      "manual": 29,
+      "chronology": 74
+    },
+    {
+      "period": "2018Q3",
+      "slots": 175,
+      "errors": 41,
+      "ai": 41,
+      "previous": 26,
+      "manual": 26,
+      "chronology": 41
+    },
+    {
+      "period": "2018Q4",
+      "slots": 242,
+      "errors": 75,
+      "ai": 75,
+      "previous": 57,
+      "manual": 57,
+      "chronology": 75
+    },
+    {
+      "period": "2019Q1",
+      "slots": 217,
+      "errors": 110,
+      "ai": 110,
+      "previous": 42,
+      "manual": 56,
+      "chronology": 110
+    },
+    {
+      "period": "2019Q2",
+      "slots": 220,
+      "errors": 96,
+      "ai": 96,
+      "previous": 56,
+      "manual": 48,
+      "chronology": 96
+    },
+    {
+      "period": "2019Q3",
+      "slots": 50,
+      "errors": 4,
+      "ai": 4,
+      "previous": 4,
+      "manual": 4,
+      "chronology": 4
+    },
+    {
+      "period": "2019Q4",
+      "slots": 215,
+      "errors": 21,
+      "ai": 21,
+      "previous": 12,
+      "manual": 14,
+      "chronology": 21
+    },
+    {
+      "period": "2020Q1",
+      "slots": 222,
+      "errors": 124,
+      "ai": 123,
+      "previous": 57,
+      "manual": 42,
+      "chronology": 121
+    },
+    {
+      "period": "2020Q2",
+      "slots": 131,
+      "errors": 54,
+      "ai": 54,
+      "previous": 41,
+      "manual": 34,
+      "chronology": 54
+    },
+    {
+      "period": "2025Q3",
+      "slots": 190,
+      "errors": 62,
+      "ai": 62,
+      "previous": 34,
+      "manual": 48,
+      "chronology": 62
+    },
+    {
+      "period": "2025Q4",
+      "slots": 166,
+      "errors": 61,
+      "ai": 61,
+      "previous": 34,
+      "manual": 29,
+      "chronology": 60
+    },
+    {
+      "period": "2026Q1",
+      "slots": 196,
+      "errors": 55,
+      "ai": 55,
+      "previous": 40,
+      "manual": 41,
+      "chronology": 55
+    },
+    {
+      "period": "2026Q2",
+      "slots": 182,
+      "errors": 62,
+      "ai": 62,
+      "previous": 45,
+      "manual": 41,
+      "chronology": 62
+    }
+  ]
+}
