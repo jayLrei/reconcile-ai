@@ -2,7 +2,7 @@
 
 ## Try the samples
 
-Download [sample-invoices.xlsx](../examples/sample-invoices.xlsx) and [sample-payments.csv](../examples/sample-payments.csv), or use the corresponding files in the offline ZIP. Select **New reconciliation**, add both files, keep USD and review the detected columns. The sample starts at a 75% match rate.
+Download [sample-invoices.xlsx](../examples/sample-invoices.xlsx) and [sample-payments.csv](../examples/sample-payments.csv), or use the corresponding files in the offline ZIP. Select **Compare files**, add both files, keep USD and review the detected columns. The sample starts at a 75% match rate.
 
 ## Prepare a file
 
@@ -10,8 +10,8 @@ Use one header row and one transaction per row. Avoid merged cells, subtotal row
 
 | Input | Accepted format |
 | --- | --- |
-| File size | Up to 5 MB per input |
-| Rows | 1–1,000 records after blank rows are removed |
+| CSV or TSV | Up to 100,000 nonempty records and 25 MB per input |
+| XLSX or text PDF | Up to 1,000 nonempty records and 5 MB per input. Excel uses the first sheet. PDF accepts at most 25 pages |
 | Columns | 2–80 |
 | Names and references | Up to 180 characters per field |
 | Dates | Year first, such as `2026-11-21`. Native Excel date cells also work |
@@ -50,5 +50,7 @@ Amount: 4850.00
 Check the record count, detected columns and extracted amounts before relying on a PDF import. Scanned pages and arbitrary layouts are unsupported. When in doubt, use a CSV export.
 
 ## Export
+
+The export includes every row, including items hidden by filters. Column labels and statuses stay in English. **Matched** means an automatic link, **Review** means a suggestion, **Approved** marks a human decision and **Unmatched** means only one record is present. Difference is invoiced minus received. A positive amount indicates a shortfall.
 
 The CSV includes the status, currency, both names and references, dates, amounts, source row IDs and the difference. Row IDs start at I1 for invoices and P1 for payments and count nonempty data records. For an unlinked row the missing side is blank and counts as zero in the difference. Text fields that look like spreadsheet formulas receive a leading apostrophe. Review the exported data as you would any other financial document.

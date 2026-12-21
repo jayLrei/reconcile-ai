@@ -1,55 +1,47 @@
 # Reconcile AI
 
-Match invoices to incoming payments, inspect uncertain pairs and export the decisions as a CSV. Everything runs in your browser, including a small machine learning model.
+Match invoices to incoming payments in your browser. Spot missing transfers, check differences side by side and export a reviewable CSV. The app runs locally, including its small matching model.
 
-**[Open the live demo](https://jaylrei.github.io/reconcile-ai/)** · **[Download the offline app](https://jaylrei.github.io/reconcile-ai/reconcile-ai.zip)** · [How matching works](docs/MODEL.md) · [Sample files](examples/)
+**[Try the demo](https://jaylrei.github.io/reconcile-ai/?lang=en)** · [한국어로 시작하기](https://jaylrei.github.io/reconcile-ai/?lang=ko) · [Download the offline ZIP](https://jaylrei.github.io/reconcile-ai/reconcile-ai.zip) · [Release history](https://github.com/jayLrei/reconcile-ai/releases)
 
-[![Reconcile AI showing a $150 difference between an invoice and payment from Orbit Studio](docs/images/workspace.png)](https://jaylrei.github.io/reconcile-ai/)
+[![Two receipts from Orbit Studio show a $4,850 invoice and a $4,700 payment. The note shows $150 short.](docs/images/home.png)](https://jaylrei.github.io/reconcile-ai/)
 
-## Try it in a minute
+## Follow one payment
 
-1. Open the demo and select **Orbit Studio**. The invoice is for **$4,850**. The bank recorded **$4,700** under **Orbit Studio LLC**.
-2. Check the reference and dates. **Approve match** links the two records and keeps the $150 difference visible. **Reject** releases the payment so you can assign it elsewhere.
-3. Use **Activity** to undo a decision. Use **Export** to download every pair and unmatched row, including rows outside the current filter.
+Orbit Studio owes **$4,850**. Two transfers carry the same reference. One is **$4,700**, the other is **$1**. Which belongs to the invoice? How much is still outstanding?
 
-The sample contains 48 fictional invoices and 44 payments. It starts with 36 exact matches, 8 suggestions and 4 invoices without a payment.
+1. Open the demo and click the receipts. The app compares the two source records and suggests the $4,700 payment.
+2. Choose **Approve match**. The linked count rises from 36 to 37. Select **Linked** to check the $150 difference, which stays visible after approval.
+3. Search for `P45` under **All** to find the separate $1 deposit. Use **Activity** to undo or redo a decision.
+4. Choose **Export** and download the complete CSV, including unresolved entries and both source amounts.
 
-## Use your own files
+![Review queue alongside a selected invoice, payment, difference and reason for the suggestion](docs/images/workspace.png)
 
-For offline use, unzip the [download](https://jaylrei.github.io/reconcile-ai/reconcile-ai.zip) and open `index.html` in a recent desktop browser. No installation, sign-in or API key is required.
+[Mobile review](docs/images/mobile.png) · [Dark mode](docs/images/dark.png) · [Korean interface](docs/images/home-ko.png)
 
-Choose **New reconciliation**. Drop one invoice file and one payment file into the workspace. Select a currency, check the suggested column mappings and the example values, then select **Reconcile**.
+## Compare your files
 
-| Field | Example | Requirement |
+Download and extract the ZIP, then open `index.html` in a modern desktop browser. Choose **Compare files**, add an invoice list and a payment list, verify the detected columns and select a shared currency. The bundle includes sample files. No installation, API key or account is required.
+
+| Input | Limit per file | What to prepare |
 | --- | --- | --- |
-| Customer or payer | Orbit Studio LLC | Required |
-| Amount | 4700.00 | Positive, in the same currency for both files |
-| Reference | INV-1048 | Optional. Use an invoice reference shared by both files |
-| Date | 2026-11-27 | Optional. Use year, month and day in that order |
+| CSV or TSV | 100,000 records, 25 MB | Header row, name and positive amount |
+| Excel (.xlsx) | 1,000 records, 5 MB | First sheet with the same fields |
+| Text PDF | 1,000 records, 5 MB, 25 pages | Aligned tables or one labeled entry per page |
 
-- **CSV or TSV** — use a header row. Common English and Korean column names are recognized. You can override every mapping.
-- **Excel** — use an XLSX workbook. The first worksheet is read. Format references with leading zeros as text.
-- **Text PDF** — use a simple left-aligned table with headers on every page, or a labeled record per page. See [examples and limitations](docs/IMPORTS.md).
-- **Limits** — 5 MB and 1,000 transactions per file, with up to 25 PDF pages. One invoice can link to one payment. Split payments, refunds, currency conversions and scanned documents are outside this release.
+A shared reference and date improve matching. See the [import guide](docs/IMPORTS.md) and sample [invoices](examples/sample-invoices.csv) and [payments](examples/sample-payments.csv). The interface supports English and Korean. Export columns and status codes remain in English.
 
-**Export before closing the tab.** Files, pairings and activity live in memory. There is no application server, analytics, local database or upload endpoint. The hosted demo loads static assets from GitHub Pages. Use the offline download if you want to disconnect entirely.
+**Privacy.** Parsing, scoring and CSV creation run on the device. This app has no analytics or upload API. The hosted page requires a connection to load. Use the ZIP to work offline. Sessions live in memory unless you explicitly save a copy to browser storage. That copy includes transaction details, filenames and history. Anyone with access to the browser profile may be able to read it. Avoid saving on shared devices and delete the copy when finished. External links open GitHub.
 
-## What gets matched?
+**Scope.** Review aid for one invoice and one incoming payment at a time. Check the underlying documents before acting. Split payments, refunds, currency conversion, scanned PDFs and ledger posting are outside its scope. A confirmed link can still have a balance.
 
-An automatic match requires a unique shared reference, the same normalized name and equal amounts. A local logistic regression model ranks other candidates. The detail panel shows both records, the amount difference and the evidence behind the suggestion. A high score alone cannot approve a pair.
+## How the matching works
 
-Amounts use integer minor units. Approval changes the association between records, leaving their original values intact. Use **Differences only** to revisit short payments even after approval.
+- A unique reference on both sides, equal amounts and equal normalized names allow an automatic link.
+- A local logistic regression model ranks plausible alternatives. Amount and reference checks limit the choices. Close ties stay unlinked.
+- Reviewers can reject a suggestion, choose another available record or leave an entry open. Each source row appears exactly once in the export.
 
-The [model notes](docs/MODEL.md) include the feature definitions, evaluation method and limitations. Training and evaluation use synthetic examples. Verify suggestions against your source records before relying on the export.
-
-<details>
-<summary>Dark mode and mobile layouts</summary>
-
-![Dark workspace with sample transactions](docs/images/dark.png)
-
-<img src="docs/images/mobile.png" width="320" alt="Mobile workspace with filters and transaction list">
-
-</details>
+The synthetic demo has 48 invoices and 45 payments. A unique-reference lookup finds 39 of 44 known pairs. The full pipeline finds all 44, including eight suggestions that require review. These numbers describe the bundled example. See the [model evaluation](docs/MODEL.md) for the separate 1,200-pair benchmark, errors and limitations.
 
 ## Run from source
 
@@ -62,21 +54,16 @@ npm ci
 npm run dev
 ```
 
-Open the address printed by Vite. The repository includes the model weights.
-
 | Command | Purpose |
 | --- | --- |
-| `npm test` | Run core matching, parsing and export tests |
-| `npm run evaluate` | Compare pair classification against a rule on generated examples |
-| `npm run train` | Rebuild the model weights from a fixed seed |
-| `npm run build` | Type-check and produce a standalone `dist/index.html` |
-| `npm run package` | Build the app and bundle notices and example files in `dist/reconcile-ai.zip` |
-| `npm run test:browser` | Test the built file offline after installing Playwright Chromium |
+| `npm test` | Check matching, file parsing, row integrity and reversible decisions |
+| `npm run evaluate` | Compare rules and the classifier, then check complete assignments |
+| `npm run benchmark` | Time the matching engine on generated records |
+| `npm run package` | Type-check and build the self-contained HTML and portable ZIP |
+| `npx playwright install chromium --only-shell` | Install the headless browser for local tests |
+| `npm run test:browser` | Exercise the built HTML with networking disabled |
+| `npm run screenshots` | Regenerate previews and check viewport widths |
 
-The UI uses React, TypeScript and CSS. [The matching engine](src/core/match.ts) is independent of React. [Parsing and export](src/core/files.ts) are separate from [feature extraction](src/core/features.ts).
+Read the [engineering notes](docs/ENGINEERING.md) for the $1 regression, worker design and end-to-end measurements. To contribute, see [CONTRIBUTING.md](CONTRIBUTING.md) or [try a short usability task](docs/USABILITY.md). Please use invented data in all public reports.
 
-## Contributing
-
-Bug reports with small, fictional input files are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for local checks and privacy guidelines. Please keep real business records out of issues and pull requests.
-
-Released under the [MIT License](LICENSE). The offline bundle includes third-party notices for its dependencies.
+[MIT](LICENSE) · Bundled third-party license notices ship with the ZIP.

@@ -1,0 +1,32 @@
+name: Usability feedback
+description: Share one confusing step from the built-in demo.
+title: "[Usability] "
+body:
+  - type: markdown
+    attributes:
+      value: This report is public. Please use the sample only. Omit files, real names, bank data and account information.
+  - type: dropdown
+    id: step
+    attributes:
+      label: Where did you get stuck?
+      options:
+        - Understanding the first screen
+        - Importing example files
+        - Checking a suggested link
+        - Fixing or undoing a decision
+        - Saving or exporting
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: experience
+    attributes:
+      label: What did you expect and what happened?
+      description: A short description using fictional sample data is enough.
+    validations:
+      required: true
+  - type: input
+    id: context
+    attributes:
+      label: Screen size and language
+      placeholder: Phone, Korean
