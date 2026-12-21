@@ -6,6 +6,8 @@ import type { Batch } from '../worker/jobs'
 import { identifier, type Pair } from '../core/match'
 import { useCopy } from '../lang'
 
+import { optionsIndex } from '../core/options'
+import { amounts } from '../core/session'
 const PAGE = 7
 const approved = (r: Pair) => r.status === 'Matched' || r.status === 'Approved'
 export default function Workspace({
@@ -23,7 +25,16 @@ export default function Workspace({
   )
   const [term, search] = useState(''),
     query = useDeferredValue(term.toLowerCase().trim())
-  const [pos, select] = useState(0),
+  const [pos, select] = useState(() => {
+      const query = new URLSearchParams(location.search).get('case')
+      if (!data.demo || !query || new URLSearchParams(location.search).get('study') === '1')
+        return 0
+      const target = ({ rank: 5, split: 3, batch: 16, fee: 9 } as Record<string, number>)[query]
+      return Math.max(
+        0,
+        rows.filter((r) => !approved(r)).findIndex((r) => r.i === target),
+      )
+    }),
     [view, setView] = useState(() => data.demo && innerWidth <= 800),
     [menu, options] = useState(false)
   const [sort, sortBy] = useState(false),
@@ -31,16 +42,24 @@ export default function Workspace({
   const searchRef = useRef<HTMLInputElement>(null)
   const invoice = (r: Pair) => (r.i == null ? undefined : data.invoices[r.i])
   const payment = (r: Pair) => (r.p == null ? undefined : data.payments[r.p])
-  const gap = (r: Pair) => (invoice(r)?.amount || 0) - (payment(r)?.amount || 0)
+  const gap = (r: Pair) =>
+    r.group
+      ? amounts(data, r.group).remaining
+      : (invoice(r)?.amount || 0) - (payment(r)?.amount || 0)
   const done = useMemo(() => rows.filter(approved).length, [rows])
+  const ranked = useMemo(() => optionsIndex(data, rows), [data, rows])
   const shown = useMemo(() => {
     const keep = (r: Pair) =>
       (filter === 'all' || approved(r) === (filter === 'done')) &&
       (!differences || gap(r) !== 0) &&
       (!query ||
-        [invoice(r), payment(r)].some(
-          (e) => e && [e.party, e.ref, e.date, e.id].join(' ').toLowerCase().includes(query),
-        ))
+        (r.group
+          ? [
+              ...r.group.invoices.map((i) => data.invoices[i]),
+              ...r.group.payments.map((p) => data.payments[p]),
+            ]
+          : [invoice(r), payment(r)]
+        ).some((e) => e && [e.party, e.ref, e.date, e.id].join(' ').toLowerCase().includes(query)))
     const result = rows.filter(keep)
     if (sort) result.sort((a, b) => Math.abs(gap(b)) - Math.abs(gap(a)))
     return result
@@ -156,7 +175,8 @@ export default function Workspace({
         <div className="items">
           {shown.slice(start, start + PAGE).map((r, i) => {
             const item = (invoice(r) || payment(r))!,
-              diff = gap(r)
+              diff = gap(r),
+              count = r.status === 'Review' || r.status === 'Unmatched' ? ranked(r).length : 0
             return (
               <button
                 key={identifier(r)}
@@ -167,19 +187,24 @@ export default function Workspace({
                 <span className="itemName">
                   <b>{item.party}</b>
                   <small>
-                    {item.ref || item.id} · {format(item.amount, data.currency)}
+                    {r.group ? 'G-' + item.id : item.ref || item.id} ·{' '}
+                    {format(r.group ? amounts(data, r.group).billed : item.amount, data.currency)}
                   </small>
                 </span>
                 <span className={'tag ' + r.status}>
-                  {r.status === 'Unmatched'
-                    ? r.i == null
-                      ? t('No invoice', '청구 없음')
-                      : t('No payment', '입금 없음')
-                    : diff
-                      ? (diff > 0 ? '−' : '+') + format(Math.abs(diff), data.currency)
-                      : approved(r)
-                        ? t('Linked', '연결됨')
-                        : t('Check name', '이름 확인')}
+                  {r.group
+                    ? t('Allocated', '배분 완료')
+                    : count > 1
+                      ? t(count + ' candidates', '후보 ' + count + '건')
+                      : r.status === 'Unmatched'
+                        ? r.i == null
+                          ? t('No invoice', '청구 없음')
+                          : t('No payment', '입금 없음')
+                        : diff
+                          ? (diff > 0 ? '−' : '+') + format(Math.abs(diff), data.currency)
+                          : approved(r)
+                            ? t('Linked', '연결됨')
+                            : t('Check name', '이름 확인')}
                 </span>
               </button>
             )
@@ -230,6 +255,7 @@ export default function Workspace({
       {row ? (
         <Comparison
           row={row}
+          ranked={ranked}
           key={identifier(row) + row.status + row.p}
           rows={rows}
           data={data}
@@ -237,8 +263,8 @@ export default function Workspace({
           position={current}
           move={(n) => activate(current + n)}
           back={() => setView(false)}
-          change={(invoice, p) => {
-            change(invoice, p)
+          change={(invoice, p, group) => {
+            change(invoice, p, group)
             setView(false)
             if (innerWidth <= 800) window.scrollTo(0, 0)
           }}

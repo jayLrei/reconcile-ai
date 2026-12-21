@@ -31,13 +31,16 @@ writeFileSync('dist/LICENSE.txt', text('LICENSE'))
 writeFileSync('dist/.nojekyll', '')
 writeFileSync(
   'dist/reconcile-ai.zip',
-  zipSync({
-    'index.html': strToU8(html),
-    'README.txt': strToU8(preface),
-    'THIRD_PARTY_NOTICES.txt': strToU8(notices),
-    'LICENSE.txt': strToU8(text('LICENSE')),
-    'examples/sample-invoices.csv': readFileSync('examples/sample-invoices.csv'),
-    'examples/sample-invoices.xlsx': readFileSync('examples/sample-invoices.xlsx'),
-    'examples/sample-payments.csv': readFileSync('examples/sample-payments.csv'),
-  }),
+  zipSync(
+    {
+      'index.html': strToU8(html),
+      'README.txt': strToU8(preface),
+      'THIRD_PARTY_NOTICES.txt': strToU8(notices),
+      'LICENSE.txt': strToU8(text('LICENSE')),
+      'examples/sample-invoices.csv': readFileSync('examples/sample-invoices.csv'),
+      'examples/sample-invoices.xlsx': readFileSync('examples/sample-invoices.xlsx'),
+      'examples/sample-payments.csv': readFileSync('examples/sample-payments.csv'),
+    },
+    { mtime: new Date(2020, 0, 1) },
+  ),
 )

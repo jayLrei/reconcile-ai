@@ -1,6 +1,7 @@
 import Papa from 'papaparse'
 import type { Entry, Data } from './features'
 import type { Pair } from './match'
+import { amounts } from './session'
 export type Grid = { headers: string[]; rows: unknown[][]; name: string }
 export const currencies = ['USD', 'EUR', 'GBP', 'KRW', 'JPY', 'CAD', 'AUD', 'INR']
 export const minor = (currency: string) => (['KRW', 'JPY'].includes(currency) ? 1 : 100)
@@ -224,26 +225,40 @@ export function exportCSV(data: Data, pairs: Pair[]) {
         'Payment ref',
         'Payment date',
         'Received',
+        'Group ID',
+        'Fee',
         'Difference',
       ],
-      ...pairs.map((pair) => {
-        const a = pair.i == null ? undefined : data.invoices[pair.i],
-          b = pair.p == null ? undefined : data.payments[pair.p]
-        return [
-          pair.status,
-          data.currency,
-          a?.id ?? '',
-          safe(a?.party ?? ''),
-          safe(a?.ref ?? ''),
-          a?.date ?? '',
-          a ? n(a.amount) : '',
-          b?.id ?? '',
-          safe(b?.party ?? ''),
-          safe(b?.ref ?? ''),
-          b?.date ?? '',
-          b ? n(b.amount) : '',
-          n((a?.amount || 0) - (b?.amount || 0)),
-        ]
+      ...pairs.flatMap((pair) => {
+        const group = pair.group
+        const line = (i: number | undefined, p: number | undefined, first: boolean) => {
+          const a = i == null ? undefined : data.invoices[i],
+            b = p == null ? undefined : data.payments[p]
+          return [
+            pair.status,
+            data.currency,
+            a?.id ?? '',
+            safe(a?.party ?? ''),
+            safe(a?.ref ?? ''),
+            a?.date ?? '',
+            a ? n(a.amount) : '',
+            b?.id ?? '',
+            safe(b?.party ?? ''),
+            safe(b?.ref ?? ''),
+            b?.date ?? '',
+            b ? n(b.amount) : '',
+            group ? 'G-' + data.invoices[group.invoices[0]].id : '',
+            group && first ? n(group.fee) : '',
+            first
+              ? n(group ? amounts(data, group).remaining : (a?.amount || 0) - (b?.amount || 0))
+              : '',
+          ]
+        }
+        if (!group) return [line(pair.i, pair.p, true)]
+        return Array.from(
+          { length: Math.max(group.invoices.length, group.payments.length) },
+          (_, k) => line(group.invoices[k], group.payments[k], k === 0),
+        )
       }),
     ])
   )

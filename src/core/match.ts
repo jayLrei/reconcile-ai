@@ -1,13 +1,20 @@
 import { keyRef, keyName, prepare, type Data, type Entry } from './features'
 import { uniqueRefs, buildIndex } from './indexes'
-import { candidate, offer, clearWinner, type Top } from './ranking'
+import { candidate, offer, clearWinner, outsideWindow, type Strategy, type Top } from './ranking'
 export { score, signals } from './ranking'
 export type Status = 'Matched' | 'Review' | 'Unmatched' | 'Approved'
-export type Pair = { i?: number; p?: number; status: Status; reason?: 'ambiguous' | 'conflict' }
+export type Allocation = { invoices: number[]; payments: number[]; fee: number }
+export type Pair = {
+  i?: number
+  p?: number
+  status: Status
+  reason?: 'ambiguous' | 'conflict' | 'date'
+  group?: Allocation
+}
 export const identifier = (row: Pair) => (row.i != null ? 'i' + row.i : 'p' + row.p)
 
 export type RunStats = { compared: number; exact: number }
-export function reconcile(data: Data, stats?: RunStats): Pair[] {
+export function reconcile(data: Data, stats?: RunStats, strategy: Strategy = 'model'): Pair[] {
   const { invoices, payments } = data
   const ic = uniqueRefs(invoices),
     pc = uniqueRefs(payments)
@@ -20,7 +27,8 @@ export function reconcile(data: Data, stats?: RunStats): Pair[] {
       p != null &&
       p >= 0 &&
       a.amount === payments[p].amount &&
-      keyName(a) === keyName(payments[p])
+      keyName(a) === keyName(payments[p]) &&
+      !outsideWindow(a, payments[p])
     ) {
       used[p] = 1
       if (stats) stats.exact++
@@ -38,9 +46,12 @@ export function reconcile(data: Data, stats?: RunStats): Pair[] {
     for (const p of search(a)) {
       const b = payments[p]
       if (stats) stats.compared++
-      const value = candidate(prepared, prepare(b))
+      const value = candidate(prepared, prepare(b), strategy)
       if (value === undefined) {
-        if (prepared.code && keyRef(b) === prepared.code) rows[i].reason = 'conflict'
+        if (prepared.code && keyRef(b) === prepared.code)
+          rows[i].reason = outsideWindow(a, b) ? 'date' : 'conflict'
+        else if (!rows[i].reason && outsideWindow(a, b) && keyName(a) === keyName(b))
+          rows[i].reason = 'date'
         continue
       }
       offer(best, i, p, value)
@@ -64,6 +75,7 @@ export function reconcile(data: Data, stats?: RunStats): Pair[] {
   return rows
 }
 export function updateLink(rows: Pair[], row: Pair, p?: number): Pair[] {
+  if (row.group) throw Error('Release the whole group first')
   if (row.i == null) throw Error('Select an invoice')
   if (p != null && p !== row.p && !rows.some((x) => x.i == null && x.p === p))
     throw Error('Payment is unavailable')
@@ -81,11 +93,17 @@ export const sum = (items: Entry[]) => items.reduce((n, t) => n + t.amount, 0)
 export function totals(data: Data, rows: Pair[]) {
   const billed = sum(data.invoices),
     paid = sum(data.payments)
-  const confirmed = rows.filter((x) => x.status === 'Matched' || x.status === 'Approved').length
+  const confirmed = rows.reduce(
+    (n, r) =>
+      n + (r.status === 'Matched' || r.status === 'Approved' ? (r.group?.invoices.length ?? 1) : 0),
+    0,
+  )
+  const fees = rows.reduce((n, r) => n + (r.group?.fee ?? 0), 0)
   return {
     billed,
     paid,
-    difference: billed - paid,
+    fees,
+    difference: billed - paid - fees,
     confirmed,
     rate: Math.round((100 * confirmed) / data.invoices.length),
   }

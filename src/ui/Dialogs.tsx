@@ -76,8 +76,20 @@ export function History({
             <div>
               <b>{value.data.invoices[a.invoice].party}</b>
               <small>
-                {a.payment == null ? t('Unlinked', '연결 해제') : t('Confirmed', '연결 확정')} · I
-                {a.invoice + 1} ↔ P{(a.payment ?? a.before.p!) + 1}
+                {a.group ? (
+                  t('Allocation', '배분') +
+                  ' · ' +
+                  a.group.invoices.map((i) => 'I' + (i + 1)).join(' + ') +
+                  ' ↔ ' +
+                  a.group.payments.map((p) => 'P' + (p + 1)).join(' + ')
+                ) : a.before.group ? (
+                  t('Group released', '그룹 해제')
+                ) : (
+                  <>
+                    {a.payment == null ? t('Unlinked', '연결 해제') : t('Confirmed', '연결 확정')} ·
+                    I{a.invoice + 1} ↔ P{(a.payment ?? a.before.p!) + 1}
+                  </>
+                )}
               </small>
             </div>
             <small>{new Date(a.time).toLocaleTimeString(t('en-US', 'ko-KR'))}</small>
@@ -111,7 +123,7 @@ export function Export({ value, finish }: { value: Session; finish: () => void }
       setError(true)
     }
   }
-  const { billed, paid, difference } = totals(data, rows)
+  const { billed, paid, difference, fees } = totals(data, rows)
   const open = rows.filter((r) => r.status === 'Review' || r.status === 'Unmatched').length
   return (
     <>
@@ -129,6 +141,10 @@ export function Export({ value, finish }: { value: Session; finish: () => void }
         <div>
           {t('Received', '입금 합계')}
           <b>{format(paid, data.currency)}</b>
+        </div>
+        <div>
+          {t('Recorded fees', '확인된 수수료')}
+          <b>{format(fees, data.currency)}</b>
         </div>
         <div>
           {t('Net difference', '전체 차액')}
@@ -172,8 +188,8 @@ export function Guide() {
       <h3>{t('3. Confirm and export', '3. 연결하고 내보내세요')}</h3>
       <p>
         {t(
-          'Approve to connect one invoice and one payment. The difference remains visible. Reject to make both available again. Export before closing the tab or explicitly save a local copy.',
-          '청구서와 입금을 일대일로 연결해도 차액은 남아요. 거절하면 두 거래를 다시 연결할 수 있어요. 탭을 닫기 전에 내보내거나 이 기기에 저장하세요.',
+          'Compare up to three eligible transfers. Approving one keeps its difference visible. Use Split, combine or add fee for a balanced group. Check fees against the source. Save or export before closing.',
+          '후보를 최대 3건까지 비교할 수 있어요. 단건 연결은 차액이 남아요. 여러 건은 분할 · 합산 · 수수료에서 정산하고, 수수료는 증빙과 대조하세요. 종료 전에 저장하거나 내보내세요.',
         )}
       </p>
       <a

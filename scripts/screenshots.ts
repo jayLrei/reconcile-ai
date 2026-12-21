@@ -50,6 +50,15 @@ try {
   await page.locator('.items button').first().click()
   await shot('mobile')
   await sizes()
+  for (const [key, button] of [
+    ['rank', 'Compare 3 candidates'],
+    ['split', 'Review 2 payments'],
+  ]) {
+    await page.goto(url + '?lang=en&case=' + key)
+    await page.getByRole('button', { name: button, exact: true }).click()
+    await page.getByRole('dialog').waitFor()
+    await shot(key)
+  }
   assert.deepEqual(errors, [])
 } finally {
   await browser.close()

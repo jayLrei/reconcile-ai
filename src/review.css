@@ -1,0 +1,223 @@
+.study {
+  background: var(--tint);
+  padding: 14px 18px;
+  border-radius: 14px;
+  margin-bottom: 16px;
+  color: var(--accent);
+  font-size: 14px;
+}
+.study > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.study > p {
+  margin: 7px 0;
+  color: var(--ink);
+}
+.study textarea {
+  font: inherit;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  background: var(--muted);
+  color: var(--ink);
+  width: 100%;
+  padding: 12px;
+  margin: 0 0 12px;
+}
+.moreActions,
+.compareLink,
+.rankTop,
+.evidence,
+.rankScore,
+.allocationMath,
+.chosen {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 9px;
+}
+.moreActions {
+  flex-wrap: wrap;
+  margin-top: -5px;
+}
+.moreActions .text {
+  font-size: 13px;
+  color: var(--sub);
+  min-height: 34px;
+}
+.compareLink {
+  font-weight: 590;
+  background: var(--tint);
+  color: var(--accent);
+  border-radius: 9px;
+  padding: 10px 13px;
+  font-size: 14px;
+}
+.compareLink:hover {
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+.ranking,
+.allocGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 19px 0;
+}
+.ranking button {
+  display: block;
+  text-align: left;
+  overflow-wrap: anywhere;
+  padding: 14px;
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+}
+.ranking button:hover {
+  background: var(--muted);
+}
+.ranking button[aria-pressed='true'] {
+  background: var(--tint);
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+.rankTop {
+  margin-bottom: 14px;
+  height: 25px;
+  color: var(--accent);
+  font: 600 14px monospace;
+}
+.rankTop small {
+  background: var(--tint);
+  padding: 3px 7px;
+  color: var(--accent);
+  font:
+    530 12px Geist,
+    sans-serif;
+  border-radius: 6px;
+}
+.ranking strong {
+  display: block;
+  font-size: 16px;
+  margin-bottom: 3px;
+}
+.ranking button > b {
+  display: block;
+  margin-top: 10px;
+  letter-spacing: -0.05em;
+  font-size: 22px;
+}
+.rankScore {
+  margin: 4px 0 15px;
+  font-size: 12px;
+  color: var(--accent);
+}
+.rankScore progress {
+  width: 75px;
+}
+.evidence {
+  border-top: 1px dashed var(--rule);
+  padding: 7px 0;
+  font-size: 12px;
+  color: var(--sub);
+}
+.evidence b {
+  color: var(--ink);
+}
+.allocGrid {
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
+  max-height: 32vh;
+  overflow: auto;
+}
+.allocGrid > div,
+.allocationMath,
+.popup .hint {
+  border-radius: 10px;
+  padding: 14px;
+  background: var(--muted);
+}
+.allocGrid h3 {
+  font-size: 14px;
+  color: var(--sub);
+}
+.chosen,
+.part {
+  margin-top: 10px;
+  padding-top: 9px;
+  border-top: 1px dashed var(--rule);
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.chosen .text {
+  font-size: 12px;
+  flex-shrink: 0;
+}
+.field input {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 9px;
+  padding: 9px 12px;
+  color: var(--ink);
+  min-width: 0;
+}
+.groupChoices {
+  max-height: 150px;
+}
+.groupChoices button {
+  padding-block: 6px;
+  font-size: 13px;
+}
+.groupChoices button > b {
+  margin-left: auto;
+}
+.allocationMath,
+.popup .hint {
+  color: var(--accent);
+  background: var(--tint);
+  font-size: 14px;
+  margin-block: 13px;
+  flex-wrap: wrap;
+}
+@media (max-width: 660px) {
+  .ranking {
+    grid-template-columns: 1fr;
+    gap: 7px;
+    margin: 10px 0;
+  }
+  .ranking button {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3px 10px;
+    padding: 10px;
+  }
+  .rankTop,
+  .rankScore {
+    margin: 0;
+    align-self: center;
+  }
+  .ranking button > strong {
+    grid-column: 1;
+  }
+  .ranking button > b {
+    font-size: 16px;
+    margin: 0;
+  }
+  .evidence {
+    padding: 2px 0;
+    gap: 4px;
+    font-size: 11px;
+  }
+  .allocGrid {
+    gap: 6px;
+  }
+  .allocGrid > div {
+    padding: 10px;
+  }
+  .chosen {
+    display: block;
+    font-size: 13px;
+  }
+  .moreActions button {
+    flex: 1 0 auto;
+  }
+}

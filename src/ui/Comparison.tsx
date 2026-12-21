@@ -18,8 +18,15 @@ import { dateLabel, useCopy } from '../lang'
 import { signals, score, type Pair } from '../core/match'
 import type { Batch } from '../worker/jobs'
 
-export type Action = (r: Pair, p?: number) => void
+import type { Allocation } from '../core/match'
+import { outsideWindow } from '../core/ranking'
+import { findBundle, optionsIndex } from '../core/options'
+import { Allocate, GroupDetails } from './Allocation'
+import { Ranking } from './Ranking'
+import { Layers } from 'lucide-react'
+export type Action = (r: Pair, p?: number, group?: Allocation) => void
 type Props = Batch & {
+  ranked: ReturnType<typeof optionsIndex>
   row: Pair
   change: Action
   back: () => void
@@ -58,6 +65,11 @@ function Picker({
     return available
   }, [rows, query, inv, data])
   const selected = choices.find((x) => x.item.id === choice)
+  const unusual =
+    selected &&
+    (inv
+      ? outsideWindow(data.invoices[row.i!], selected.item)
+      : outsideWindow(selected.item, data.payments[row.p!]))
   const diff = selected
     ? inv
       ? data.invoices[row.i!].amount - selected.item.amount
@@ -114,6 +126,14 @@ function Picker({
           )}
         </small>
       ) : null}
+      {unusual && (
+        <p role="alert" className="error">
+          {t(
+            'Outside the 0–120 day window. Check the dates before manually overriding.',
+            '입금일이 청구일로부터 0~120일을 벗어났어요. 직접 연결하기 전에 날짜를 확인하세요.',
+          )}
+        </p>
+      )}
       {selected && (
         <p>
           {t('Difference', '차액')} <b>{format(diff, data.currency)}</b>
@@ -180,9 +200,28 @@ function Sheet({
     </div>
   )
 }
-export function Comparison({ row, data, rows, change, move, back, position, count }: Props) {
+export function Comparison({
+  row,
+  data,
+  rows,
+  change,
+  move,
+  back,
+  position,
+  count,
+  ranked,
+}: Props) {
   const [picking, pick] = useState(false)
   const t = useCopy()
+  const [allocating, open] = useState(false)
+  const choices = useMemo(
+    () =>
+      row.i != null && !row.group && (row.status === 'Review' || row.status === 'Unmatched')
+        ? ranked(row)
+        : [],
+    [row, ranked],
+  )
+  const bundle = useMemo(() => findBundle(data, rows, row), [data, rows, row])
   const a = row.i == null ? undefined : data.invoices[row.i],
     b = row.p == null ? undefined : data.payments[row.p]
   const both = a && b
@@ -200,20 +239,25 @@ export function Comparison({ row, data, rows, change, move, back, position, coun
         : t('Amounts agree', '금액 일치')
   const x = a && b ? signals(a, b) : null
   const desc = !x
-    ? reason === 'ambiguous'
+    ? reason === 'date'
       ? t(
-          'Several records compete for this link. Check the originals before assigning it.',
-          '비슷한 후보가 겹쳐요. 원본을 확인하고 직접 연결하세요.',
+          'Payment date outside the 0–120 day window. Check the source before linking.',
+          '청구일로부터 0~120일을 벗어난 입금이에요. 원본 날짜를 확인하세요.',
         )
-      : reason === 'conflict'
+      : reason === 'ambiguous'
         ? t(
-            'The same reference appears with a conflicting amount or name. Verify it manually.',
-            '참조번호는 같지만 금액이나 이름 차이가 커요. 직접 확인하세요.',
+            'Several records compete for this link. Check the originals before assigning it.',
+            '비슷한 후보가 겹쳐요. 원본을 확인하고 직접 연결하세요.',
           )
-        : t(
-            'No reliable link. Search the unlinked records or leave this item open.',
-            '연결할 근거가 부족해요. 미연결 거래를 검색하거나 보류하세요.',
-          )
+        : reason === 'conflict'
+          ? t(
+              'The same reference appears with a conflicting amount or name. Verify it manually.',
+              '참조번호는 같지만 금액이나 이름 차이가 커요. 직접 확인하세요.',
+            )
+          : t(
+              'No reliable link. Search the unlinked records or leave this item open.',
+              '연결할 근거가 부족해요. 미연결 거래를 검색하거나 보류하세요.',
+            )
     : row.status === 'Matched'
       ? t(
           'Unique reference, normalized customer name and amount all agree.',
@@ -276,54 +320,100 @@ export function Comparison({ row, data, rows, change, move, back, position, coun
       </div>
       <div className="reviewTitle">
         <h2>{(a || b)!.party}</h2>
-        <span className={diff ? 'variance' : 'ok'}>{title}</span>
-      </div>
-      <div className="paired">
-        <Sheet item={a} source={data.files[0]} currency={data.currency} invoice />
-        <span className="bridge">
-          <ArrowRightLeft />
+        <span className={!row.group && diff ? 'variance' : 'ok'}>
+          {row.group ? t('Balanced', '정산 완료') : title}
         </span>
-        <Sheet item={b} source={data.files[1]} currency={data.currency} invoice={false} />
       </div>
-      <div className="insight">
-        <div>
-          <Sparkles />
-          <b>{t('Why this result?', '이렇게 판단한 이유')}</b>
-          {a && b && row.status === 'Review' && (
-            <span>
-              {t('Match score', '연결 점수')} {Math.round(score(a, b) * 100)}/100
-            </span>
-          )}
-        </div>
-        <p>{desc}</p>
-      </div>
-      {picking ? (
-        <Picker data={data} rows={rows} row={row} change={change} cancel={() => pick(false)} />
+      {row.group ? (
+        <>
+          <GroupDetails data={data} group={row.group} />
+          <div className="actions">
+            <button className="btn ghost" onClick={() => change(row)}>
+              <Unlink2 />
+              {t('Release group', '그룹 해제')}
+            </button>
+          </div>
+        </>
       ) : (
-        <div className="actions">
-          <button className="text" onClick={() => pick(true)}>
-            <Link2 />
-            {both ? t('Change payment', '입금 변경') : t('Link manually', '직접 연결')}
-          </button>
-          {both &&
-            (row.status === 'Review' ? (
-              <>
-                <button className="btn ghost" onClick={() => change(row)}>
-                  <X />
-                  {t('Reject', '거절')}
-                </button>
-                <button className="btn primary" onClick={() => change(row, row.p)}>
-                  <Check />
-                  {t('Approve match', '연결 승인')}
-                </button>
-              </>
-            ) : (
-              <button className="btn ghost" onClick={() => change(row)}>
-                <Unlink2 />
-                {t('Unlink', '연결 해제')}
+        <>
+          <div className="paired">
+            <Sheet item={a} source={data.files[0]} currency={data.currency} invoice />
+            <span className="bridge">
+              <ArrowRightLeft />
+            </span>
+            <Sheet item={b} source={data.files[1]} currency={data.currency} invoice={false} />
+          </div>
+          <div className="insight">
+            <div>
+              <Sparkles />
+              <b>{t('Why this result?', '이렇게 판단한 이유')}</b>
+              {a && b && row.status === 'Review' && (
+                <span>
+                  {t('Match score', '연결 점수')} {Math.round(score(a, b) * 100)}/100
+                </span>
+              )}
+            </div>
+            <p>{desc}</p>
+          </div>
+          <div className="moreActions">
+            {choices.length > 1 && (
+              <Ranking
+                data={data}
+                invoice={row.i!}
+                current={row.p}
+                choices={choices}
+                confirm={(p) => change(row, p)}
+              />
+            )}
+            <button className={bundle ? 'compareLink' : 'text'} onClick={() => open(true)}>
+              <Layers />
+              {bundle
+                ? t('Review 2 payments', '분할 입금 2건 검토')
+                : t('Split, combine or add fee', '분할 · 합산 · 수수료')}
+            </button>
+          </div>
+          {allocating && (
+            <Allocate
+              data={data}
+              rows={rows}
+              row={row}
+              suggestion={bundle}
+              cancel={() => open(false)}
+              confirm={(g) => {
+                open(false)
+                change(row, undefined, g)
+              }}
+            />
+          )}
+          {picking ? (
+            <Picker data={data} rows={rows} row={row} change={change} cancel={() => pick(false)} />
+          ) : (
+            <div className="actions">
+              <button className="text" onClick={() => pick(true)}>
+                <Link2 />
+                {both ? t('Change payment', '입금 변경') : t('Link manually', '직접 연결')}
               </button>
-            ))}
-        </div>
+              {both &&
+                (row.status === 'Review' ? (
+                  <>
+                    <button className="btn ghost" onClick={() => change(row)}>
+                      <X />
+                      {t('Reject', '거절')}
+                    </button>
+                    <button className="btn primary" onClick={() => change(row, row.p)}>
+                      <Check />
+                      {t('Approve match', '연결 승인')}
+                    </button>
+                  </>
+                ) : (
+                  <button className="btn ghost" onClick={() => change(row)}>
+                    <Unlink2 />
+                    {t('Unlink', '연결 해제')}
+                  </button>
+                ))}
+            </div>
+          )}
+        </>
       )}
     </article>
   )

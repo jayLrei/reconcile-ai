@@ -28,8 +28,11 @@ test('full demo matches its independent payment IDs in either order', () => {
       demoExpected,
     )
     assert.deepEqual(
-      rows.filter((r) => r.i == null).map((r) => payments[r.p!].id),
-      ['P45'],
+      rows
+        .filter((r) => r.i == null)
+        .map((r) => payments[r.p!].id)
+        .sort(),
+      ['P45', 'P46', 'P47', 'P48', 'P49', 'P50'],
     )
   }
 })

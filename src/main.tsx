@@ -2,6 +2,7 @@ import { useState, useEffect, useMemo } from 'react'
 import { createRoot } from 'react-dom/client'
 import { initialLanguage, Language, useCopy, type Lang } from './lang'
 import { GithubIcon, Wordmark } from './ui/Identity'
+import { Study } from './ui/Study'
 import Home from './ui/Home'
 import {
   Download,
@@ -21,18 +22,28 @@ import { Modal, History, Export, Guide } from './ui/Dialogs'
 import { sample } from './core/demo'
 import { reconcile, totals } from './core/match'
 import type { Batch } from './worker/jobs'
-import { session, decide, undo, redo, type Session } from './core/session'
+import { session, decide, allocate, undo, redo, type Session } from './core/session'
 import { snapshot } from './core/snapshot'
 import './style.css'
 import './workspace.css'
 import './responsive.css'
+import './review.css'
 
 type Panel = 'import' | 'guide' | 'output' | 'record' | 'save' | 'demo' | 'restore'
 function App({ lang, translate }: { lang: Lang; translate: (v: Lang) => void }) {
   const t = useCopy()
-  const [value, set] = useState<Session>()
+  const [value, set] = useState<Session | undefined>(() => {
+    const target = new URLSearchParams(location.search).get('case')
+    if (
+      new URLSearchParams(location.search).get('study') !== '1' &&
+      (!target || !['rank', 'split', 'batch', 'fee'].includes(target))
+    )
+      return
+    const data = sample()
+    return session({ data, rows: reconcile(data) })
+  })
   const [key, bump] = useState(0)
-  const [home, goHome] = useState(true)
+  const [home, goHome] = useState(!value)
   const [dark, theme] = useState(false)
   const [panel, show] = useState<Panel>()
   const [stored, storedAt] = useState<number>()
@@ -223,11 +234,19 @@ function App({ lang, translate }: { lang: Lang; translate: (v: Lang) => void }) 
             <progress value={total.confirmed} max={value.data.invoices.length} />
             <b>{total.rate}%</b>
           </div>
+          {key === 0 &&
+            value.data.demo &&
+            new URLSearchParams(location.search).get('study') === '1' && <Study value={value} />}
           <Workspace
             key={key}
             data={value.data}
             rows={value.rows}
-            change={(r, p) => {
+            change={(r, p, g) => {
+              if (g) {
+                change(allocate(value, r, g))
+                notify(t('Allocation confirmed', '배분을 확정했어요'))
+                return
+              }
               change(decide(value, r, p))
               notify(
                 p != null

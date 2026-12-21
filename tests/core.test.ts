@@ -24,7 +24,7 @@ test('demo includes unresolved, exact and unmatched records', () => {
   integrity(d, r)
   assert.deepEqual(
     ['Review', 'Unmatched', 'Matched'].map((s) => r.filter((x) => x.status === s).length),
-    [8, 5, 36],
+    [8, 10, 36],
   )
   assert.equal(totals(d, r).rate, 75)
   assert.equal(d.invoices[0].amount - d.payments[0].amount, 15000)
@@ -103,7 +103,7 @@ test('CSV keeps both source records and escapes formula-like text', () => {
   const out = Papa.parse<string[]>(exportCSV(d, reconcile(d))).data
   assert.equal(out[1][3], "'=1+2")
   assert.equal(out[1].at(-1), '150.00')
-  assert.equal(out.length, 50)
+  assert.equal(out.length, 55)
 })
 
 test('reject unsafe totals even when individual values are valid', () => {

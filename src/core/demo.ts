@@ -91,6 +91,15 @@ export function sample(): Data {
   })
   // Reused reference and a small test deposit competing for the same invoice.
   payments.push({ ...payments[0], id: 'P45', amount: 100 })
+  // Three transfers share the same amount and no reference. Date and name distinguish them.
+  const extra = (party: string, amount: number, date: string) => {
+    payments.push({ party, amount: amount * 100, date, ref: '', id: 'P' + (payments.length + 1) })
+  }
+  extra('Capsule Labs', 4300, '2026-12-07')
+  extra('Capsule Digital', 4300, '2026-12-03')
+  extra('Focalpoint', 3000, '2026-11-26')
+  extra('Focalpoint', 3120, '2026-11-28')
+  extra('Nexus / Bridge Group', 4020, '2026-11-29')
   return {
     demo: true,
     files: ['sample-invoices.csv', 'sample-payments.csv'],
